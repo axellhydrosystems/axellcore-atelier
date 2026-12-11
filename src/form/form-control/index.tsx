@@ -12,9 +12,10 @@ import type { FormControlAttributes } from './types';
 import './style.scss';
 
 registerBlockType< FormControlAttributes >( metadata.name, {
-	...metadata,
 	icon,
 	edit: Edit,
 	save,
 	deprecated,
-} as unknown as Parameters< typeof registerBlockType< FormControlAttributes > >[ 1 ] );
+} as unknown as Parameters<
+	typeof registerBlockType< FormControlAttributes >
+>[ 1 ] );

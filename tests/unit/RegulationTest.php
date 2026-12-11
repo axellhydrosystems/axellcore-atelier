@@ -56,7 +56,6 @@ final class RegulationTest extends TestCase {
 		$this->assertSame(
 			array(
 				'pb'          => 23,
-				'lb'          => 22,
 				'clause-from' => 1,
 				'aria-hidden' => 14,
 				'nbsp'        => 5,
@@ -66,7 +65,7 @@ final class RegulationTest extends TestCase {
 	}
 
 	public function test_the_article_of_the_blocks_is_the_regulation_markup(): void {
-		$html = '<header class="wp-block-group cover is-layout-flow"><h1 class="wp-block-heading cover__title">Regulation<!--lb--> of the Atelier</h1></header>'
+		$html = '<header class="wp-block-group cover is-layout-flow"><h1 class="wp-block-heading cover__title" style="width:330px">Regulation of the Atelier</h1></header>'
 			. '<span class="pb"></span>'
 			. '<nav class="toc" aria-labelledby="toc-title"><h2 class="toc__title" id="toc-title">Contents</h2><ol class="toc__list"></ol></nav>'
 			. '<section id="chapter-1" class="wp-block-group chapter clause-from-2"><h2 class="wp-block-heading chapter__title" id="chapter-1-title">One</h2>'
@@ -77,7 +76,7 @@ final class RegulationTest extends TestCase {
 
 		$this->assertStringNotContainsString( 'wp-block', $article );
 		$this->assertStringNotContainsString( 'is-layout', $article );
-		$this->assertStringContainsString( '<h1 class="cover__title">Regulation<span class="lb"></span> of the Atelier</h1>', $article );
+		$this->assertStringContainsString( '<h1 class="cover__title" style="width:330px">Regulation of the Atelier</h1>', $article );
 		$this->assertStringContainsString( '<span class="pb" data-page="2"></span>', $article );
 		$this->assertStringContainsString( 'Text<span class="pb" data-page="4"></span> more', $article );
 		$this->assertStringContainsString( '<section id="chapter-1" class="chapter" style="--clause-from: 2" aria-labelledby="chapter-1-title"><p class="chapter__label" aria-hidden="true"></p>', $article );
@@ -97,6 +96,19 @@ final class RegulationTest extends TestCase {
 		$this->assertStringContainsString( '<nav class="toc" aria-labelledby="toc-title"><h2 class="toc__title" id="toc-title">Contents</h2><ol class="toc__list"><li><a href="#chapter-1">One</a></li></ol><aside class="callout">', $article );
 		$this->assertStringContainsString( '</nav>' . "\n" . '<span class="pb" data-page="3"></span>', $article );
 		$this->assertSame( 2, substr_count( $article, 'class="pb"' ) );
+	}
+
+	public function test_the_contents_collapse_keeps_its_colors_on_the_web_and_is_flat_for_the_pdf(): void {
+		$html = '<section class="wp-block-group toc">' . "\n"
+			. '<details class="wp-block-details toc__details has-text-color" style="color:#123456"><summary>Contents</summary><ol class="wp-block-axell-regulation-contents toc__list"></ol></details>' . "\n"
+			. '<aside class="wp-block-group callout"><p>Read.</p></aside>' . "\n" . '</section>' . "\n\n"
+			. '<section id="chapter-1" class="wp-block-group chapter"><h2 class="wp-block-heading chapter__title" id="chapter-1-title">One</h2></section>';
+
+		$article = Regulation_Markup::article( $html );
+
+		$this->assertStringContainsString( '<nav class="toc" aria-labelledby="toc-title"><details class="toc__details" style="color:#123456"><summary class="toc__summary"><h2 class="toc__title" id="toc-title">Contents</h2></summary><ol class="toc__list"><li><a href="#chapter-1">One</a></li></ol></details>', $article );
+		$this->assertSame( 1, substr_count( $article, '<ol' ), 'The list the block renders is the one filled.' );
+		$this->assertStringContainsString( '<nav class="toc" aria-labelledby="toc-title"><h2 class="toc__title" id="toc-title">Contents</h2><ol class="toc__list"><li><a href="#chapter-1">One</a></li></ol><aside class="callout">', Regulation_Markup::flat_contents( $article ) );
 	}
 
 	public function test_references_take_the_number_of_the_clause_or_chapter_where_it_is(): void {
@@ -154,7 +166,7 @@ final class RegulationTest extends TestCase {
 		$this->assertSame( 'ACME &amp; Co · ACME &amp; Co', Regulation_Fields::replace( '{company} · {Company}', $attrs ) );
 		$this->assertSame( 'Rua A, 1 Rua A, 1 Rua A, 1', Regulation_Fields::replace( '{address} {endereço} {endereco}', array( 'address' => 'Rua A, 1' ) + $attrs ), 'The English slug, and the translated label (Endereço) with or without accents.' );
 		$this->assertSame( 'ACME &amp; Co ACME &amp; Co ACME &amp; Co', Regulation_Fields::replace( '{razao_social} {razão_social} {Razão Social}', $attrs ), 'The translated name of the placeholder (i18n), accents and case aside (remove_accents()).' );
-		$this->assertSame( '1 1', Regulation_Fields::replace( '{cnpj} {CNPJ}', array( 'document' => '1' ) ) );
+		$this->assertSame( '<span class="nowrap">1</span> <span class="nowrap">1</span>', Regulation_Fields::replace( '{cnpj} {CNPJ}', array( 'document' => '1' ) ), 'The CNPJ never breaks at its hyphen.' );
 		$this->assertSame( '2026 2026', Regulation_Fields::replace( '{year} {Year}', array( 'year' => '2026' ) ), 'The year is a field of its own, not the date\'s.' );
 		$this->assertSame( '{email} {bonus_rate}', Regulation_Fields::replace( '{email} {bonus_rate}', $attrs ), 'Values used once are text, not fields.' );
 		$this->assertSame( '{unknown} {}', Regulation_Fields::replace( '{unknown} {}', $attrs ), 'Unknown names stay.' );
@@ -184,7 +196,6 @@ final class RegulationTest extends TestCase {
 		$this->assertStringContainsString( 'Clause 3.3 — ', $html, 'Chapter III starts at clause 3.' );
 		$this->assertStringContainsString( '<span class="toc__page">24</span>', $html );
 		$this->assertStringContainsString( 'V – ', $html, 'Terms items in roman numerals.' );
-		$this->assertStringNotContainsString( 'class="lb"', $html );
 		$this->assertStringContainsString( 'src="cover.png"', $html );
 		$this->assertStringContainsString( "url('fonts/LiberationSerif-Regular.ttf')", $html );
 	}

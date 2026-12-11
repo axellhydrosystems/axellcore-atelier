@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T13:40:29+00:00\n"
+"POT-Creation-Date: 2026-12-11T23:12:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: axellcore-atelier\n"
 
 #. Plugin Name of the plugin
 #: axellcore-atelier.php
-#: includes/class-activator.php:318
+#: includes/class-activator.php:187
 #: includes/class-classic-template.php:64
 #: includes/class-icons.php:73
 msgid "Atelier Axell"
@@ -37,1002 +37,2791 @@ msgstr ""
 msgid "Axell"
 msgstr ""
 
-#: build/regulation-actions/render.php:23
-#: build/regulation-dialog/render.php:46
-#: src/regulation-actions/render.php:23
-#: src/regulation-dialog/render.php:46
+#: build/regulation-actions/render.php:20
+#: src/regulation-actions/render.php:20
 msgid "Regulation"
 msgstr ""
 
-#: build/regulation-actions/render.php:26
-#: build/regulation-dialog/render.php:48
-#: src/regulation-actions/render.php:26
-#: src/regulation-dialog/render.php:48
-msgid "Open PDF"
-msgstr ""
-
-#: build/regulation-actions/render.php:29
-#: build/regulation-dialog/render.php:49
-#: src/regulation-actions/render.php:29
-#: src/regulation-dialog/render.php:49
-msgid "Close"
-msgstr ""
-
 #: build/regulation-dialog/render.php:44
-#: build/regulation-dialog/render.php:52
-#: includes/class-regulation.php:557
+#: build/regulation-dialog/render.php:48
+#: includes/class-regulation.php:657
 #: src/regulation-dialog/render.php:44
-#: src/regulation-dialog/render.php:52
+#: src/regulation-dialog/render.php:48
 msgid "Atelier Axell regulation"
 msgstr ""
 
-#: build/regulation-dialog/render.php:47
-#: src/regulation-dialog/render.php:47
-msgid "Open in a new tab"
-msgstr ""
-
-#: build/regulation-dialog/render.php:54
-#: includes/class-regulation.php:926
-#: src/regulation-dialog/render.php:54
+#: build/regulation-dialog/render.php:50
+#: includes/class-regulation.php:1178
+#: src/regulation-dialog/render.php:50
 msgid "The regulation could not be loaded."
 msgstr ""
 
-#: build/regulation-dialog/render.php:55
-#: src/regulation-dialog/render.php:55
+#: build/regulation-dialog/render.php:51
+#: src/regulation-dialog/render.php:51
 msgid "Open the regulation"
 msgstr ""
 
-#: content/regulation.php:25
+#: content/atelier-page.php:17
+msgctxt "atelier page label"
+msgid "Spa suite with a freestanding stone bathtub and a night view"
+msgstr ""
+
+#: content/atelier-page.php:17
+msgctxt "atelier page layer name"
+msgid "Hero"
+msgstr ""
+
+#: content/atelier-page.php:18
+msgctxt "atelier page attribute"
+msgid "Spa suite with a freestanding stone bathtub and a night view"
+msgstr ""
+
+#: content/atelier-page.php:18
+msgctxt "atelier page layer name"
+msgid "Hero header"
+msgstr ""
+
+#: content/atelier-page.php:20
+#: content/atelier-page.php:392
+msgctxt "atelier page text"
+msgid "Atelier Axell"
+msgstr ""
+
+#: content/atelier-page.php:24
+#: content/atelier-page.php:78
+msgctxt "atelier page text"
+msgid "The Axell World"
+msgstr ""
+
+#: content/atelier-page.php:28
+#: content/atelier-page.php:88
+#: content/atelier-page.php:120
+#: content/atelier-page.php:160
+#: content/atelier-page.php:204
+#: content/atelier-page.php:248
+#: content/atelier-page.php:288
+#: content/atelier-page.php:342
+#: content/atelier-page.php:388
+#: content/atelier-page.php:610
+#: content/atelier-page.php:669
+#: content/atelier-page.php:712
+#: content/atelier-page.php:804
+#: content/atelier-page.php:824
+msgctxt "atelier page layer name"
+msgid "Content"
+msgstr ""
+
+#: content/atelier-page.php:31
+msgctxt "atelier page layer name"
+msgid "Edition"
+msgstr ""
+
+#: content/atelier-page.php:32
+msgctxt "atelier page text"
+msgid "Lumière Edition · 2026"
+msgstr ""
+
+#: content/atelier-page.php:36
+msgctxt "atelier page text"
+msgid "The Atelier is the place where creating<br>meets <em>living</em>."
+msgstr ""
+
+#: content/atelier-page.php:40
+msgctxt "atelier page text"
+msgid "A club <em>by invitation</em>. For architects and designers who turn the bath into a work of art, the SPA into poetry and the project into memory."
+msgstr ""
+
+#: content/atelier-page.php:45
+#: content/atelier-page.php:829
+msgctxt "atelier page text"
+msgid "Request membership"
+msgstr ""
+
+#: content/atelier-page.php:49
+msgctxt "atelier page text"
+msgid "Read the invitation"
+msgstr ""
+
+#: content/atelier-page.php:55
+msgctxt "atelier page layer name"
+msgid "Summary"
+msgstr ""
+
+#: content/atelier-page.php:55
+msgctxt "atelier page label"
+msgid "Program summary"
+msgstr ""
+
+#: content/atelier-page.php:56
+msgctxt "atelier page attribute"
+msgid "Program summary"
+msgstr ""
+
+#: content/atelier-page.php:58
+msgctxt "atelier page text"
+msgid "\"You don't get in.<br>You are welcomed.\""
+msgstr ""
+
+#: content/atelier-page.php:64
+msgctxt "atelier page text"
+msgid "Join and<br><em>compete</em>.<br><strong>Prizes, trips and bonuses every month.</strong>"
+msgstr ""
+
+#: content/atelier-page.php:76
+msgctxt "atelier page layer name"
+msgid "Hero footer"
+msgstr ""
+
+#: content/atelier-page.php:82
+msgctxt "atelier page text"
+msgid "A club by curation"
+msgstr ""
+
+#: content/atelier-page.php:87
+msgctxt "atelier page layer name"
+msgid "Invitation"
+msgstr ""
+
+#: content/atelier-page.php:90
+msgctxt "atelier page layer name"
+msgid "Side"
+msgstr ""
+
+#: content/atelier-page.php:92
+msgctxt "atelier page text"
+msgid "Invitation"
+msgstr ""
+
+#: content/atelier-page.php:96
+msgctxt "atelier page text"
+msgid "<strong>Specifying is not enough. You have to <em>feel</em></strong>!"
+msgstr ""
+
+#: content/atelier-page.php:100
+#: content/atelier-page.php:806
+msgctxt "atelier page layer name"
+msgid "Text"
+msgstr ""
+
+#: content/atelier-page.php:103
+msgctxt "atelier page text"
+msgid "There are gestures in the bath that deserve to be designed by <em>special hands</em>.<br>There are projects that call for <em>an author's care</em>.<br>And there are professionals whom Axell <em>recognizes by signature</em>."
+msgstr ""
+
+#: content/atelier-page.php:107
+msgctxt "atelier page text"
+msgid "You have to choose the way you would choose a work of art for your own home - because every bathtub, every SPA, every detail carries the gesture of whoever chose it. Architects and designers choose out of conviction. And we recognize that."
+msgstr ""
+
+#: content/atelier-page.php:111
+msgctxt "atelier page text"
+msgid "Atelier Axell is a club by selection. Discreet. Curated. Made for the few professionals who design extraordinary projects with Axell pieces and turn the product into memory."
+msgstr ""
+
+#: content/atelier-page.php:112
+msgctxt "atelier page text"
+msgid "— Axell Curation &amp; Signature"
+msgstr ""
+
+#: content/atelier-page.php:119
+msgctxt "atelier page layer name"
+msgid "Manifesto"
+msgstr ""
+
+#: content/atelier-page.php:124
+msgctxt "atelier page text"
+msgid "Manifesto"
+msgstr ""
+
+#: content/atelier-page.php:128
+msgctxt "atelier page text"
+msgid "Four pillars. One <em>signature</em>."
+msgstr ""
+
+#: content/atelier-page.php:134
+msgctxt "atelier page text"
+msgid "Specifiers choose out of conviction. And the club was built on four pillars that give that conviction back as <em>recognition</em>, <em>reward</em>, <em>experience</em> and <em>visibility</em>."
+msgstr ""
+
+#: content/atelier-page.php:140
+msgctxt "atelier page layer name"
+msgid "Pillars"
+msgstr ""
+
+#: content/atelier-page.php:141
+msgctxt "atelier page layer name"
+msgid "Recognition"
+msgstr ""
+
+#: content/atelier-page.php:142
+msgctxt "atelier page text"
+msgid "<strong>Recognition</strong><br>An authorship seal for those who design extraordinary spaces. Your signature, valued by Axell."
+msgstr ""
+
+#: content/atelier-page.php:145
+msgctxt "atelier page layer name"
+msgid "Reward"
+msgstr ""
+
+#: content/atelier-page.php:146
+msgctxt "atelier page text"
+msgid "<strong>Reward</strong><br>A bonus for every completed sale. The partnership in numbers, with transparency."
+msgstr ""
+
+#: content/atelier-page.php:149
+msgctxt "atelier page layer name"
+msgid "Experience"
+msgstr ""
+
+#: content/atelier-page.php:150
+msgctxt "atelier page text"
+msgid "<strong>Experience</strong>Trips, dinners and curation worthy of your talent. Moments that feed your repertoire."
+msgstr ""
+
+#: content/atelier-page.php:153
+msgctxt "atelier page layer name"
+msgid "Visibility"
+msgstr ""
+
+#: content/atelier-page.php:154
+msgctxt "atelier page text"
+msgid "<strong>Visibility</strong><br>Your projects get Axell's authorial voice (editorial publication, press and social media)."
+msgstr ""
+
+#: content/atelier-page.php:159
+msgctxt "atelier page layer name"
+msgid "The Plaque"
+msgstr ""
+
+#: content/atelier-page.php:164
+msgctxt "atelier page text"
+msgid "The Plaque"
+msgstr ""
+
+#: content/atelier-page.php:168
+msgctxt "atelier page text"
+msgid "The <em>member</em> plaque"
+msgstr ""
+
+#: content/atelier-page.php:171
+#: content/atelier-page.php:700
+msgctxt "atelier page layer name"
+msgid "Notice"
+msgstr ""
+
+#: content/atelier-page.php:172
+msgctxt "atelier page text"
+msgid "EXCLUSIVITY - SUSTAINABILITY"
+msgstr ""
+
+#: content/atelier-page.php:176
+msgctxt "atelier page text"
+msgid "<em>A unique</em> <em>piece&nbsp;</em> <em>made</em> <em>from the new</em> <em>composite</em> <em>“Axell Stone”, a</em> <em>sustainable</em> <em>residue</em> <em>that</em> <em>turns</em> <em>into art!</em>"
+msgstr ""
+
+#: content/atelier-page.php:180
+msgctxt "atelier page text"
+msgid "A <em>unique</em> piece, a work of art. Engraved with the professional's name and the ATELIER AXELL seal."
+msgstr ""
+
+#: content/atelier-page.php:183
+msgctxt "atelier page layer name"
+msgid "Specifications"
+msgstr ""
+
+#: content/atelier-page.php:185
+msgctxt "atelier page text"
+msgid "<strong>Abstractism</strong><br>Every piece carries a unique abstract design, created by the Axell curators. No motif repeats."
+msgstr ""
+
+#: content/atelier-page.php:189
+msgctxt "atelier page text"
+msgid "<strong>Exclusivity</strong><br>Every plaque is born with the professional's name, made with care and professionalism."
+msgstr ""
+
+#: content/atelier-page.php:203
+#: content/atelier-page.php:232
+msgctxt "atelier page layer name"
+msgid "Protagonists"
+msgstr ""
+
+#: content/atelier-page.php:208
+msgctxt "atelier page text"
+msgid "Protagonists"
+msgstr ""
+
+#: content/atelier-page.php:212
+msgctxt "atelier page text"
+msgid "The specifier."
+msgstr ""
+
+#: content/atelier-page.php:218
+msgctxt "atelier page text"
+msgid "Axell recognizes the professionals who turn bathtubs and SPAs into <em>extraordinary moments</em>."
+msgstr ""
+
+#: content/atelier-page.php:222
+msgctxt "atelier page text"
+msgid "Before the sale, there is the eye that chooses."
+msgstr ""
+
+#: content/atelier-page.php:226
+msgctxt "atelier page text"
+msgid "Before the gesture, there is the hand that draws."
+msgstr ""
+
+#: content/atelier-page.php:233
+msgctxt "atelier page layer name"
+msgid "You sign the spaces"
+msgstr ""
+
+#: content/atelier-page.php:234
+msgctxt "atelier page text"
+msgid "<strong>You sign the spaces</strong><br>You detail the project, choose the product, validate the ritual. Your hand is in every moment: from the first sketch to the last finish."
+msgstr ""
+
+#: content/atelier-page.php:237
+msgctxt "atelier page layer name"
+msgid "You educate the client"
+msgstr ""
+
+#: content/atelier-page.php:238
+msgctxt "atelier page text"
+msgid "<strong>You educate the client</strong><br>You recommend with curation, clarify technical differences, close the specification before the purchase. You are the voice of trust."
+msgstr ""
+
+#: content/atelier-page.php:241
+msgctxt "atelier page layer name"
+msgid "You build the brand"
+msgstr ""
+
+#: content/atelier-page.php:242
+msgctxt "atelier page text"
+msgid "<strong>You build the brand</strong><br>Every project is a chapter of content. You are Axell's technical and authorial voice in the field. The brand speaks through the works."
+msgstr ""
+
+#: content/atelier-page.php:247
+#: content/atelier-page.php:268
+msgctxt "atelier page layer name"
+msgid "Promises"
+msgstr ""
+
+#: content/atelier-page.php:252
+msgctxt "atelier page text"
+msgid "Proposal"
+msgstr ""
+
+#: content/atelier-page.php:256
+msgctxt "atelier page text"
+msgid "Four promises. One <em>signature</em>: Axell."
+msgstr ""
+
+#: content/atelier-page.php:262
+msgctxt "atelier page text"
+msgid "Being a member of Atelier Axell means holding a select place among the professionals who design Brazilian well-being. A discreet community, curated by Axell."
+msgstr ""
+
+#: content/atelier-page.php:269
+msgctxt "atelier page layer name"
+msgid "Real reward"
+msgstr ""
+
+#: content/atelier-page.php:270
+msgctxt "atelier page text"
+msgid "<strong>Real reward</strong><br>A bonus for every completed sale, with no intermediaries. Transparent value."
+msgstr ""
+
+#: content/atelier-page.php:273
+msgctxt "atelier page layer name"
+msgid "Constant curation"
+msgstr ""
+
+#: content/atelier-page.php:274
+msgctxt "atelier page text"
+msgid "<strong>Constant curation</strong><br>Events, trips and meetings designed down to the detail: from the exclusive dinner to immersion in trade events."
+msgstr ""
+
+#: content/atelier-page.php:277
+msgctxt "atelier page layer name"
+msgid "Editorial visibility"
+msgstr ""
+
+#: content/atelier-page.php:278
+msgctxt "atelier page text"
+msgid "<strong>Editorial visibility</strong><br>Your projects get Axell's authorial voice, published on official channels and partner press."
+msgstr ""
+
+#: content/atelier-page.php:281
+msgctxt "atelier page layer name"
+msgid "Belonging"
+msgstr ""
+
+#: content/atelier-page.php:282
+msgctxt "atelier page text"
+msgid "<strong>Belonging</strong><br>A place among the few professionals Axell recognizes by signature. Discreet, curated, permanent."
+msgstr ""
+
+#: content/atelier-page.php:287
+msgctxt "atelier page layer name"
+msgid "Concept"
+msgstr ""
+
+#: content/atelier-page.php:292
+msgctxt "atelier page text"
+msgid "The Name"
+msgstr ""
+
+#: content/atelier-page.php:296
+msgctxt "atelier page text"
+msgid "An <em>exclusive</em> space."
+msgstr ""
+
+#: content/atelier-page.php:301
+msgctxt "atelier page text"
+msgid "“The Atelier is the place where <em>creating</em> meets <em>living</em>. It is the workshop where things begin, the altar of architecting. It is neither a building nor a dwelling: it is gesture, it is dream, it is creating!”"
+msgstr ""
+
+#: content/atelier-page.php:308
+msgctxt "atelier page text"
+msgid "Why Atelier?"
+msgstr ""
+
+#: content/atelier-page.php:312
+msgctxt "atelier page layer name"
+msgid "Space"
+msgstr ""
+
+#: content/atelier-page.php:313
+msgctxt "atelier page text"
+msgid "<strong>Space</strong><br>A space for <em>creation</em>, not a showroom."
+msgstr ""
+
+#: content/atelier-page.php:316
+msgctxt "atelier page layer name"
+msgid "Stance"
+msgstr ""
+
+#: content/atelier-page.php:317
+msgctxt "atelier page text"
+msgid "<strong>Stance</strong><br>You are not a <em>client</em>. You are an author."
+msgstr ""
+
+#: content/atelier-page.php:320
+msgctxt "atelier page layer name"
+msgid "Method"
+msgstr ""
+
+#: content/atelier-page.php:321
+msgctxt "atelier page text"
+msgid "<strong>Method</strong><br>Curation and <em>craft</em>. Practice, not just purchase."
+msgstr ""
+
+#: content/atelier-page.php:324
+msgctxt "atelier page layer name"
+msgid "Scale"
+msgstr ""
+
+#: content/atelier-page.php:325
+msgctxt "atelier page text"
+msgid "<strong>Scale</strong><br>An intimate workshop. It belongs to the <em>few</em>, with depth."
+msgstr ""
+
+#: content/atelier-page.php:328
+msgctxt "atelier page layer name"
+msgid "Origin"
+msgstr ""
+
+#: content/atelier-page.php:329
+msgctxt "atelier page text"
+msgid "<strong>Origin</strong>Editorial aesthetics, museum, <em>maison</em>."
+msgstr ""
+
+#: content/atelier-page.php:332
+msgctxt "atelier page layer name"
+msgid "Brand"
+msgstr ""
+
+#: content/atelier-page.php:333
+msgctxt "atelier page text"
+msgid "<strong>Brand</strong><br>Axell as the <em>origin</em>, not as a sponsor."
+msgstr ""
+
+#: content/atelier-page.php:341
+msgctxt "atelier page layer name"
+msgid "Journey"
+msgstr ""
+
+#: content/atelier-page.php:346
+msgctxt "atelier page text"
+msgid "How to Join"
+msgstr ""
+
+#: content/atelier-page.php:350
+msgctxt "atelier page text"
+msgid "Four steps <em>to the club</em>."
+msgstr ""
+
+#: content/atelier-page.php:356
+msgctxt "atelier page text"
+msgid "A simple, elegant journey that respects your time. No bureaucracy,  just curation."
+msgstr ""
+
+#: content/atelier-page.php:361
+msgctxt "atelier page layer name"
+msgid "Steps"
+msgstr ""
+
+#: content/atelier-page.php:362
+msgctxt "atelier page layer name"
+msgid "Request"
+msgstr ""
+
+#: content/atelier-page.php:363
+msgctxt "atelier page text"
+msgid "<em>Request</em><br><strong>Go to the club page</strong><br>You enter the ATELIER AXELL area on the AXELL website and sign up."
+msgstr ""
+
+#: content/atelier-page.php:366
+msgctxt "atelier page layer name"
+msgid "Registration"
+msgstr ""
+
+#: content/atelier-page.php:367
+msgctxt "atelier page text"
+msgid "<em>Registration</em><br><strong>Tell us about your authorship</strong><br>Name, office, CAU/CREA, portfolio and the signed regulation"
+msgstr ""
+
+#: content/atelier-page.php:370
+msgctxt "atelier page layer name"
+msgid "Curation"
+msgstr ""
+
+#: content/atelier-page.php:371
+msgctxt "atelier page text"
+msgid "<em>Curation</em><br><strong>Axell approval</strong><br>The Axell team reads, understands your profile and grants access."
+msgstr ""
+
+#: content/atelier-page.php:374
+msgctxt "atelier page layer name"
+msgid "Onboarding"
+msgstr ""
+
+#: content/atelier-page.php:375
+msgctxt "atelier page text"
+msgid "<em>Onboarding</em><br><strong>Welcome to the club</strong><br>You receive a welcome e-mail. Exclusive invitation to join the INSTAGRAM ATELIER AXELL"
+msgstr ""
+
+#: content/atelier-page.php:381
+msgctxt "atelier page text"
+msgid "“You don't get in. <em>You are welcomed</em>.”"
+msgstr ""
+
+#: content/atelier-page.php:387
+msgctxt "atelier page layer name"
+msgid "Levels"
+msgstr ""
+
+#: content/atelier-page.php:396
+msgctxt "atelier page text"
+msgid "More than taking part.<br>It's living <em>extraordinary experiences</em>."
+msgstr ""
+
+#: content/atelier-page.php:402
+msgctxt "atelier page text"
+msgid "Being part of <em>Atelier Axell</em> means access to special opportunities. Take part in exclusive prize draws and discover events, destinations and experiences that broaden repertoires and connections."
+msgstr ""
+
+#: content/atelier-page.php:407
+msgctxt "atelier page layer name"
+msgid "Subtitle"
+msgstr ""
+
+#: content/atelier-page.php:409
+msgctxt "atelier page text"
+msgid "Experiences waiting for you"
+msgstr ""
+
+#: content/atelier-page.php:413
+msgctxt "atelier page layer name"
+msgid "Cards"
+msgstr ""
+
+#: content/atelier-page.php:414
+msgctxt "atelier page layer name"
+msgid "Revestir"
+msgstr ""
+
+#: content/atelier-page.php:415
+#: content/atelier-page.php:443
+#: content/atelier-page.php:471
+#: content/atelier-page.php:499
+#: content/atelier-page.php:527
+#: content/atelier-page.php:555
+msgctxt "atelier page layer name"
+msgid "Image"
+msgstr ""
+
+#: content/atelier-page.php:416
+msgctxt "atelier page attribute"
+msgid "Revestir — São Paulo"
+msgstr ""
+
+#: content/atelier-page.php:419
+#: content/atelier-page.php:447
+#: content/atelier-page.php:475
+#: content/atelier-page.php:503
+#: content/atelier-page.php:531
+#: content/atelier-page.php:559
+msgctxt "atelier page layer name"
+msgid "Body"
+msgstr ""
+
+#: content/atelier-page.php:421
+msgctxt "atelier page text"
+msgid "Prize draw · January 20"
+msgstr ""
+
+#: content/atelier-page.php:425
+msgctxt "atelier page text"
+msgid "Revestir"
+msgstr ""
+
+#: content/atelier-page.php:429
+#: content/atelier-page.php:457
+msgctxt "atelier page text"
+msgid "São Paulo | SP"
+msgstr ""
+
+#: content/atelier-page.php:432
+#: content/atelier-page.php:460
+#: content/atelier-page.php:488
+#: content/atelier-page.php:516
+#: content/atelier-page.php:544
+#: content/atelier-page.php:572
+msgctxt "atelier page layer name"
+msgid "Trip"
+msgstr ""
+
+#: content/atelier-page.php:433
+msgctxt "atelier page text"
+msgid "Trip in February"
+msgstr ""
+
+#: content/atelier-page.php:437
+msgctxt "atelier page text"
+msgid "An immersion in the main trends, launches and innovations in coverings and finishes."
+msgstr ""
+
+#: content/atelier-page.php:442
+msgctxt "atelier page layer name"
+msgid "FEICON"
+msgstr ""
+
+#: content/atelier-page.php:444
+msgctxt "atelier page attribute"
+msgid "FEICON — São Paulo"
+msgstr ""
+
+#: content/atelier-page.php:449
+msgctxt "atelier page text"
+msgid "Prize draw · February 26"
+msgstr ""
+
+#: content/atelier-page.php:453
+msgctxt "atelier page text"
+msgid "FEICON"
+msgstr ""
+
+#: content/atelier-page.php:461
+msgctxt "atelier page text"
+msgid "Trip in April"
+msgstr ""
+
+#: content/atelier-page.php:465
+msgctxt "atelier page text"
+msgid "A meeting with the main novelties, technologies and solutions of the construction industry."
+msgstr ""
+
+#: content/atelier-page.php:470
+msgctxt "atelier page layer name"
+msgid "ADIT ARQUIT 2027"
+msgstr ""
+
+#: content/atelier-page.php:472
+msgctxt "atelier page attribute"
+msgid "ADIT ARQUIT — Rio de Janeiro"
+msgstr ""
+
+#: content/atelier-page.php:477
+msgctxt "atelier page text"
+msgid "Prize draw · March 31"
+msgstr ""
+
+#: content/atelier-page.php:481
+msgctxt "atelier page text"
+msgid "ADIT ARQUIT 2027"
+msgstr ""
+
+#: content/atelier-page.php:485
+msgctxt "atelier page text"
+msgid "Rio de Janeiro | RJ"
+msgstr ""
+
+#: content/atelier-page.php:489
+msgctxt "atelier page text"
+msgid "Trip in May"
+msgstr ""
+
+#: content/atelier-page.php:493
+msgctxt "atelier page text"
+msgid "Inspiration, knowledge and connections on architecture, real estate and urban development."
+msgstr ""
+
+#: content/atelier-page.php:498
+msgctxt "atelier page layer name"
+msgid "Salão de Gramado"
+msgstr ""
+
+#: content/atelier-page.php:500
+msgctxt "atelier page attribute"
+msgid "Salão de Gramado — Gramado"
+msgstr ""
+
+#: content/atelier-page.php:505
+msgctxt "atelier page text"
+msgid "Prize draw · April 30"
+msgstr ""
+
+#: content/atelier-page.php:509
+msgctxt "atelier page text"
+msgid "Salão de Gramado"
+msgstr ""
+
+#: content/atelier-page.php:513
+msgctxt "atelier page text"
+msgid "Gramado | RS"
+msgstr ""
+
+#: content/atelier-page.php:517
+msgctxt "atelier page text"
+msgid "Trip in June"
+msgstr ""
+
+#: content/atelier-page.php:521
+msgctxt "atelier page text"
+msgid "A meeting with design, creativity and the novelties of the furniture and decor world."
+msgstr ""
+
+#: content/atelier-page.php:526
+msgctxt "atelier page layer name"
+msgid "FIMMA"
+msgstr ""
+
+#: content/atelier-page.php:528
+msgctxt "atelier page attribute"
+msgid "FIMMA — Bento Gonçalves"
+msgstr ""
+
+#: content/atelier-page.php:533
+msgctxt "atelier page text"
+msgid "Prize draw · May 31"
+msgstr ""
+
+#: content/atelier-page.php:537
+msgctxt "atelier page text"
+msgid "FIMMA"
+msgstr ""
+
+#: content/atelier-page.php:541
+msgctxt "atelier page text"
+msgid "Bento Gonçalves | RS"
+msgstr ""
+
+#: content/atelier-page.php:545
+msgctxt "atelier page text"
+msgid "Trip in August"
+msgstr ""
+
+#: content/atelier-page.php:549
+msgctxt "atelier page text"
+msgid "Technologies, trends and innovations that move the furniture industry."
+msgstr ""
+
+#: content/atelier-page.php:554
+msgctxt "atelier page layer name"
+msgid "Caminho das Nuvens"
+msgstr ""
+
+#: content/atelier-page.php:556
+msgctxt "atelier page attribute"
+msgid "Caminho das Nuvens — Bom Retiro"
+msgstr ""
+
+#: content/atelier-page.php:561
+msgctxt "atelier page text"
+msgid "Prize draw · June 30"
+msgstr ""
+
+#: content/atelier-page.php:565
+msgctxt "atelier page text"
+msgid "Caminho das Nuvens"
+msgstr ""
+
+#: content/atelier-page.php:569
+msgctxt "atelier page text"
+msgid "Bom Retiro | SC"
+msgstr ""
+
+#: content/atelier-page.php:573
+msgctxt "atelier page text"
+msgid "Trip in September"
+msgstr ""
+
+#: content/atelier-page.php:577
+msgctxt "atelier page text"
+msgid "A lodging experience for two, with contemplation and a connection with nature."
+msgstr ""
+
+#: content/atelier-page.php:583
+msgctxt "atelier page layer name"
+msgid "Final call"
+msgstr ""
+
+#: content/atelier-page.php:587
+msgctxt "atelier page text"
+msgid "The best experiences begin with <em>a connection</em>."
+msgstr ""
+
+#: content/atelier-page.php:593
+msgctxt "atelier page text"
+msgid "Not part of <em>Atelier Axell</em> yet? Sign up and discover the benefits of belonging to our club."
+msgstr ""
+
+#: content/atelier-page.php:600
+msgctxt "atelier page text"
+msgid "Join the Atelier"
+msgstr ""
+
+#: content/atelier-page.php:609
+#: content/atelier-page.php:630
+msgctxt "atelier page layer name"
+msgid "Benefits"
+msgstr ""
+
+#: content/atelier-page.php:614
+msgctxt "atelier page text"
+msgid "Benefits"
+msgstr ""
+
+#: content/atelier-page.php:618
+msgctxt "atelier page text"
+msgid "Rewards worthy of your <em>talent</em>."
+msgstr ""
+
+#: content/atelier-page.php:624
+msgctxt "atelier page text"
+msgid "From the bonus to the plaque, from early launches to trips. Every benefit was designed to respect the craft, the time and the influence of the author."
+msgstr ""
+
+#: content/atelier-page.php:631
+msgctxt "atelier page layer name"
+msgid "Exclusive area"
+msgstr ""
+
+#: content/atelier-page.php:632
+msgctxt "atelier page text"
+msgid "<strong>Exclusive area</strong><br>History of recognition, registered projects and active campaigns in a private dashboard."
+msgstr ""
+
+#: content/atelier-page.php:635
+msgctxt "atelier page layer name"
+msgid "Premium materials"
+msgstr ""
+
+#: content/atelier-page.php:636
+msgctxt "atelier page text"
+msgid "<strong>Materials </strong><br>Catalogs, CAD blocks, technical manuals and a complete library of specifications."
+msgstr ""
+
+#: content/atelier-page.php:639
+msgctxt "atelier page layer name"
+msgid "Priority support"
+msgstr ""
+
+#: content/atelier-page.php:640
+msgctxt "atelier page text"
+msgid "<strong>Priority support</strong><br>Service from an Axell consultant dedicated to your office, a direct channel."
+msgstr ""
+
+#: content/atelier-page.php:643
+msgctxt "atelier page layer name"
+msgid "Product consulting"
+msgstr ""
+
+#: content/atelier-page.php:644
+msgctxt "atelier page text"
+msgid "<strong>Product consulting</strong><br>Specialized technical support for bathtubs, SPAs and complete lines."
+msgstr ""
+
+#: content/atelier-page.php:647
+msgctxt "atelier page layer name"
+msgid "Early launches"
+msgstr ""
+
+#: content/atelier-page.php:648
+msgctxt "atelier page text"
+msgid "<strong>Early launches</strong><br>Knowledge of novelties before the market, with pre-sale and samples."
+msgstr ""
+
+#: content/atelier-page.php:651
+msgctxt "atelier page layer name"
+msgid "Exclusive training"
+msgstr ""
+
+#: content/atelier-page.php:652
+msgctxt "atelier page text"
+msgid "<strong>Exclusive training</strong><br>Invitations to workshops, technical classes and product immersions at the factory."
+msgstr ""
+
+#: content/atelier-page.php:655
+msgctxt "atelier page layer name"
+msgid "Digital member seal"
+msgstr ""
+
+#: content/atelier-page.php:656
+msgctxt "atelier page text"
+msgid "<strong>Digital member seal</strong><br>Official Atelier Axell seal for your website, social media and office materials."
+msgstr ""
+
+#: content/atelier-page.php:659
+msgctxt "atelier page layer name"
+msgid "Partner directory"
+msgstr ""
+
+#: content/atelier-page.php:660
+msgctxt "atelier page text"
+msgid "<strong>Partner directory</strong><br>Featured placement in social media and websites with a professional signature."
+msgstr ""
+
+#: content/atelier-page.php:663
+msgctxt "atelier page layer name"
+msgid "Member plaque"
+msgstr ""
+
+#: content/atelier-page.php:664
+msgctxt "atelier page text"
+msgid "<strong>Member plaque</strong><br>A unique piece, a work of art, engraved with the architect's name."
+msgstr ""
+
+#: content/atelier-page.php:668
+msgctxt "atelier page layer name"
+msgid "Awards"
+msgstr ""
+
+#: content/atelier-page.php:671
+msgctxt "atelier page text"
+msgid "Club awards"
+msgstr ""
+
+#: content/atelier-page.php:676
+msgctxt "atelier page text"
+msgid "Vouchers"
+msgstr ""
+
+#: content/atelier-page.php:680
+msgctxt "atelier page text"
+msgid "Axell products"
+msgstr ""
+
+#: content/atelier-page.php:684
+msgctxt "atelier page text"
+msgid "Gastronomic experiences"
+msgstr ""
+
+#: content/atelier-page.php:688
+msgctxt "atelier page text"
+msgid "Premium stays"
+msgstr ""
+
+#: content/atelier-page.php:692
+msgctxt "atelier page text"
+msgid "Trips &amp; upgrades"
+msgstr ""
+
+#: content/atelier-page.php:696
+msgctxt "atelier page text"
+msgid "Fairs &amp; events"
+msgstr ""
+
+#: content/atelier-page.php:711
+msgctxt "atelier page layer name"
+msgid "Editorial"
+msgstr ""
+
+#: content/atelier-page.php:716
+msgctxt "atelier page text"
+msgid "Editorial"
+msgstr ""
+
+#: content/atelier-page.php:720
+msgctxt "atelier page text"
+msgid "Your project with the <em>Axell</em> voice."
+msgstr ""
+
+#: content/atelier-page.php:724
+msgctxt "atelier page text"
+msgid "Axell turns your case into premium editorial content. A double gain: the brand gets social proof, and the partner gets technical authority and qualified visibility."
+msgstr ""
+
+#: content/atelier-page.php:728
+msgctxt "atelier page text"
+msgid "Editorial path"
+msgstr ""
+
+#: content/atelier-page.php:733
+msgctxt "atelier page text"
+msgid "Project submission"
+msgstr ""
+
+#: content/atelier-page.php:737
+msgctxt "atelier page text"
+msgid "Axell editorial curation"
+msgstr ""
+
+#: content/atelier-page.php:741
+msgctxt "atelier page text"
+msgid "Staged photography and interview"
+msgstr ""
+
+#: content/atelier-page.php:745
+msgctxt "atelier page text"
+msgid "Axell multichannel publication"
+msgstr ""
+
+#: content/atelier-page.php:749
+msgctxt "atelier page text"
+msgid "Highlight in institutional campaigns"
+msgstr ""
+
+#: content/atelier-page.php:756
+msgctxt "atelier page text"
+msgid "Where the cases appear"
+msgstr ""
+
+#: content/atelier-page.php:760
+msgctxt "atelier page layer name"
+msgid "Axell Instagram"
+msgstr ""
+
+#: content/atelier-page.php:761
+msgctxt "atelier page text"
+msgid "<strong>Axell Instagram</strong><br>Main feed"
+msgstr ""
+
+#: content/atelier-page.php:764
+msgctxt "atelier page layer name"
+msgid "Atelier Instagram"
+msgstr ""
+
+#: content/atelier-page.php:765
+msgctxt "atelier page text"
+msgid "<strong>Atelier Instagram</strong><br>The club's channel"
+msgstr ""
+
+#: content/atelier-page.php:768
+msgctxt "atelier page layer name"
+msgid "Reels & video"
+msgstr ""
+
+#: content/atelier-page.php:769
+msgctxt "atelier page text"
+msgid "<strong>Reels &amp; video</strong><br>Editorial motion"
+msgstr ""
+
+#: content/atelier-page.php:772
+msgctxt "atelier page layer name"
+msgid "Pinterest"
+msgstr ""
+
+#: content/atelier-page.php:773
+msgctxt "atelier page text"
+msgid "<strong>Pinterest</strong><br>Visual curation"
+msgstr ""
+
+#: content/atelier-page.php:776
+msgctxt "atelier page layer name"
+msgid "Editorial site"
+msgstr ""
+
+#: content/atelier-page.php:777
+msgctxt "atelier page text"
+msgid "<strong>Editorial site</strong><br>Members' portfolio"
+msgstr ""
+
+#: content/atelier-page.php:780
+msgctxt "atelier page layer name"
+msgid "Newsletter"
+msgstr ""
+
+#: content/atelier-page.php:781
+msgctxt "atelier page text"
+msgid "<strong>Newsletter</strong><br>Monthly"
+msgstr ""
+
+#: content/atelier-page.php:784
+msgctxt "atelier page layer name"
+msgid "Printed catalog"
+msgstr ""
+
+#: content/atelier-page.php:785
+msgctxt "atelier page text"
+msgid "<strong>Printed catalog</strong><br>Annual"
+msgstr ""
+
+#: content/atelier-page.php:788
+msgctxt "atelier page layer name"
+msgid "Partner press"
+msgstr ""
+
+#: content/atelier-page.php:789
+msgctxt "atelier page text"
+msgid "<strong>Partner press</strong><br>Curation"
+msgstr ""
+
+#: content/atelier-page.php:797
+msgctxt "atelier page text"
+msgid "“Every project is a <em>chapter of content</em>. Every signature, a chapter of the brand.”"
+msgstr ""
+
+#: content/atelier-page.php:803
+msgctxt "atelier page layer name"
+msgid "Call strip"
+msgstr ""
+
+#: content/atelier-page.php:805
+msgctxt "atelier page layer name"
+msgid "Call"
+msgstr ""
+
+#: content/atelier-page.php:808
+msgctxt "atelier page text"
+msgid "There are professionals who turn the bath into a <em>work of art</em>, the SPA into <em>poetry</em>, and the project into <em>memory</em>. Request your membership."
+msgstr ""
+
+#: content/atelier-page.php:812
+msgctxt "atelier page layer name"
+msgid "Action"
+msgstr ""
+
+#: content/atelier-page.php:815
+msgctxt "atelier page text"
+msgid "I want to join"
+msgstr ""
+
+#: content/atelier-page.php:823
+msgctxt "atelier page layer name"
+msgid "Membership"
+msgstr ""
+
+#: content/atelier-page.php:823
+msgctxt "atelier page label"
+msgid "Your authorship has a name and a form"
+msgstr ""
+
+#: content/atelier-page.php:824
+msgctxt "atelier page attribute"
+msgid "Your authorship has a name and a form"
+msgstr ""
+
+#: content/atelier-page.php:827
+msgctxt "atelier page layer name"
+msgid "How to apply"
+msgstr ""
+
+#: content/atelier-page.php:827
+msgctxt "atelier page label"
+msgid "How to request membership"
+msgstr ""
+
+#: content/atelier-page.php:828
+msgctxt "atelier page attribute"
+msgid "How to request membership"
+msgstr ""
+
+#: content/atelier-page.php:833
+msgctxt "atelier page text"
+msgid "Your authorship has <em>a name and a form</em>."
+msgstr ""
+
+#: content/atelier-page.php:837
+msgctxt "atelier page text"
+msgid "The invitation is open. Fill in your registration and the Axell curators respond with care to every professional. After approval, your access to the club is granted."
+msgstr ""
+
+#: content/atelier-page.php:842
+msgctxt "atelier page text"
+msgid "Registration subject to approval by the Axell curators."
+msgstr ""
+
+#: content/atelier-page.php:846
+msgctxt "atelier page text"
+msgid "Exclusive area unlocked after validation of the professional profile."
+msgstr ""
+
+#: content/atelier-page.php:850
+msgctxt "atelier page text"
+msgid "Benefits, bonuses and campaigns follow the program's current rules."
+msgstr ""
+
+#: content/atelier-page.php:854
+msgctxt "atelier page text"
+msgid "Your data is handled in accordance with the LGPD."
+msgstr ""
+
+#: content/atelier-page.php:863
+msgctxt "atelier page text"
+msgid "Authorship"
+msgstr ""
+
+#: content/atelier-page.php:866
+msgctxt "atelier page text"
+msgid "Full name"
+msgstr ""
+
+#: content/atelier-page.php:869
+msgctxt "atelier page label"
+msgid "How should we address you?"
+msgstr ""
+
+#: content/atelier-page.php:870
+msgctxt "atelier page attribute"
+msgid "How should we address you?"
+msgstr ""
+
+#: content/atelier-page.php:876
+msgctxt "atelier page text"
+msgid "Office / Studio"
+msgstr ""
+
+#: content/atelier-page.php:879
+msgctxt "atelier page label"
+msgid "Office name"
+msgstr ""
+
+#: content/atelier-page.php:880
+msgctxt "atelier page attribute"
+msgid "Office name"
+msgstr ""
+
+#: content/atelier-page.php:886
+msgctxt "atelier page text"
+msgid "Professional e-mail"
+msgstr ""
+
+#: content/atelier-page.php:889
+msgctxt "atelier page label"
+msgid "you@office.com"
+msgstr ""
+
+#: content/atelier-page.php:890
+msgctxt "atelier page attribute"
+msgid "you@office.com"
+msgstr ""
+
+#: content/atelier-page.php:896
+msgctxt "atelier page text"
+msgid "Phone"
+msgstr ""
+
+#: content/atelier-page.php:906
+msgctxt "atelier page text"
+msgid "Registration (CAU / CREA / ABD)"
+msgstr ""
+
+#: content/atelier-page.php:916
+msgctxt "atelier page text"
+msgid "Main field of work"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "Select an option"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "High-end residential architecture"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "Interior design"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "Corporate / hospitality architecture"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "Wellness · Spa · Hospitality"
+msgstr ""
+
+#: content/atelier-page.php:919
+msgctxt "atelier page label"
+msgid "Other"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page attribute"
+msgid "Select an option"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "Select an option"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "High-end residential architecture"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "Interior design"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "Corporate / hospitality architecture"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "Wellness · Spa · Hospitality"
+msgstr ""
+
+#: content/atelier-page.php:920
+msgctxt "atelier page text"
+msgid "Other"
+msgstr ""
+
+#: content/atelier-page.php:926
+msgctxt "atelier page text"
+msgid "Portfolio (URL)"
+msgstr ""
+
+#: content/atelier-page.php:929
+msgctxt "atelier page label"
+msgid "https://…"
+msgstr ""
+
+#: content/atelier-page.php:930
+msgctxt "atelier page attribute"
+msgid "https://…"
+msgstr ""
+
+#: content/atelier-page.php:934
+msgctxt "atelier page text"
+msgid "Website, Instagram or drive with projects."
+msgstr ""
+
+#: content/atelier-page.php:941
+msgctxt "atelier page text"
+msgid "Document"
+msgstr ""
+
+#: content/atelier-page.php:944
+msgctxt "atelier page text"
+msgid "Registration type"
+msgstr ""
+
+#: content/atelier-page.php:947
+msgctxt "atelier page label"
+msgid "Select"
+msgstr ""
+
+#: content/atelier-page.php:947
+msgctxt "atelier page label"
+msgid "Individual · CPF"
+msgstr ""
+
+#: content/atelier-page.php:947
+msgctxt "atelier page label"
+msgid "Legal entity · CNPJ"
+msgstr ""
+
+#: content/atelier-page.php:948
+msgctxt "atelier page attribute"
+msgid "Select"
+msgstr ""
+
+#: content/atelier-page.php:948
+msgctxt "atelier page text"
+msgid "Select"
+msgstr ""
+
+#: content/atelier-page.php:948
+msgctxt "atelier page text"
+msgid "Individual · CPF"
+msgstr ""
+
+#: content/atelier-page.php:948
+msgctxt "atelier page text"
+msgid "Legal entity · CNPJ"
+msgstr ""
+
+#: content/atelier-page.php:954
+msgctxt "atelier page text"
+msgid "CPF or CNPJ"
+msgstr ""
+
+#: content/atelier-page.php:962
+msgctxt "atelier page text"
+msgid "Used for issuing bonuses and the invoice."
+msgstr ""
+
+#: content/atelier-page.php:969
+msgctxt "atelier page text"
+msgid "Office address"
+msgstr ""
+
+#: content/atelier-page.php:978
+msgctxt "atelier page text"
+msgid "Street"
+msgstr ""
+
+#: content/atelier-page.php:981
+msgctxt "atelier page label"
+msgid "Street, Avenue, Alley…"
+msgstr ""
+
+#: content/atelier-page.php:982
+msgctxt "atelier page attribute"
+msgid "Street, Avenue, Alley…"
+msgstr ""
+
+#: content/atelier-page.php:988
+msgctxt "atelier page text"
+msgid "Number"
+msgstr ""
+
+#: content/atelier-page.php:998
+msgctxt "atelier page text"
+msgid "Address line 2"
+msgstr ""
+
+#: content/atelier-page.php:1001
+msgctxt "atelier page label"
+msgid "Suite, floor, unit"
+msgstr ""
+
+#: content/atelier-page.php:1002
+msgctxt "atelier page attribute"
+msgid "Suite, floor, unit"
+msgstr ""
+
+#: content/atelier-page.php:1008
+msgctxt "atelier page text"
+msgid "Neighborhood"
+msgstr ""
+
+#: content/atelier-page.php:1011
+msgctxt "atelier page label"
+msgid "Neighborhood"
+msgstr ""
+
+#: content/atelier-page.php:1012
+msgctxt "atelier page attribute"
+msgid "Neighborhood"
+msgstr ""
+
+#: content/atelier-page.php:1018
+msgctxt "atelier page text"
+msgid "Landmark"
+msgstr ""
+
+#: content/atelier-page.php:1021
+msgctxt "atelier page label"
+msgid "Near…"
+msgstr ""
+
+#: content/atelier-page.php:1022
+msgctxt "atelier page attribute"
+msgid "Near…"
+msgstr ""
+
+#: content/atelier-page.php:1028
+msgctxt "atelier page text"
+msgid "State"
+msgstr ""
+
+#: content/atelier-page.php:1038
+msgctxt "atelier page text"
+msgid "City"
+msgstr ""
+
+#: content/atelier-page.php:1041
+msgctxt "atelier page label"
+msgid "São Paulo"
+msgstr ""
+
+#: content/atelier-page.php:1042
+msgctxt "atelier page attribute"
+msgid "São Paulo"
+msgstr ""
+
+#: content/atelier-page.php:1048
+msgctxt "atelier page text"
+msgid "Postal code"
+msgstr ""
+
+#: content/atelier-page.php:1059
+msgctxt "atelier page text"
+msgid "Partner stores"
+msgstr ""
+
+#: content/atelier-page.php:1060
+msgctxt "atelier page text"
+msgid "Where do you usually specify Axell?"
+msgstr ""
+
+#: content/atelier-page.php:1064
+msgctxt "atelier page text"
+msgid "List up to <strong>five</strong> partner resellers or showrooms you work with. Fill in only what makes sense. Empty fields can stay blank."
+msgstr ""
+
+#: content/atelier-page.php:1069
+#: content/atelier-page.php:1079
+#: content/atelier-page.php:1089
+#: content/atelier-page.php:1099
+#: content/atelier-page.php:1109
+msgctxt "atelier page label"
+msgid "Store name · city"
+msgstr ""
+
+#: content/atelier-page.php:1070
+#: content/atelier-page.php:1080
+#: content/atelier-page.php:1090
+#: content/atelier-page.php:1100
+#: content/atelier-page.php:1110
+msgctxt "atelier page attribute"
+msgid "Store name · city"
+msgstr ""
+
+#: content/atelier-page.php:1076
+msgctxt "atelier page text"
+msgid "Partner store 2"
+msgstr ""
+
+#: content/atelier-page.php:1086
+msgctxt "atelier page text"
+msgid "Partner store 3"
+msgstr ""
+
+#: content/atelier-page.php:1096
+msgctxt "atelier page text"
+msgid "Partner store 4"
+msgstr ""
+
+#: content/atelier-page.php:1106
+msgctxt "atelier page text"
+msgid "Partner store 5"
+msgstr ""
+
+#: content/atelier-page.php:1117
+msgctxt "atelier page text"
+msgid "I have read and agree to the <a href=\"/atelier/regulamento/\" target=\"_blank\" rel=\"noopener\" class=\"aa-regulation-link\">Atelier Axell regulation</a> and to the handling of my data under the Privacy Policy and the LGPD."
+msgstr ""
+
+#: content/atelier-page.php:1124
+msgctxt "atelier page text"
+msgid "Submit"
+msgstr ""
+
+#: content/atelier-page.php:1129
+msgctxt "atelier page text"
+msgid "By submitting, you agree to receive communications from Atelier Axell. Registration subject to approval by the Axell curators."
+msgstr ""
+
+#: content/atelier-page.php:1137
+msgctxt "atelier page text"
+msgid "Your request has been sent."
+msgstr ""
+
+#: content/atelier-page.php:1141
+msgctxt "atelier page text"
+msgid "The Axell curators will contact you soon with the next step. Welcome to the Atelier."
+msgstr ""
+
+#: content/atelier-page.php:1149
+msgctxt "atelier page text"
+msgid "We could not send your request. Please try again in a moment."
+msgstr ""
+
+#: content/footer-part.php:17
+msgctxt "atelier footer layer name"
+msgid "Footer"
+msgstr ""
+
+#: content/footer-part.php:18
+msgctxt "atelier footer layer name"
+msgid "Content"
+msgstr ""
+
+#: content/footer-part.php:20
+msgctxt "atelier footer layer name"
+msgid "Brand"
+msgstr ""
+
+#: content/footer-part.php:22
+msgctxt "atelier footer attribute"
+msgid "Atelier Axell - The Axell World"
+msgstr ""
+
+#: content/footer-part.php:26
+msgctxt "atelier footer text"
+msgid "The Atelier is the place where creating meets living. A club by invitation for architects and designers who sign Brazilian well-being."
+msgstr ""
+
+#: content/footer-part.php:30
+msgctxt "atelier footer layer name"
+msgid "Navigation"
+msgstr ""
+
+#: content/footer-part.php:31
+msgctxt "atelier footer layer name"
+msgid "Footer menu"
+msgstr ""
+
+#: content/footer-part.php:31
+msgctxt "atelier footer label"
+msgid "Footer menu"
+msgstr ""
+
+#: content/footer-part.php:35
+msgctxt "atelier footer layer name"
+msgid "Bottom footer"
+msgstr ""
+
+#: content/footer-part.php:37
+msgctxt "atelier footer text"
+msgid "© 2026 Axell. All rights reserved."
+msgstr ""
+
+#: content/footer-part.php:41
+msgctxt "atelier footer text"
+msgid "Atelier Axell · Lumière Edition · 2026"
+msgstr ""
+
+#: content/header-part.php:17
+msgctxt "atelier header layer name"
+msgid "Header"
+msgstr ""
+
+#: content/header-part.php:18
+msgctxt "atelier header layer name"
+msgid "Brand"
+msgstr ""
+
+#: content/header-part.php:19
+msgctxt "atelier header layer name"
+msgid "Logo"
+msgstr ""
+
+#: content/header-part.php:20
+msgctxt "atelier header attribute"
+msgid "Atelier Axell - The Axell World"
+msgstr ""
+
+#: content/header-part.php:23
+msgctxt "atelier header layer name"
+msgid "Back to site"
+msgstr ""
+
+#: content/header-part.php:33
+msgctxt "atelier header attribute"
+msgid "Back to the Axell site"
+msgstr ""
+
+#: content/header-part.php:33
+msgctxt "atelier header text"
+msgid "Back to site <b>Axell</b>"
+msgstr ""
+
+#: content/header-part.php:37
+msgctxt "atelier header layer name"
+msgid "Menu and CTA"
+msgstr ""
+
+#: content/header-part.php:38
+msgctxt "atelier header layer name"
+msgid "Menu"
+msgstr ""
+
+#: content/header-part.php:38
+msgctxt "atelier header label"
+msgid "Main menu"
+msgstr ""
+
+#: content/header-part.php:42
+msgctxt "atelier header text"
+msgid "Join"
+msgstr ""
+
+#: content/navigation/menu.php:17
+msgctxt "atelier menu label"
+msgid "Invitation"
+msgstr ""
+
+#: content/navigation/menu.php:19
+msgctxt "atelier menu label"
+msgid "The Plaque"
+msgstr ""
+
+#: content/navigation/menu.php:21
+msgctxt "atelier menu label"
+msgid "How to Join"
+msgstr ""
+
+#: content/navigation/menu.php:23
+msgctxt "atelier menu label"
+msgid "Levels"
+msgstr ""
+
+#: content/navigation/menu.php:25
+msgctxt "atelier menu label"
+msgid "Benefits"
+msgstr ""
+
+#: content/navigation/rodape.php:17
+msgctxt "atelier footer menu label"
+msgid "The Club"
+msgstr ""
+
+#: content/navigation/rodape.php:18
+msgctxt "atelier footer menu label"
+msgid "Invitation"
+msgstr ""
+
+#: content/navigation/rodape.php:20
+msgctxt "atelier footer menu label"
+msgid "The Plaque"
+msgstr ""
+
+#: content/navigation/rodape.php:22
+msgctxt "atelier footer menu label"
+msgid "Levels"
+msgstr ""
+
+#: content/navigation/rodape.php:24
+msgctxt "atelier footer menu label"
+msgid "Benefits"
+msgstr ""
+
+#: content/navigation/rodape.php:27
+msgctxt "atelier footer menu label"
+msgid "Contact"
+msgstr ""
+
+#: content/navigation/rodape.php:28
+msgctxt "atelier footer menu label"
+msgid "atelier@axell.com.br"
+msgstr ""
+
+#: content/navigation/rodape.php:32
+msgctxt "atelier footer menu label"
+msgid "Mon. to Fri. 9am — 6pm"
+msgstr ""
+
+#: content/navigation/rodape.php:35
+msgctxt "atelier footer menu label"
+msgid "Corporate"
+msgstr ""
+
+#: content/navigation/rodape.php:36
+msgctxt "atelier footer menu label"
+msgid "About Axell"
+msgstr ""
+
+#: content/navigation/rodape.php:38
+msgctxt "atelier footer menu label"
+msgid "Showrooms"
+msgstr ""
+
+#: content/navigation/rodape.php:40
+msgctxt "atelier footer menu label"
+msgid "Privacy policy"
+msgstr ""
+
+#: content/navigation/rodape.php:42
+msgctxt "atelier footer menu label"
+msgid "Club regulation"
+msgstr ""
+
+#: content/regulation.php:24
 msgctxt "regulation cover brand"
 msgid "The Axell World"
 msgstr ""
 
-#: content/regulation.php:26
+#: content/regulation.php:25
 msgctxt "regulation cover program"
 msgid "Atelier · Axell"
 msgstr ""
 
-#: content/regulation.php:27
+#: content/regulation.php:26
 msgctxt "regulation cover title"
 msgid "Atelier Axell Regulation"
 msgstr ""
 
-#: content/regulation.php:28
+#: content/regulation.php:27
 msgctxt "regulation cover lead"
 msgid "General terms of membership, participation, benefits, use of content, intellectual property and image rights of the relationship program for architects and designers."
 msgstr ""
 
-#: content/regulation.php:29
+#: content/regulation.php:28
 msgctxt "regulation cover edition"
 msgid "{edition} Edition · {year}"
 msgstr ""
 
-#: content/regulation.php:30
+#: content/regulation.php:29
 msgctxt "regulation cover version"
 msgid "<span class=\"cover__tracked\">VERSION {version} —</span> {date_long}"
 msgstr ""
 
-#: content/regulation.php:31
+#: content/regulation.php:30
 msgctxt "regulation cover company"
-msgid "{company} <span class=\"cover__tracked\">· CNPJ NO.</span> <span class=\"cover__cnpj\">{document}</span>"
+msgid "{company} <span class=\"cover__tracked\">· CNPJ NO.</span> <mark style=\"background-color:rgba(0, 0, 0, 0);color:#948a54\" class=\"has-inline-color\">{document}</mark>"
 msgstr ""
 
-#: content/regulation.php:32
+#: content/regulation.php:31
 msgctxt "regulation cover address"
 msgid "{address}"
 msgstr ""
 
-#: content/regulation.php:33
+#: content/regulation.php:32
 msgctxt "regulation cover city"
 msgid "{city} {state}"
 msgstr ""
 
-#: content/regulation.php:36
+#: content/regulation.php:35
 msgctxt "regulation contents title"
 msgid "Contents"
 msgstr ""
 
-#: content/regulation.php:38
+#: content/regulation.php:37
 msgctxt "regulation contents callout"
 msgid "This Regulation is a mandatory membership document of the Atelier Axell Club. The membership application, with the express agreement given in the registration form, means full and unrestricted acceptance of all the clauses below, as set out in {clause:express_acceptance}."
 msgstr ""
 
-#: content/regulation.php:42
+#: content/regulation.php:41
 msgctxt "regulation chapter-1 title"
 msgid "Preliminary Provisions, Purpose and Nature of the Program"
 msgstr ""
 
-#: content/regulation.php:44
+#: content/regulation.php:43
 msgctxt "regulation clause-1-1 title"
 msgid "Purpose"
 msgstr ""
 
-#: content/regulation.php:45
+#: content/regulation.php:44
 msgctxt "regulation clause-1-1 p1"
 msgid "This Regulation governs the relationship program called <strong><em>Atelier Axell</em></strong> (the PROGRAM), established by <strong><em>{company}</em></strong>, a legal entity registered with the CNPJ under no. {document}, headquartered at {address}, {city}, postal code {postal}, intended for architects, interior designers and other qualified specifiers, and sets out the general terms of membership, continued membership, benefits, rights, duties and responsibilities of the members."
 msgstr ""
 
-#: content/regulation.php:48
+#: content/regulation.php:47
 msgctxt "regulation clause-1-2 title"
 msgid "Scope and acceptance"
 msgstr ""
 
-#: content/regulation.php:49
+#: content/regulation.php:48
 msgctxt "regulation clause-1-2 p1"
 msgid "This Regulation applies to every professional who applies to join the PROGRAM and to every admitted member, and is supplemented by: (i) AXELL's Privacy Policy; (ii) the specific rules of each campaign, award or trip published in the PROGRAM's official channels; and (iii) any policies and materials made available in the PROGRAM's exclusive area. Where this Regulation and the specific rules differ, the following prevail, in this order: the campaign's specific rules, the terms of this Regulation and, lastly, the Privacy Policy."
 msgstr ""
 
-#: content/regulation.php:52
+#: content/regulation.php:51
 msgctxt "regulation clause-1-3 title"
 msgid "Definitions"
 msgstr ""
 
-#: content/regulation.php:54
+#: content/regulation.php:53
 msgctxt "regulation clause-1-3 item 1"
 msgid "<strong><em>Program / Club:</em></strong> AXELL's relationship ecosystem with architects and designers, including the exclusive area, the exclusive Instagram, events, training, trips, awards, bonuses and editorial publications."
 msgstr ""
 
-#: content/regulation.php:55
+#: content/regulation.php:54
 msgctxt "regulation clause-1-3 item 2"
 msgid "<strong><em>Platform / Exclusive Area:</em></strong> the restricted digital environment available once membership is approved, where content, technical materials, the member dashboard and project registration are provided."
 msgstr ""
 
-#: content/regulation.php:56
+#: content/regulation.php:55
 msgctxt "regulation clause-1-3 item 3"
 msgid "<strong><em>AXELL Curators:</em></strong> the body responsible for the discretionary assessment of applications, categorizations and editorial publications, and for running the PROGRAM."
 msgstr ""
 
-#: content/regulation.php:57
+#: content/regulation.php:56
 msgctxt "regulation clause-1-3 item 4"
 msgid "<strong><em>Specification:</em></strong> the indication, recommendation or detailing of AXELL products by the MEMBER in clients' projects and works."
 msgstr ""
 
-#: content/regulation.php:58
+#: content/regulation.php:57
 msgctxt "regulation clause-1-3 item 5"
 msgid "<strong><em>Completed Sale:</em></strong> a sale of an AXELL product actually made, confirmed, delivered and not cancelled, whose specification can be attributed to the MEMBER under the traceability criteria adopted by AXELL."
 msgstr ""
 
-#: content/regulation.php:59
+#: content/regulation.php:58
 msgctxt "regulation clause-1-3 item 6"
 msgid "<strong><em>Member Content:</em></strong> any project, sketch, render, drawing, image, photograph, video, audio, text, design statement, technical sheet, testimonial or material that the MEMBER publishes, registers, sends or shares through the PROGRAM or its activities, as set out in {clause:member_content}."
 msgstr ""
 
-#: content/regulation.php:60
+#: content/regulation.php:59
 msgctxt "regulation clause-1-3 item 7"
 msgid "<strong><em>Official Channels:</em></strong> the AXELL and Atelier websites, the exclusive Instagram, the newsletter, the PROGRAM's e-mails and the other channels AXELL indicates."
 msgstr ""
 
-#: content/regulation.php:65
+#: content/regulation.php:64
 msgctxt "regulation clause-1-4 title"
 msgid "Nature of the Program. No employment or other relationship"
 msgstr ""
 
-#: content/regulation.php:66
+#: content/regulation.php:65
 msgctxt "regulation clause-1-4 p1"
 msgid "The PROGRAM is merely a tool for commercial relationship, recognition, benefits and loyalty, and creates no employment, corporate, associative, partnership, agency, commercial representation, service or mandate relationship between AXELL and the MEMBER, under articles 3 and 442 of the Consolidation of Labor Laws and the applicable civil law. Joining the CLUB, receiving benefits, bonuses or awards, or attending events creates no relationship of any kind under any circumstances, nor any right to salary, commission, profit sharing, notice or any labor or social security payment. The MEMBER carries out an autonomous and independent professional activity, under their sole responsibility and direction, and bears the taxes on their activity."
 msgstr ""
 
-#: content/regulation.php:69
+#: content/regulation.php:68
 msgctxt "regulation clause-1-5 title"
 msgid "Importance of authorial work"
 msgstr ""
 
-#: content/regulation.php:70
+#: content/regulation.php:69
 msgctxt "regulation clause-1-5 p1"
 msgid "The PROGRAM recognizes and values the authorship of the professionals linked to it. Nothing in this Regulation disregards the authorship of the projects and works created by the MEMBER; it only governs the use, publication and remuneration arising from participation in the PROGRAM, as set out in {chapter:intellectual_property}."
 msgstr ""
 
-#: content/regulation.php:75
+#: content/regulation.php:74
 msgctxt "regulation chapter-2 title"
 msgid "Eligibility, Registration and Membership"
 msgstr ""
 
-#: content/regulation.php:77
+#: content/regulation.php:76
 msgctxt "regulation clause-2-1 title"
 msgid "Eligibility"
 msgstr ""
 
-#: content/regulation.php:78
+#: content/regulation.php:77
 msgctxt "regulation clause-2-1 p1"
 msgid "The following may apply to join the CLUB, subject to the requirements of this Regulation: (i) a legally capable adult who is an architect or interior designer with an active and regular professional registration (CAU, CREA, ABD or equivalent), or (ii) a duly incorporated legal entity whose purpose is architecture, design or related activities, represented by its legal representative(s). Membership is individual and non-transferable, even when applied for by a legal entity, in which case the benefits and obligations bind the legal entity and the professional(s) it names, jointly."
 msgstr ""
 
-#: content/regulation.php:81
+#: content/regulation.php:80
 msgctxt "regulation clause-2-2 title"
 msgid "Ineligibility"
 msgstr ""
 
-#: content/regulation.php:82
+#: content/regulation.php:81
 msgctxt "regulation clause-2-2 p1"
-msgid "The following are not eligible and will be refused, or excluded immediately if identified later: (i) AXELL's direct competitors and their staff; (ii) minors under eighteen or legally incapable persons; (iii) professionals whose professional registration is suspended, revoked or expired at the time of membership; (iv) persons on national or international sanctions, restrictions or compliance lists; (v) persons excluded from the CLUB in the last 24 months; and (vi) persons in judicial or extrajudicial litigation against AXELL, its affiliates, subsidiaries and parent companies."
+msgid "The following are not eligible and will be refused, or excluded immediately if identified later: (i) AXELL's direct competitors and their staff; (ii) minors under eighteen or legally incapable persons; (iii) professionals whose professional registration is suspended, revoked or expired at the time of membership; (iv) persons on national or international sanctions, restrictions or compliance lists; (v) persons excluded from the CLUB in the last [24] months; and (vi) persons in judicial or extrajudicial litigation against AXELL, its affiliates, subsidiaries and parent companies."
 msgstr ""
 
-#: content/regulation.php:85
+#: content/regulation.php:84
 msgctxt "regulation clause-2-3 title"
 msgid "Application and registration"
 msgstr ""
 
-#: content/regulation.php:86
+#: content/regulation.php:85
 msgctxt "regulation clause-2-3 p1"
 msgid "The membership application is made exclusively through the OFFICIAL CHANNELS, by filling in the registration form with complete, current and true information, including: personal and professional data (name, office/studio, professional e-mail, phone, professional registration), CPF or CNPJ (used to issue bonuses and invoices), office address, portfolio and partner stores, as well as express agreement with this Regulation and the Privacy Policy. AXELL may request supporting documents, titles and certificates at any time."
 msgstr ""
 
-#: content/regulation.php:87
+#: content/regulation.php:86
 msgctxt "regulation clause-2-3 p2"
 msgid "Sole paragraph. The MEMBER declares, under the penalties of law, that all the information provided is true, complete and current, and undertakes to keep it up to date throughout their membership of the CLUB, being solely responsible for the consequences of incorrect, incomplete or outdated information, including the loss of bonuses, awards and communications ({clause:official_notices})."
 msgstr ""
 
-#: content/regulation.php:90
+#: content/regulation.php:89
 msgctxt "regulation clause-2-4 title"
 msgid "Approval by the Curators"
 msgstr ""
 
-#: content/regulation.php:91
+#: content/regulation.php:90
 msgctxt "regulation clause-2-4 p1"
 msgid "Membership depends on the prior and exclusive approval of the AXELL CURATORS, who will assess, at their discretion and without review, the applicant's profile, portfolio and fit with the CLUB's positioning. AXELL may refuse any membership application without giving reasons or paying any compensation, and may approve it with conditions or limit or restrict access to certain features. Approval creates no vested right to continued membership or future benefits."
 msgstr ""
 
-#: content/regulation.php:94
+#: content/regulation.php:93
 msgctxt "regulation clause-2-5 title"
 msgid "Access and credentials"
 msgstr ""
 
-#: content/regulation.php:96
+#: content/regulation.php:95
 msgctxt "regulation clause-2-5 p1"
 msgid "Once approved, the MEMBER will receive a welcome e-mail with instructions to access the PLATFORM. Access credentials are personal, confidential and non-transferable, and may not be shared with third parties, including partners, staff and interns, without AXELL's prior express written authorization. The MEMBER is fully responsible for any use of their account and answers for unauthorized access resulting from their fault."
 msgstr ""
 
-#: content/regulation.php:99
+#: content/regulation.php:98
 msgctxt "regulation clause-2-6 title"
 msgid "The MEMBER's rights on joining"
 msgstr ""
 
-#: content/regulation.php:100
+#: content/regulation.php:99
 msgctxt "regulation clause-2-6 p1"
 msgid "Membership gives the MEMBER the rights set out in this Regulation and in the PROGRAM's official communications, according to the categorization level reached, including: access to the exclusive area, project registration, materials and technical library, invitations to training, the editorial newsletter, the financial bonus under {chapter:benefits}, participation in experiences and, depending on the categorization, the MEMBER PLAQUE ({chapter:member_plaque})."
 msgstr ""
 
-#: content/regulation.php:104
+#: content/regulation.php:103
 msgctxt "regulation chapter-3 contents label"
 msgid "Levels, Categorization and Member Plaque"
 msgstr ""
 
-#: content/regulation.php:105
+#: content/regulation.php:104
 msgctxt "regulation chapter-3 title"
 msgid "Member Plaque"
 msgstr ""
 
-#: content/regulation.php:107
+#: content/regulation.php:106
 msgctxt "regulation clause-3-3 title"
 msgid "Member Plaque"
 msgstr ""
 
-#: content/regulation.php:108
+#: content/regulation.php:107
 msgctxt "regulation clause-3-3 p1"
 msgid "The MEMBER PLAQUE is an institutional benefit granted under the criteria published in the program's official channels, as set out on the CLUB's page and subject to AXELL's availability. The plaque: (i) is a unique piece, engraved with the professional's name and the ATELIER AXELL seal, with an exclusive abstract design created by the AXELL CURATORS, which is why the design, the die and the plaque's project are entirely AXELL's intellectual property; (ii) is not commercially manufactured and may not be resold, donated, assigned, rented, copied, reproduced or transferred to third parties; (iii) may not be used by the MEMBER in a way that suggests a relationship other than the one set out in this Regulation. On leaving, exclusion or the end of the PROGRAM, nothing is owed to the MEMBER for the plaque, and AXELL is not obliged to issue a new copy or a replacement."
 msgstr ""
 
-#: content/regulation.php:111
+#: content/regulation.php:110
 msgctxt "regulation clause-3-4 title"
 msgid "Benefits are non-transferable"
 msgstr ""
 
-#: content/regulation.php:112
+#: content/regulation.php:111
 msgctxt "regulation clause-3-4 p1"
 msgid "The benefits, achievements, bonuses, awards and rights arising from the CLUB are personal and non-transferable, and may not be assigned, mortgaged, pledged or traded, except under mandatory legal provisions. Bonuses owed to legal entities are paid exclusively to the legal entity holding the registration, against an invoice it issues."
 msgstr ""
 
-#: content/regulation.php:117
+#: content/regulation.php:116
 msgctxt "regulation chapter-4 title"
 msgid "Benefits, Financial Bonus, Awards and Trips"
 msgstr ""
 
-#: content/regulation.php:119
+#: content/regulation.php:118
 msgctxt "regulation clause-4-1 title"
 msgid "List of benefits"
 msgstr ""
 
-#: content/regulation.php:120
+#: content/regulation.php:119
 msgctxt "regulation clause-4-1 p1"
 msgid "The CLUB's benefits include, according to the level and the rules in force: the exclusive area and member dashboard; premium materials (catalogs, CAD blocks, technical manuals and a specification library); priority support and product consulting; early launches with pre-sales and samples; exclusive training and workshops; a highlight in the partner directory; a member plaque; awards (vouchers, gift cards, AXELL products, dining experiences, stays, trips and upgrades, fairs and events); and a financial bonus for specifications that become sales. AXELL may at any time add, replace, suspend or remove benefits, individually or collectively, without this giving rise to any right to compensation ({clause:term_and_changes})."
 msgstr ""
 
-#: content/regulation.php:123
+#: content/regulation.php:122
 msgctxt "regulation clause-4-2 title"
 msgid "Financial bonus: eligibility conditions"
 msgstr ""
 
-#: content/regulation.php:124
+#: content/regulation.php:123
 msgctxt "regulation clause-4-2 p1"
 msgid "The financial bonus is paid to the MEMBER only when all of the following are met: (i) the SPECIFICATION of an AXELL product by the MEMBER in a client's project; (ii) the COMPLETED SALE of the specified product, under the traceability and attribution rules adopted by AXELL (website, system integrations, partner stores, representatives and sales team); (iii) no cancellation, return or chargeback of the sale; and (iv) the MEMBER's full compliance with this Regulation and the rules of the applicable incentive campaign, including the regularity of their registration and tax status."
 msgstr ""
 
-#: content/regulation.php:125
+#: content/regulation.php:124
 msgctxt "regulation clause-4-2 p2"
 msgid "First paragraph. The bonus amount is the percentage or amount in force published by AXELL in the OFFICIAL CHANNELS (base rate: [PERCENTAGE/AMOUNT TO BE DEFINED, under the commercial policy in force]), and may be changed at any time for future transactions, with no retroactive application."
 msgstr ""
 
-#: content/regulation.php:126
+#: content/regulation.php:125
 msgctxt "regulation clause-4-2 p3"
 msgid "Second paragraph. No bonus is due for sales between related parties, by AXELL staff, by stores or representatives, demonstration sales, sales with an exceptional discount not provided for in the policy, sales for resale, or sales whose specification cannot be attributed to the MEMBER by objective traceability criteria."
 msgstr ""
 
-#: content/regulation.php:129
+#: content/regulation.php:128
 msgctxt "regulation clause-4-3 title"
 msgid "Payment, taxes and invoices"
 msgstr ""
 
-#: content/regulation.php:130
+#: content/regulation.php:129
 msgctxt "regulation clause-4-3 p1"
 msgid "The bonus is paid by deposit into an account or by another means defined by AXELL, after the MEMBER issues an invoice, within 30 DAYS of the confirmation of eligibility. AXELL will make the tax, social security and other withholdings and payments required by law, and may require tax documents and information from the MEMBER. Under no circumstances does the bonus payment constitute remuneration, salary or payment for a service, as set out in {clause:nature_of_the_program}."
 msgstr ""
 
-#: content/regulation.php:131
+#: content/regulation.php:130
 msgctxt "regulation clause-4-3 p2"
 msgid "Sole paragraph. AXELL may at any time audit the eligibility, traceability and regularity of the transactions that generate bonuses, suspending payments until the review is complete. If an irregularity is found, the bonus will be disallowed and, if already paid, may be claimed back from the MEMBER with the legal charges, without prejudice to the other sanctions of this Regulation."
 msgstr ""
 
-#: content/regulation.php:135
+#: content/regulation.php:134
 msgctxt "regulation clause-4-4 title"
 msgid "Awards, draws and campaigns"
 msgstr ""
 
-#: content/regulation.php:136
+#: content/regulation.php:135
 msgctxt "regulation clause-4-4 p1"
 msgid "Awards, draws, challenges and incentive campaigns are governed by their own rules published in the OFFICIAL CHANNELS, which form part of this Regulation. In particular: (i) awards and vouchers cannot be converted into cash or transferred, unless expressly stated; (ii) AXELL may replace awards with others of equivalent value, at its discretion, without compensation; (iii) cash or in-kind awards are subject to the applicable tax law, and AXELL may withhold and pay the taxes at source (including income tax, where applicable); (iv) delivery of the award depends on the regularity of the registration and on meeting the conditions of the campaign concerned."
 msgstr ""
 
-#: content/regulation.php:139
+#: content/regulation.php:138
 msgctxt "regulation clause-4-5 title"
 msgid "Trips and experiences"
 msgstr ""
 
-#: content/regulation.php:140
+#: content/regulation.php:139
 msgctxt "regulation clause-4-5 p1"
 msgid "The PROGRAM's trips, fairs and experiences are benefits granted by selection and under the criteria of the AXELL CURATORS (including, where applicable, their own rules). Participation is personal and non-transferable, unless expressly authorized. The selected MEMBER undertakes to: (i) follow the rules of conduct and the guidance of AXELL and its operators; (ii) bear the cost of documents, visas, vaccines, personal insurance or any legal travel requirements, as well as other expenses not expressly covered; (iii) produce, during the experience, content (stories, videos, records and impressions) that will be assigned to AXELL as set out in {clause:member_content}, this counterpart being an essential condition of the benefit. Failure to produce the content or to follow the rules may result in the reimbursement of the amounts AXELL spent and in the MEMBER's exclusion."
 msgstr ""
 
-#: content/regulation.php:141
+#: content/regulation.php:140
 msgctxt "regulation clause-4-5 p2"
 msgid "Sole paragraph. AXELL is not a provider of tourism services and is not responsible for acts of third parties (airlines, hotels, operators), force majeure events or acts of the MEMBER during the experiences, as set out in {clauses:limitation,events_trips}."
 msgstr ""
 
-#: content/regulation.php:144
+#: content/regulation.php:143
 msgctxt "regulation clause-4-6 title"
 msgid "Benefits granted as a courtesy"
 msgstr ""
 
-#: content/regulation.php:145
+#: content/regulation.php:144
 msgctxt "regulation clause-4-6 p1"
 msgid "All the PROGRAM's benefits, experiences and awards are granted free of charge and as a courtesy, as recognition, creating no acquired rights, future obligations or expectation of continuity. AXELL may change, suspend or end any benefit, or the PROGRAM itself, at any time ({clause:term_and_changes}), honoring only the bonuses already due and payable under {clause:payment}."
 msgstr ""
 
-#: content/regulation.php:150
+#: content/regulation.php:149
 msgctxt "regulation chapter-5 title"
 msgid "Intellectual Property and Image Rights"
 msgstr ""
 
-#: content/regulation.php:152
+#: content/regulation.php:151
 msgctxt "regulation chapter-5 callout"
 msgid "This Chapter is an essential condition of the PROGRAM. Participation in the CLUB, including the receipt of bonuses and benefits, requires full acceptance of the clauses below, which govern AXELL's use of any content, project and image related to the PROGRAM."
 msgstr ""
 
-#: content/regulation.php:155
+#: content/regulation.php:154
 msgctxt "regulation clause-5-1 title"
 msgid "Authorization to use image, voice, name and biographical data"
 msgstr ""
 
-#: content/regulation.php:156
+#: content/regulation.php:155
 msgctxt "regulation clause-5-1 p1"
 msgid "The MEMBER authorizes AXELL, its assignees and licensees, free of charge, broadly, definitively and irrevocably, for the longest period allowed by the applicable law and throughout Brazil and abroad, to capture, record, register, reproduce, display, publish and use their image, voice, name, professional name, signature, testimonials, biographical data and works in any Media, formats and channels, current or future — including websites, social networks, printed and digital catalogs, newsletters, the press, institutional materials, audiovisual and advertising — exclusively in connection with the PROGRAM, the AXELL brand and the editorial and institutional purposes described in this Regulation. This authorization is given under article 20 of the Civil Code and article 5, V and X, of the Federal Constitution, and involves no remuneration, payment or additional consideration."
 msgstr ""
 
-#: content/regulation.php:157
+#: content/regulation.php:156
 msgctxt "regulation clause-5-1 p2"
 msgid "Sole paragraph. AXELL is not obliged to use, publish or show any image, testimonial or content of the MEMBER, and not using it creates no obligation or compensation."
 msgstr ""
 
-#: content/regulation.php:160
+#: content/regulation.php:159
 msgctxt "regulation clause-5-2 title"
 msgid "Member Content: assignment of authors' economic rights"
 msgstr ""
 
-#: content/regulation.php:161
+#: content/regulation.php:160
 msgctxt "regulation clause-5-2 p1"
 msgid "All MEMBER CONTENT — that is, every project, sketch, render, drawing, technical sheet, design statement, image, photograph, video, audio, text, technical material, editorial case, testimonial or record that the MEMBER publishes, registers, sends, makes available or shares through the CLUB, the PLATFORM, the exclusive Instagram, events, training, trips, fairs, partner press or any activity linked to the PROGRAM — becomes part of AXELL's editorial collection for the purposes of the PROGRAM from the moment it is made available."
 msgstr ""
 
-#: content/regulation.php:162
+#: content/regulation.php:161
 msgctxt "regulation clause-5-2 p2"
 msgid "To that end, the MEMBER assigns and transfers to AXELL, free of charge and without any charge, exclusivity, remuneration, royalty, share or consideration of any kind — expressly waiving the receipt of copyright or royalties for any use — the authors' economic rights and related rights in the MEMBER CONTENT, exclusively, totally, definitively, irrevocably, irreversibly and unretractably, for the whole term of legal protection in force (including any extensions) and throughout Brazil and abroad, under articles 28 to 33 and 49 of Law no. 9,610/1998."
 msgstr ""
 
-#: content/regulation.php:163
+#: content/regulation.php:162
 msgctxt "regulation clause-5-2 p3"
 msgid "The assignment includes, for example: the reproduction, publication, editing, adaptation, updating, translation, distribution, communication to the public, display, archiving and use of the MEMBER CONTENT, in whole or in part, in any media, formats, processes and Media, current or future, including, without limitation: the websites and social networks of AXELL and of Atelier Axell, printed and digital catalogs, newsletters, training material, partner press, institutional campaigns, advertising and co-branding actions, always in connection with the PROGRAM and the AXELL brand."
 msgstr ""
 
-#: content/regulation.php:165
+#: content/regulation.php:164
 msgctxt "regulation clause-5-2 p4"
 msgid "First paragraph. The assignment above also covers material produced by the MEMBER during the PROGRAM's experiences, trips, fairs and events (including stories, videos and records of impressions), under {clause:trips_and_experiences}, as well as any content produced together with AXELL or with third parties hired by AXELL."
 msgstr ""
 
-#: content/regulation.php:166
+#: content/regulation.php:165
 msgctxt "regulation clause-5-2 p5"
 msgid "Second paragraph. Not publishing, editing, cutting, adapting or partly using the MEMBER CONTENT is at AXELL's sole discretion, and AXELL is not obliged to use, keep published or return any materials, except under a mandatory legal obligation."
 msgstr ""
 
-#: content/regulation.php:169
+#: content/regulation.php:168
 msgctxt "regulation clause-5-3 title"
 msgid "No royalties or remuneration"
 msgstr ""
 
-#: content/regulation.php:170
+#: content/regulation.php:169
 msgctxt "regulation clause-5-3 p1"
 msgid "It is expressly agreed that the use of the MEMBER CONTENT and of the image, voice and name provided for in this Chapter are part of the counterparts and benefits of the PROGRAM, and AXELL is released from any payment, remuneration, copyright, royalty, profit share, separate advertising credit or compensation of any kind, present or future, to the MEMBER, their partners, staff, assignees or successors, except the author credit provided for in {clause:moral_rights}."
 msgstr ""
 
-#: content/regulation.php:173
+#: content/regulation.php:172
 msgctxt "regulation clause-5-4 title"
 msgid "Moral rights and credit of authorship"
 msgstr ""
 
-#: content/regulation.php:174
+#: content/regulation.php:173
 msgctxt "regulation clause-5-4 p1"
 msgid "In accordance with article 27 of Law no. 9,610/1998, the MEMBER's moral rights as author — notably the right of paternity and the right to have their name linked to the work — remain by law with the author and are inalienable and cannot be waived. Nevertheless: (i) AXELL will make reasonable efforts, whenever technically and commercially appropriate, to credit authorship in publications of the MEMBER CONTENT, and the absence of a credit gives rise to no compensation; and (ii) the MEMBER expressly undertakes not to invoke or assert any moral rights in a way that prevents, limits, restricts, harms or burdens the uses authorized by this Regulation, and authorizes from now on the reasonable editorial adaptations, edits and changes needed to publish and show the MEMBER CONTENT."
 msgstr ""
 
-#: content/regulation.php:175
+#: content/regulation.php:174
 msgctxt "regulation clause-5-4 p2"
 msgid "Sole paragraph. The MEMBER acknowledges that crediting authorship in the editorial market comes from good practice and the PROGRAM's institutional recognition, and is not an obligation tied to any consideration."
 msgstr ""
 
-#: content/regulation.php:178
+#: content/regulation.php:177
 msgctxt "regulation clause-5-5 title"
 msgid "The MEMBER's representations and warranties about the MEMBER CONTENT"
 msgstr ""
 
-#: content/regulation.php:179
+#: content/regulation.php:178
 msgctxt "regulation clause-5-5 p1"
 msgid "By making any MEMBER CONTENT available, the MEMBER represents and warrants that: (i) they are the author, owner or licensee of all the rights needed over the content and over every work, space and project shown in it; (ii) they have the express written authorization of the clients and other right holders to disclose, publish and editorially exploit the projects and works, including the use of images of the spaces and any identifiable data; (iii) the content does not infringe third-party rights, including image rights, intellectual property, trade secrets, confidentiality clauses or the clients' contractual provisions; (iv) the content is not illegal, defamatory, offensive or contrary to professional ethics, ABNT standards or the code of ethics of their profession (CAU/CREA); and (v) they have obtained the necessary authorizations from photographers, videographers and other creators whose works are part of the content."
 msgstr ""
 
-#: content/regulation.php:182
+#: content/regulation.php:181
 msgctxt "regulation clause-5-6 title"
 msgid "Warranty regarding third parties and indemnity"
 msgstr ""
 
-#: content/regulation.php:184
+#: content/regulation.php:183
 msgctxt "regulation clause-5-6 p1"
 msgid "The MEMBER is solely responsible for the MEMBER CONTENT they make available, and will hold AXELL, its subsidiaries, parent companies, affiliates, directors, officers, staff, assignees and licensees harmless from any claims, lawsuits, proceedings, losses, damages, judgments, fines, costs and fees arising from: (i) any infringement of third-party rights by the MEMBER CONTENT or by their conduct, including copyright, image and industrial property rights; (ii) a breach of confidentiality towards clients; (iii) a breach of the rules of their profession; and (iv) any breach of this Regulation. AXELL may suspend the publication of any content under dispute until the dispute is resolved."
 msgstr ""
 
-#: content/regulation.php:187
+#: content/regulation.php:186
 msgctxt "regulation clause-5-7 title"
 msgid "Materials and records produced by AXELL"
 msgstr ""
 
-#: content/regulation.php:188
+#: content/regulation.php:187
 msgctxt "regulation clause-5-7 p1"
 msgid "Photographs, videos, footage, recordings and other materials produced by AXELL or by third parties it hires (including the staged photography and the editorial journey described on the CLUB's page, as well as records of events, training and trips) belong exclusively to AXELL, which may use them freely. Where such materials show the MEMBER, the authorization in {clause:authorization_to_use_image} applies. The MEMBER may not reproduce, assign or use such materials outside the authorized purposes, nor claim rights over them."
 msgstr ""
 
-#: content/regulation.php:191
+#: content/regulation.php:190
 msgctxt "regulation clause-5-8 title"
 msgid "Survival after leaving"
 msgstr ""
 
-#: content/regulation.php:192
+#: content/regulation.php:191
 msgctxt "regulation clause-5-8 p1"
 msgid "The authorizations and assignments of this Chapter are irrevocable and irreversible and survive the end, termination, suspension, leaving or exclusion of the MEMBER, as well as the end of the PROGRAM, for the term of legal protection of the rights assigned. After leaving, the MEMBER: (i) may not demand the removal, withdrawal of or compensation for content already published by AXELL, except under a court order or mandatory legal provision; and (ii) is not entitled to any remuneration, royalty or share for future uses, including uses made after leaving."
 msgstr ""
 
-#: content/regulation.php:197
+#: content/regulation.php:196
 msgctxt "regulation chapter-6 title"
 msgid "Use of the Brand, Member Seal and Directory"
 msgstr ""
 
-#: content/regulation.php:199
+#: content/regulation.php:198
 msgctxt "regulation clause-6-1 title"
 msgid "Ownership of the trademarks"
 msgstr ""
 
-#: content/regulation.php:200
+#: content/regulation.php:199
 msgctxt "regulation clause-6-1 p1"
 msgid "The trademarks, names, logos, slogans, seals, distinctive signs, domains, layouts, visual identity and other industrial and intellectual property assets of AXELL (together, the \"AXELL TRADEMARKS\"), including the \"Atelier Axell\" seal and identity, belong exclusively to AXELL. Nothing in this Regulation grants the MEMBER any right, license or authorization to use the AXELL TRADEMARKS beyond the limits expressly set out in this Chapter, nor any registration with the INPI, assignment or expectation of ownership."
 msgstr ""
 
-#: content/regulation.php:203
+#: content/regulation.php:202
 msgctxt "regulation clause-6-2 title"
 msgid "Digital member seal"
 msgstr ""
 
-#: content/regulation.php:204
+#: content/regulation.php:203
 msgctxt "regulation clause-6-2 p1"
 msgid "The MEMBER may use the digital member seal (the \"Atelier Axell Seal\") only: (i) in the form and official files provided by AXELL, without changes, adaptations or combinations; (ii) to show their membership of the CLUB on their website, social networks and office materials; (iii) while their membership is active and in good standing; and (iv) without any suggestion that AXELL endorses, sponsors, owns or is responsible for the MEMBER, their services or their work, or that there is a relationship other than the one set out in this Regulation. The use of any seal, mention or element suggesting levels not reached is prohibited. AXELL may revoke the authorization to use the seal at any time, immediately and without compensation."
 msgstr ""
 
-#: content/regulation.php:207
+#: content/regulation.php:206
 msgctxt "regulation clause-6-3 title"
 msgid "Specific prohibitions"
 msgstr ""
 
-#: content/regulation.php:208
+#: content/regulation.php:207
 msgctxt "regulation clause-6-3 p1"
 msgid "The MEMBER may not, without AXELL's prior express written authorization: (i) use the AXELL TRADEMARKS on products, packaging, façades, vehicles, uniforms, or advertising or commercial materials; (ii) register, with the INPI or other bodies, trademarks, domain names or profiles containing AXELL TRADEMARKS or confusing elements; (iii) create profiles, pages, groups or communities in the name of, or imitating, AXELL or the CLUB; (iv) claim to be AXELL's representative, partner, employee, franchisee, distributor or official spokesperson; (v) give interviews, issue statements or sign contracts on AXELL's behalf; and (vi) use their CLUB membership status in communications with clients in a way that misleads them about AXELL's products, warranties, lead times, prices or commercial policies."
 msgstr ""
 
-#: content/regulation.php:211
+#: content/regulation.php:210
 msgctxt "regulation clause-6-4 title"
 msgid "Partner directory"
 msgstr ""
 
-#: content/regulation.php:212
+#: content/regulation.php:211
 msgctxt "regulation clause-6-4 p1"
 msgid "The MEMBER's highlight in the public partner directory is a PROGRAM benefit granted by the curators: (i) the MEMBER is responsible for the accuracy and updating of the information and portfolio shown; (ii) AXELL may edit, moderate or remove the highlight, in whole or in part, at any time, including in case of irregular conduct; (iii) the personal data shown will be processed under Clause 9; and (iv) publishing a link to the MEMBER's portfolio does not mean AXELL endorses the MEMBER's work."
 msgstr ""
 
-#: content/regulation.php:217
+#: content/regulation.php:216
 msgctxt "regulation chapter-7 title"
 msgid "Member Conduct and Relationship"
 msgstr ""
 
-#: content/regulation.php:219
+#: content/regulation.php:218
 msgctxt "regulation clause-7-1 title"
 msgid "General duty of conduct"
 msgstr ""
 
-#: content/regulation.php:220
+#: content/regulation.php:219
 msgctxt "regulation clause-7-1 p1"
 msgid "The MEMBER undertakes to behave ethically, professionally and with integrity, consistently with the image of the CLUB and the AXELL brand, both in the PROGRAM's spaces and in their professional and public relationships, including: (i) truthfulness and good faith in all communications; (ii) not spreading false, unfounded or harmful information about AXELL, its products, competitors or CLUB members; (iii) not engaging in unfair competition, disparagement or negative campaigns; and (iv) respecting the laws, regulations and code of ethics of their profession (CAU/CREA)."
 msgstr ""
 
-#: content/regulation.php:223
+#: content/regulation.php:222
 msgctxt "regulation clause-7-2 title"
 msgid "Use of the PLATFORM and channels"
 msgstr ""
 
-#: content/regulation.php:224
+#: content/regulation.php:223
 msgctxt "regulation clause-7-2 p1"
 msgid "The MEMBER will use the PLATFORM, the exclusive Instagram and the PROGRAM's other channels only for the CLUB's purposes, and is prohibited from: (i) using them for unlawful purposes, parallel business or promoting third parties; (ii) obtaining, collecting or using other members' data, information or contacts without authorization; (iii) attempting unauthorized access to systems, accounts or data; (iv) publishing offensive, discriminatory, defamatory, threatening or illegal content; and (v) any activity that compromises the security, availability or integrity of AXELL's systems. AXELL may moderate, remove or block content and access that breach this Regulation, without prejudice to other sanctions."
 msgstr ""
 
-#: content/regulation.php:227
+#: content/regulation.php:226
 msgctxt "regulation clause-7-3 title"
 msgid "Responsible specification"
 msgstr ""
 
-#: content/regulation.php:228
+#: content/regulation.php:227
 msgctxt "regulation clause-7-3 p1"
 msgid "The MEMBER will recommend and specify AXELL products with professional responsibility, giving clients correct, complete and technically appropriate information, in line with the official materials and training, and explaining the limits of AXELL's warranties and commercial terms in force. The MEMBER acts as an independent professional and answers to their clients for the conduct of their activity, under {clause:nature_of_the_program}, and AXELL is not responsible for acts, conduct or commitments the MEMBER makes towards third parties."
 msgstr ""
 
-#: content/regulation.php:231
+#: content/regulation.php:230
 msgctxt "regulation clause-7-4 title"
 msgid "The MEMBER's communications and content"
 msgstr ""
 
-#: content/regulation.php:232
+#: content/regulation.php:231
 msgctxt "regulation clause-7-4 p1"
 msgid "The opinions, content and statements the MEMBER publishes in their own or public spaces do not represent AXELL, and when mentioning the CLUB the MEMBER undertakes to make clear that they are a member of a relationship program, not an AXELL representative, employee or business partner."
 msgstr ""
 
-#: content/regulation.php:235
+#: content/regulation.php:234
 msgctxt "regulation clause-7-5 title"
 msgid "Community"
 msgstr ""
 
-#: content/regulation.php:236
+#: content/regulation.php:235
 msgctxt "regulation clause-7-5 p1"
 msgid "Constructive participation in the CLUB community is valued, and sharing good practices, experiences and knowledge is encouraged, subject to the confidentiality duties of {chapter:confidentiality} and the provisions of {clause:use_of_the_platform}."
 msgstr ""
 
-#: content/regulation.php:241
+#: content/regulation.php:240
 msgctxt "regulation chapter-8 title"
 msgid "Confidentiality"
 msgstr ""
 
-#: content/regulation.php:243
+#: content/regulation.php:242
 msgctxt "regulation clause-8-1 title"
 msgid "Confidential information"
 msgstr ""
 
-#: content/regulation.php:244
+#: content/regulation.php:243
 msgctxt "regulation clause-8-1 p1"
 msgid "Confidential information includes, without limitation: the PROGRAM's strategies and data; commercial policies and criteria; price lists, prices, terms, discounts and margins; information about launches before their official release date; technical materials and prototypes; data and information of other MEMBERS; sales, specification and traceability data; and any information received within the CLUB that, by its nature or context, is treated as restricted, whether disclosed orally, in writing, digitally or visually."
 msgstr ""
 
-#: content/regulation.php:247
+#: content/regulation.php:246
 msgctxt "regulation clause-8-2 title"
 msgid "The MEMBER's obligations"
 msgstr ""
 
-#: content/regulation.php:248
+#: content/regulation.php:247
 msgctxt "regulation clause-8-2 p1"
 msgid "The MEMBER undertakes to: (i) keep the CONFIDENTIAL INFORMATION strictly confidential; (ii) use it only for the purposes of the PROGRAM; (iii) not disclose, assign, share or make it available to third parties, including on social networks, in the press or in forums, without AXELL's prior written authorization; (iv) restrict access to the CONFIDENTIAL INFORMATION to the staff who strictly need it, who must be informed of the confidentiality obligations; and (v) safeguard the information in their possession."
 msgstr ""
 
-#: content/regulation.php:249
+#: content/regulation.php:248
 msgctxt "regulation clause-8-2 p2"
 msgid "Sole paragraph. In particular, information about EARLY LAUNCHES and pre-sales must remain confidential until the official release date to the market, under penalty of immediate exclusion and liability for losses and damages."
 msgstr ""
 
-#: content/regulation.php:252
+#: content/regulation.php:251
 msgctxt "regulation clause-8-3 title"
 msgid "Exceptions"
 msgstr ""
 
-#: content/regulation.php:253
+#: content/regulation.php:252
 msgctxt "regulation clause-8-3 p1"
 msgid "The following are not confidential information: (i) information in the public domain, provided it does not result from a breach of confidentiality; (ii) information shown to have been developed independently; (iii) information received from a third party with a legitimate right, without a breach of confidentiality; and (iv) information whose disclosure is required by law, a competent authority or a court order, in which case the MEMBER must inform AXELL in advance, whenever legally possible."
 msgstr ""
 
-#: content/regulation.php:256
+#: content/regulation.php:255
 msgctxt "regulation clause-8-4 title"
 msgid "Duration of confidentiality"
 msgstr ""
 
-#: content/regulation.php:257
+#: content/regulation.php:256
 msgctxt "regulation clause-8-4 p1"
-msgid "The confidentiality obligations remain in force for as long as the information remains confidential and, in any case, for no less than 5 years from the end of the relationship or, for industrial and trade secrets, for as long as they last, under articles 195 et seq. of Law no. 9,279/1996. On leaving, the MEMBER must return or destroy, as AXELL directs, all materials and copies containing CONFIDENTIAL INFORMATION in their possession."
+msgid "The confidentiality obligations remain in force for as long as the information remains confidential and, in any case, for no less than [5] years from the end of the relationship or, for industrial and trade secrets, for as long as they last, under articles 195 et seq. of Law no. 9,279/1996. On leaving, the MEMBER must return or destroy, as AXELL directs, all materials and copies containing CONFIDENTIAL INFORMATION in their possession."
 msgstr ""
 
-#: content/regulation.php:262
+#: content/regulation.php:261
 msgctxt "regulation chapter-9 title"
 msgid "Personal Data Protection (LGPD)"
 msgstr ""
 
-#: content/regulation.php:264
+#: content/regulation.php:263
 msgctxt "regulation clause-9-1 title"
 msgid "Controller"
 msgstr ""
 
-#: content/regulation.php:265
+#: content/regulation.php:264
 msgctxt "regulation clause-9-1 p1"
 msgid "Under Law no. 13,709/2018 (LGPD), AXELL — {company}, CNPJ no. {document} — acts as the CONTROLLER of the personal data processed within the PROGRAM, and can be contacted through its Operations Department – Diego Faganello – e-mail: diego@axell.com.br, to exercise data subjects' rights and for communications about data processing."
 msgstr ""
 
-#: content/regulation.php:268
+#: content/regulation.php:267
 msgctxt "regulation clause-9-2 title"
 msgid "Data processed and purposes"
 msgstr ""
 
-#: content/regulation.php:269
+#: content/regulation.php:268
 msgctxt "regulation clause-9-2 p1"
 msgid "AXELL will process the personal data given in the registration and the data generated during the relationship (including professional and contact data, CPF/CNPJ, bank and tax data, participation records, specifications, indicators and content sent) for the following purposes: (i) managing the PROGRAM, the registration, the categorization and the benefits; (ii) tracking and attributing specifications and sales and paying bonuses; (iii) sending institutional, editorial and marketing communications about the PROGRAM and AXELL; (iv) running events, training, trips and awards; (v) organizing, curating and editorially publishing content, as set out in {chapter:intellectual_property}; (vi) complying with legal, regulatory and tax obligations; and (vii) analyses, statistics and improving the PROGRAM."
 msgstr ""
 
-#: content/regulation.php:272
+#: content/regulation.php:271
 msgctxt "regulation clause-9-3 title"
 msgid "Legal bases"
 msgstr ""
 
-#: content/regulation.php:273
+#: content/regulation.php:272
 msgctxt "regulation clause-9-3 p1"
 msgid "Data will be processed on the grounds, as the case may be, set out in articles 7 and 11 of the LGPD, in particular: (i) compliance with a legal obligation; (ii) performance of a contract or preliminary procedures (membership and the PROGRAM); (iii) the regular exercise of rights in proceedings; and (iv) AXELL's legitimate interest (art. 7, IX, LGPD), for relationship and marketing communications and commercial analyses, subject to the balancing test and the data subjects' legitimate expectations, with the possibility of objecting (opt-out) at any time. Consent will be used for purposes that require it, as set out in the Privacy Policy, and may be freely withdrawn, without affecting the lawfulness of earlier processing."
 msgstr ""
 
-#: content/regulation.php:276
+#: content/regulation.php:275
 msgctxt "regulation clause-9-4 title"
 msgid "Data subjects' rights"
 msgstr ""
 
-#: content/regulation.php:277
+#: content/regulation.php:276
 msgctxt "regulation clause-9-4 p1"
 msgid "The MEMBER may, at any time and on request: confirm that processing exists; access, correct, update, anonymize, block or delete data; obtain portability; withdraw consent; object to processing; and request information about sharing. Rights are exercised free of charge and answered within the legal deadlines, except where processing is needed to comply with a legal obligation or for the regular exercise of AXELL's rights, including keeping records of past transactions as required by law."
 msgstr ""
 
-#: content/regulation.php:280
+#: content/regulation.php:279
 msgctxt "regulation clause-9-5 title"
 msgid "Sharing"
 msgstr ""
 
-#: content/regulation.php:281
+#: content/regulation.php:280
 msgctxt "regulation clause-9-5 p1"
 msgid "AXELL may share personal data with: partner stores and representatives (local activation and relationship); system and integration operators (including, for example, the internal databases used for sales traceability); event, travel, technology, audit and accounting service providers; the press and editorial channels, only to the extent and with the authorization set out in {chapter:intellectual_property}; and authorities, when required by law. AXELL does not sell, rent or trade personal data. Sharing will follow compatible purposes and, where needed, contractual data protection instruments."
 msgstr ""
 
-#: content/regulation.php:284
+#: content/regulation.php:283
 msgctxt "regulation clause-9-6 title"
 msgid "Security and incidents"
 msgstr ""
 
-#: content/regulation.php:285
+#: content/regulation.php:284
 msgctxt "regulation clause-9-6 p1"
 msgid "AXELL adopts appropriate technical and organizational measures to protect personal data against unauthorized access, destruction, loss, alteration and any form of improper processing. In the event of a security incident that may cause relevant risk or harm, AXELL will notify the data subject and the National Data Protection Authority (ANPD), as required by law."
 msgstr ""
 
-#: content/regulation.php:288
+#: content/regulation.php:287
 msgctxt "regulation clause-9-7 title"
 msgid "Retention"
 msgstr ""
 
-#: content/regulation.php:289
+#: content/regulation.php:288
 msgctxt "regulation clause-9-7 p1"
 msgid "Personal data will be kept for the time needed for the PROGRAM's purposes and for the applicable legal, regulatory and tax periods, including for collection, defense in proceedings and compliance with obligations, and will then be deleted or anonymized, unless keeping it is allowed by law. The processing is described in detail in the Privacy Policy, which forms part of this Regulation."
 msgstr ""
 
-#: content/regulation.php:294
+#: content/regulation.php:293
 msgctxt "regulation chapter-10 title"
 msgid "Warranties, Indemnities and Liability"
 msgstr ""
 
-#: content/regulation.php:296
+#: content/regulation.php:295
 msgctxt "regulation clause-10-1 title"
 msgid "The MEMBER's representations and warranties"
 msgstr ""
 
-#: content/regulation.php:297
+#: content/regulation.php:296
 msgctxt "regulation clause-10-1 p1"
 msgid "The MEMBER represents and warrants that: (i) they have full legal capacity and, if a legal entity, that its representatives have the powers to join and comply with this Regulation; (ii) all the information provided is true and current; (iii) they own, or are duly authorized for, all the MEMBER CONTENT they make available; (iv) their participation does not breach contracts, professional regulations or obligations they have towards third parties, including clients; and (v) they comply with the law applicable to their activity, including the tax and social security regularity of their professional practice."
 msgstr ""
 
-#: content/regulation.php:300
+#: content/regulation.php:299
 msgctxt "regulation clause-10-2 title"
 msgid "Indemnity by the MEMBER"
 msgstr ""
 
-#: content/regulation.php:301
+#: content/regulation.php:300
 msgctxt "regulation clause-10-2 p1"
 msgid "In addition to {clause:warranty_regarding_third_parties}, the MEMBER will indemnify AXELL, its subsidiaries, parent companies, affiliates, directors, officers, staff, assignees and licensees for any losses, damages, harm, judgments, fines, costs and attorney's fees arising from: (i) a breach of this Regulation; (ii) an infringement of third-party rights; (iii) misuse of the AXELL TRADEMARKS; (iv) disclosure of CONFIDENTIAL INFORMATION; (v) false information provided; and (vi) the MEMBER's conduct towards clients and third parties."
 msgstr ""
 
-#: content/regulation.php:304
+#: content/regulation.php:303
 msgctxt "regulation clause-10-3 title"
 msgid "Limitation of AXELL's liability"
 msgstr ""
 
-#: content/regulation.php:305
+#: content/regulation.php:304
 msgctxt "regulation clause-10-3 p1"
-msgid "AXELL's liability, in any event, is limited at most to the amount of the bonuses actually due and paid to the MEMBER in the 12 months before the event that caused the damage, and excludes, in any case: (i) lost profits, loss of opportunity, and indirect, consequential or punitive damages; (ii) damages resulting from acts of third parties (stores, representatives, operators, carriers, event and travel providers); (iii) damages resulting from acts of God, force majeure, acts of authority or events beyond its reasonable control; and (iv) damages resulting from unavailability, interruption or temporary failures of the PLATFORM and the digital channels, which AXELL will make efforts to minimize, without this creating an obligation to indemnify."
+msgid "AXELL's liability, in any event, is limited at most to the amount of the bonuses actually due and paid to the MEMBER in the [12] months before the event that caused the damage, and excludes, in any case: (i) lost profits, loss of opportunity, and indirect, consequential or punitive damages; (ii) damages resulting from acts of third parties (stores, representatives, operators, carriers, event and travel providers); (iii) damages resulting from acts of God, force majeure, acts of authority or events beyond its reasonable control; and (iv) damages resulting from unavailability, interruption or temporary failures of the PLATFORM and the digital channels, which AXELL will make efforts to minimize, without this creating an obligation to indemnify."
 msgstr ""
 
-#: content/regulation.php:308
+#: content/regulation.php:307
 msgctxt "regulation clause-10-4 title"
 msgid "Third-party content"
 msgstr ""
 
-#: content/regulation.php:309
+#: content/regulation.php:308
 msgctxt "regulation clause-10-4 p1"
 msgid "AXELL does not endorse, check or take responsibility for content, opinions, products or services of third parties mentioned in the PROGRAM's channels, and the MEMBER answers, under {clauses:the_member_s_representations_and_warranties_about,warranty_regarding_third_parties,indemnity_by_the_member}, for the content they make available."
 msgstr ""
 
-#: content/regulation.php:312
+#: content/regulation.php:311
 msgctxt "regulation clause-10-5 title"
 msgid "Events, trips and experiences"
 msgstr ""
 
-#: content/regulation.php:313
+#: content/regulation.php:312
 msgctxt "regulation clause-10-5 p1"
 msgid "The PROGRAM's experiences, events and trips are run with independent providers and operators. AXELL is not responsible for accidents, damages, losses, cancellations or delays caused by third parties or by the MEMBER, nor for force majeure events, and the MEMBER is advised to take out travel and personal insurance. Taking part in physical or leisure activities is the MEMBER's own free choice, and the MEMBER assumes the inherent risks; AXELL is not responsible for damages arising from them, except for intent or direct and proven fault in the organization."
 msgstr ""
 
-#: content/regulation.php:318
+#: content/regulation.php:317
 msgctxt "regulation chapter-11 title"
 msgid "Suspension, Exclusion and Leaving"
 msgstr ""
 
-#: content/regulation.php:320
+#: content/regulation.php:319
 msgctxt "regulation clause-11-1 title"
 msgid "Grounds for suspension"
 msgstr ""
 
-#: content/regulation.php:321
+#: content/regulation.php:320
 msgctxt "regulation clause-11-1 p1"
 msgid "AXELL may suspend, as a precaution, the MEMBER's access to the PLATFORM, the channels and the benefits, for a period to be defined, when: (i) there is evidence of a breach of this Regulation or the law; (ii) a review of the eligibility of bonuses, sales or the registration is under way; (iii) the MEMBER is in default of obligations towards AXELL; (iv) there is a reputational or legal risk for AXELL; or (v) at the MEMBER's own request. The MEMBER will be informed of the suspension, except where prior notice would defeat the review."
 msgstr ""
 
-#: content/regulation.php:324
+#: content/regulation.php:323
 msgctxt "regulation clause-11-2 title"
 msgid "Grounds for exclusion"
 msgstr ""
 
-#: content/regulation.php:325
+#: content/regulation.php:324
 msgctxt "regulation clause-11-2 p1"
 msgid "The following are grounds for the MEMBER's immediate exclusion, without prejudice to other sanctions and indemnities: (i) providing false or fraudulent information in the registration or in documents; (ii) a breach of Chapters V (intellectual property and image), VI (brand) or VIII (confidentiality); (iii) misuse, sending or publishing content that is unlawful, offensive, discriminatory or infringes third-party rights; (iv) conduct that degrades, disparages or harms the image, reputation or interests of AXELL or the CLUB; (v) unfair competition, improper commercial use of the PROGRAM or irregular recruitment of members and data; (vi) repeated breach of any clause of this Regulation; (vii) a final conviction for a crime against property, honor, public faith or consumer relations; (viii) inclusion in sanctions or compliance restriction lists; (ix) attempted unauthorized access to AXELL's systems; and (x) any other conduct that, in AXELL's reasoned judgment, makes the MEMBER's continued membership of the CLUB incompatible."
 msgstr ""
 
-#: content/regulation.php:328
+#: content/regulation.php:327
 msgctxt "regulation clause-11-3 title"
 msgid "Procedure"
 msgstr ""
 
-#: content/regulation.php:329
+#: content/regulation.php:328
 msgctxt "regulation clause-11-3 p1"
 msgid "In cases of exclusion, AXELL will inform the MEMBER and give them 10 business days to respond and defend themselves, with the right to be heard, except where the seriousness, the risk or a legal obligation calls for immediate exclusion, and AXELL will assess in good faith whether to keep or reverse the measure. Exclusion does not release the MEMBER from obligations already due and gives rise to no right to compensation or indemnity."
 msgstr ""
 
-#: content/regulation.php:332
+#: content/regulation.php:331
 msgctxt "regulation clause-11-4 title"
 msgid "Voluntary leaving"
 msgstr ""
 
-#: content/regulation.php:333
+#: content/regulation.php:332
 msgctxt "regulation clause-11-4 p1"
 msgid "The MEMBER may leave the CLUB at any time by written notice to the PROGRAM's contact channel. Leaving: (i) ends the membership and the enjoyment of benefits from the date of leaving; (ii) does not cancel bonuses already due and payable under {clause:payment}, if eligible; and (iii) does not release the MEMBER from the surviving obligations of this Regulation, notably {chapters:intellectual_property,use_of_the_brand,confidentiality,personal_data_protection,warranties}."
 msgstr ""
 
-#: content/regulation.php:336
+#: content/regulation.php:335
 msgctxt "regulation clause-11-5 title"
 msgid "Common effects"
 msgstr ""
 
-#: content/regulation.php:338
+#: content/regulation.php:337
 msgctxt "regulation clause-11-5 p1"
 msgid "In any case of suspension, exclusion or leaving: (i) access and credentials will be revoked; (ii) the MEMBER will immediately stop using the seal, the AXELL TRADEMARKS and the PROGRAM's materials and will return or destroy the CONFIDENTIAL INFORMATION, as set out in {clause:duration_of_confidentiality}; (iii) the rights to use content, image and intellectual property will remain in force as set out in {chapters:intellectual_property,use_of_the_brand}; and (iv) AXELL will owe nothing beyond payable bonuses already acknowledged in writing."
 msgstr ""
 
-#: content/regulation.php:343
+#: content/regulation.php:342
 msgctxt "regulation chapter-12 title"
 msgid "Term, Changes and Notices"
 msgstr ""
 
-#: content/regulation.php:345
+#: content/regulation.php:344
 msgctxt "regulation clause-12-1 title"
 msgid "Term and changes"
 msgstr ""
 
-#: content/regulation.php:346
+#: content/regulation.php:345
 msgctxt "regulation clause-12-1 p1"
 msgid "Membership of the CLUB is for an indefinite term, while the MEMBER is in good standing, except in cases of suspension, exclusion or leaving. AXELL may change, suspend or end the PROGRAM and this Regulation, in whole or in part, at any time and without the MEMBER's consent, with prior notice through the OFFICIAL CHANNELS, without this giving rise to any right to indemnity, compensation or the keeping of benefits beyond the bonuses already due and payable on the date of the change or end, as set out in {clause:benefits_granted}."
 msgstr ""
 
-#: content/regulation.php:349
+#: content/regulation.php:348
 msgctxt "regulation clause-12-2 title"
 msgid "Publication of changes"
 msgstr ""
 
-#: content/regulation.php:350
+#: content/regulation.php:349
 msgctxt "regulation clause-12-2 p1"
 msgid "Changes to this Regulation will be published on the CLUB's page and, when relevant, sent by e-mail to the registered address. Continuing to use the CLUB after publication means full acceptance of the version in force. A MEMBER who does not agree with the changes may leave under {clause:voluntary_leaving}, at no cost. Earlier versions of the Regulation cease to have effect on the date the new version is published, except for the effects of surviving clauses already fulfilled under the earlier version."
 msgstr ""
 
-#: content/regulation.php:353
+#: content/regulation.php:352
 msgctxt "regulation clause-12-3 title"
 msgid "Official notices and form of notification"
 msgstr ""
 
-#: content/regulation.php:354
+#: content/regulation.php:353
 msgctxt "regulation clause-12-3 p1"
 msgid "All of AXELL's official communications to the MEMBER will be made by e-mail to the registered address or through the OFFICIAL CHANNELS, and are deemed received 2 business days after sending. The MEMBER must keep their contact details up to date ({clause:application_and_registration}). The MEMBER's communications to AXELL will be made through the PROGRAM's support channel provided in the OFFICIAL CHANNELS or through the Platform, and are deemed received when confirmed by AXELL. It is expressly recorded that not receiving notices because of outdated details gives rise to no right to any indemnity or extension of deadlines."
 msgstr ""
 
-#: content/regulation.php:359
+#: content/regulation.php:358
 msgctxt "regulation chapter-13 title"
 msgid "Final Provisions"
 msgstr ""
 
-#: content/regulation.php:361
+#: content/regulation.php:360
 msgctxt "regulation clause-13-1 title"
 msgid "Entire document and precedence"
 msgstr ""
 
-#: content/regulation.php:362
+#: content/regulation.php:361
 msgctxt "regulation clause-13-1 p1"
 msgid "This Regulation, together with the Privacy Policy and the specific rules of campaigns and benefits published in the OFFICIAL CHANNELS, is the entire understanding between the parties about the PROGRAM and prevails over any earlier communications, understandings or materials, unless expressly stated otherwise."
 msgstr ""
 
-#: content/regulation.php:365
+#: content/regulation.php:364
 msgctxt "regulation clause-13-2 title"
 msgid "Partial invalidity and no waiver"
 msgstr ""
 
-#: content/regulation.php:366
+#: content/regulation.php:365
 msgctxt "regulation clause-13-2 p1"
 msgid "If any clause of this Regulation is held void, invalid or unenforceable, it will be deemed reduced to the minimum needed for it to be valid and enforceable, and all the others remain in force, without prejudice to its purpose. AXELL's tolerance, inaction or failure to exercise rights in a given case does not mean a waiver, novation or precedent, and AXELL may exercise those rights at any time."
 msgstr ""
 
-#: content/regulation.php:369
+#: content/regulation.php:368
 msgctxt "regulation clause-13-3 title"
 msgid "Taxes and charges"
 msgstr ""
 
-#: content/regulation.php:370
+#: content/regulation.php:369
 msgctxt "regulation clause-13-3 p1"
 msgid "The taxes, fees and charges on the PROGRAM, bonuses, awards and benefits will be borne as set out in the applicable law, with AXELL responsible for withholding and paying them as required by law ({clause:payment}) and the MEMBER for the tax regularity of their activity ({clause:the_member_s_representations_and_warranties})."
 msgstr ""
 
-#: content/regulation.php:373
+#: content/regulation.php:372
 msgctxt "regulation clause-13-4 title"
 msgid "Express acceptance"
 msgstr ""
 
-#: content/regulation.php:374
+#: content/regulation.php:373
 msgctxt "regulation clause-13-4 p1"
 msgid "The membership application and the agreement given in the registration form, under {clause:application_and_registration}, as well as the use of the CLUB, mean full, express and unrestricted acceptance of all the clauses of this Regulation, its Privacy Policy and, where applicable, the specific rules of the campaigns, with no physical signature needed, under articles 107 and 401 to 405 of the Civil Code and the law on electronic signatures. This Regulation has the force of an adhesion contract between the parties. The MEMBER declares that they have read, understood and accepted all the terms freely and knowingly, in particular {chapters:benefits,intellectual_property,confidentiality,personal_data_protection,warranties,suspension}."
 msgstr ""
 
-#: content/regulation.php:377
+#: content/regulation.php:376
 msgctxt "regulation clause-13-5 title"
 msgid "Jurisdiction"
 msgstr ""
 
-#: content/regulation.php:378
+#: content/regulation.php:377
 msgctxt "regulation clause-13-5 p1"
 msgid "The courts of the District of {city} {state} are chosen to settle any disputes arising from this Regulation, to the exclusion of any other, however privileged it is or may be."
 msgstr ""
 
-#: content/regulation.php:381
+#: content/regulation.php:380
 msgctxt "regulation clause-13-6 title"
 msgid "Contact"
 msgstr ""
 
-#: content/regulation.php:382
+#: content/regulation.php:381
 msgctxt "regulation clause-13-6 p1"
 msgid "Questions about this Regulation, data processing or the PROGRAM may be sent through the OFFICIAL CHANNELS (<a class=\"email\" href=\"mailto:marketing@axell.com.br\">marketing@axell.com.br</a> · phone: (54) 3242-0100 · Mon. to Fri., 9 a.m. to 5 p.m.) or through the channel indicated in the Privacy Policy."
 msgstr ""
 
-#: content/regulation.php:386
+#: content/regulation.php:385
 msgctxt "regulation terms contents label"
 msgid "Terms of Acknowledgment and Agreement"
 msgstr ""
 
-#: content/regulation.php:387
+#: content/regulation.php:386
 msgctxt "regulation terms label"
 msgid "Terms"
 msgstr ""
 
-#: content/regulation.php:388
+#: content/regulation.php:387
 msgctxt "regulation terms title"
 msgid "TERMS OF ACKNOWLEDGMENT, ACCEPTANCE AND ELECTRONIC MEMBERSHIP"
 msgstr ""
 
-#: content/regulation.php:389
+#: content/regulation.php:388
 msgctxt "regulation terms p1"
 msgid "By completing the Club registration form and selecting the option “I have read and accept the terms of the Regulation”, the participant declares, freely, expressly and unequivocally, that:"
 msgstr ""
 
-#: content/regulation.php:391
+#: content/regulation.php:390
 msgctxt "regulation terms item 1"
 msgid "The information and data provided in the registration are true, complete and their sole responsibility;"
 msgstr ""
 
-#: content/regulation.php:392
+#: content/regulation.php:391
 msgctxt "regulation terms item 2"
 msgid "They had prior access to this Regulation, read it in full, understood its content and expressly agree with all its terms, conditions, rights and obligations;"
 msgstr ""
 
-#: content/regulation.php:393
+#: content/regulation.php:392
 msgctxt "regulation terms item 3"
 msgid "They acknowledge that acceptance given electronically, linked to the data provided in their registration, is an express statement of their will and is equivalent, for the applicable legal purposes, to signing this Regulation, with no physical signature needed;"
 msgstr ""
 
-#: content/regulation.php:394
+#: content/regulation.php:393
 msgctxt "regulation terms item 4"
 msgid "They acknowledge the legal validity of electronic acceptance, under article 10, § 2, of Provisional Measure no. 2,200-2 of August 24, 2001;"
 msgstr ""
 
-#: content/regulation.php:395
+#: content/regulation.php:394
 msgctxt "regulation terms item 5"
 msgid "They undertake to comply in full with the provisions of this Regulation throughout their participation in the Club."
 msgstr ""
 
-#: content/regulation.php:397
+#: content/regulation.php:396
 msgctxt "regulation terms p2"
 msgid "Accordingly, completing the registration, together with the electronic confirmation of acceptance, formalizes the participant's agreement with this Regulation, making its provisions binding between the parties, subject to the admission conditions and the law in force."
 msgstr ""
 
-#: content/regulation.php:398
+#: content/regulation.php:397
 msgctxt "regulation terms stray"
 msgid "."
 msgstr ""
 
-#: content/regulation.php:399
+#: content/regulation.php:398
 msgctxt "regulation terms closing"
 msgid "END"
 msgstr ""
 
-#: content/regulation.php:401
+#: content/regulation.php:400
 msgctxt "regulation colophon p1"
-msgid "Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. <span class=\"colophon__end\">Version {version} — {date}</span>"
+msgid "Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. Version {version} — {date}"
 msgstr ""
 
 #: includes/class-activator.php:52
+#: includes/class-activator.php:238
 msgid "Atelier — Header"
 msgstr ""
 
 #: includes/class-activator.php:59
+#: includes/class-activator.php:239
 msgid "Atelier — Footer"
+msgstr ""
+
+#: includes/class-activator.php:211
+msgid "Atelier — Regulation header"
+msgstr ""
+
+#: includes/class-activator.php:217
+msgid "Atelier — Regulation footer"
 msgstr ""
 
 #: includes/class-admin-rest.php:260
@@ -1061,7 +2850,7 @@ msgstr ""
 msgid "Member not found."
 msgstr ""
 
-#: includes/class-blocks.php:126
+#: includes/class-blocks.php:129
 #: includes/class-design-tokens.php:243
 #: build/chapters/chapter/index.js:1
 #: includes/blocks/chapters/chapter/index.js:69
@@ -1241,15 +3030,30 @@ msgstr ""
 msgid "Lock (outline)"
 msgstr ""
 
-#: includes/class-icons.php:132
+#: includes/class-icons.php:134
+msgid "File"
+msgstr ""
+
+#: includes/class-icons.php:142
+#: includes/class-regulation.php:359
+#: includes/class-template-parts.php:154
+#: build/regulation-action/index.js:1
+msgid "Close"
+msgstr ""
+
+#: includes/class-icons.php:150
+msgid "External link"
+msgstr ""
+
+#: includes/class-icons.php:158
 msgid "Lock"
 msgstr ""
 
-#: includes/class-icons.php:144
+#: includes/class-icons.php:170
 msgid "Clock (outline)"
 msgstr ""
 
-#: includes/class-icons.php:152
+#: includes/class-icons.php:178
 msgid "Clock"
 msgstr ""
 
@@ -1484,7 +3288,7 @@ msgstr[1] ""
 
 #: includes/class-member.php:363
 #: includes/class-member.php:376
-#: includes/class-settings.php:987
+#: includes/class-settings.php:1082
 msgid "Member"
 msgstr ""
 
@@ -1496,13 +3300,13 @@ msgstr ""
 #: includes/class-member.php:413
 #: includes/class-member.php:414
 #: includes/class-member.php:425
-#: includes/class-settings.php:261
-#: includes/class-settings.php:782
+#: includes/class-settings.php:297
+#: includes/class-settings.php:868
 msgid "Members"
 msgstr ""
 
 #: includes/class-member.php:404
-#: includes/class-settings.php:221
+#: includes/class-settings.php:231
 msgid "Atelier"
 msgstr ""
 
@@ -1512,7 +3316,7 @@ msgid "Export"
 msgstr ""
 
 #: includes/class-members-export.php:75
-#: includes/class-settings.php:981
+#: includes/class-settings.php:1076
 #: build/admin/members/index.js:175
 #: build/admin/members/index.js:184
 #: build/admin/resellers/index.js:175
@@ -1931,7 +3735,7 @@ msgid "First name"
 msgstr ""
 
 #: includes/class-notifications.php:342
-#: includes/class-settings.php:979
+#: includes/class-settings.php:1074
 msgid "E-mail"
 msgstr ""
 
@@ -1952,7 +3756,7 @@ msgid "The member on Atelier > Members (team e-mail)"
 msgstr ""
 
 #: includes/class-notifications.php:361
-#: includes/class-settings.php:225
+#: includes/class-settings.php:235
 msgid "Atelier name"
 msgstr ""
 
@@ -1974,8 +3778,9 @@ msgstr ""
 
 #: includes/class-notifications.php:578
 #: includes/class-places.php:323
-#: includes/class-settings.php:1086
-#: includes/class-settings.php:1107
+#: includes/class-settings.php:1181
+#: includes/class-settings.php:1202
+#: includes/class-settings.php:1221
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -2116,22 +3921,15 @@ msgctxt "regulation field"
 msgid "Long date"
 msgstr ""
 
-#. translators: date format of the regulation's cover, see https://www.php.net/manual/datetime.format.php
-#: includes/class-regulation-fields.php:189
-msgctxt "regulation long date"
-msgid "F j, Y"
-msgstr ""
-
-#. translators: short date format of the regulation, see https://www.php.net/manual/datetime.format.php
-#: includes/class-regulation-fields.php:192
-msgctxt "regulation short date"
+#: includes/class-regulation-fields.php:193
+msgctxt "regulation short date format"
 msgid "m/d/Y"
 msgstr ""
 
 #. translators: before the chapter number (roman) in the regulation, with its space.
 #: includes/class-regulation-markdown.php:47
 #: includes/class-regulation-markup.php:118
-#: includes/class-regulation-pdf.php:190
+#: includes/class-regulation-pdf.php:195
 #: build/regulation/index.js:1
 msgctxt "regulation label"
 msgid "Chapter "
@@ -2140,7 +3938,7 @@ msgstr ""
 #. translators: before the clause number in the regulation, with its space.
 #: includes/class-regulation-markdown.php:48
 #: includes/class-regulation-markup.php:120
-#: includes/class-regulation-pdf.php:191
+#: includes/class-regulation-pdf.php:196
 #: build/regulation/index.js:1
 msgctxt "regulation label"
 msgid "Clause "
@@ -2149,7 +3947,7 @@ msgstr ""
 #. translators: between the clause number and its title, with its spaces.
 #: includes/class-regulation-markdown.php:49
 #: includes/class-regulation-markup.php:122
-#: includes/class-regulation-pdf.php:192
+#: includes/class-regulation-pdf.php:197
 #: build/regulation/index.js:1
 msgctxt "regulation label"
 msgid " — "
@@ -2158,82 +3956,93 @@ msgstr ""
 #. translators: label of the terms in the regulation's contents.
 #: includes/class-regulation-markdown.php:50
 #: includes/class-regulation-markup.php:124
-#: includes/class-regulation-pdf.php:193
+#: includes/class-regulation-pdf.php:198
 #: build/regulation/index.js:1
 msgctxt "regulation contents label"
 msgid "Terms"
 msgstr ""
 
 #. translators: a reference to a chapter of the regulation; %s: its number (roman).
-#: includes/class-regulation-markup.php:386
+#: includes/class-regulation-markup.php:414
 #, php-format
 msgctxt "regulation reference"
 msgid "Chapter %s"
 msgstr ""
 
 #. translators: a reference to chapters of the regulation; %l: their numbers, as a list ("V, VI and VIII").
-#: includes/class-regulation-markup.php:389
+#: includes/class-regulation-markup.php:417
 msgctxt "regulation reference"
 msgid "Chapters %l"
 msgstr ""
 
 #. translators: a reference to clauses of the regulation; %l: their numbers, as a list ("5.5, 5.6 and 10.2").
-#: includes/class-regulation-markup.php:392
+#: includes/class-regulation-markup.php:420
 msgctxt "regulation reference"
 msgid "Clauses %l"
 msgstr ""
 
 #. translators: a reference to a clause of the regulation; %s: its number ("13.4").
-#: includes/class-regulation-markup.php:395
+#: includes/class-regulation-markup.php:423
 #, php-format
 msgctxt "regulation reference"
 msgid "Clause %s"
 msgstr ""
 
 #. translators: name of a cross reference to a clause in the regulation text, as {clause:express_acceptance}; lower case, no spaces.
-#: includes/class-regulation-markup.php:409
+#: includes/class-regulation-markup.php:437
 msgctxt "regulation reference kind"
 msgid "clause"
 msgstr ""
 
 #. translators: name of a cross reference to several clauses, as {clauses:a,b}; lower case, no spaces.
-#: includes/class-regulation-markup.php:411
+#: includes/class-regulation-markup.php:439
 msgctxt "regulation reference kind"
 msgid "clauses"
 msgstr ""
 
 #. translators: name of a cross reference to a chapter, as {chapter:final_provisions}; lower case, no spaces.
-#: includes/class-regulation-markup.php:413
+#: includes/class-regulation-markup.php:441
 msgctxt "regulation reference kind"
 msgid "chapter"
 msgstr ""
 
 #. translators: name of a cross reference to several chapters, as {chapters:a,b}; lower case, no spaces.
-#: includes/class-regulation-markup.php:415
+#: includes/class-regulation-markup.php:443
 msgctxt "regulation reference kind"
 msgid "chapters"
 msgstr ""
 
-#: includes/class-regulation-pdf.php:169
+#: includes/class-regulation-pdf.php:174
 msgctxt "regulation PDF running header"
 msgid "Atelier Axell Club · Regulation"
 msgstr ""
 
-#: includes/class-regulation-pdf.php:298
+#: includes/class-regulation-pdf.php:307
 msgctxt "regulation PDF title"
 msgid "Atelier Axell regulation"
 msgstr ""
 
-#: includes/class-regulation.php:556
+#: includes/class-regulation.php:357
+#: build/regulation-action/index.js:1
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/class-regulation.php:358
+#: includes/class-template-parts.php:153
+#: build/regulation-action/index.js:1
+msgid "Open PDF"
+msgstr ""
+
+#: includes/class-regulation.php:656
 msgctxt "page slug"
 msgid "regulation"
 msgstr ""
 
-#: includes/class-regulation.php:558
+#: includes/class-regulation.php:658
 msgid "Atelier Axell regulation, the relationship program of Axell with architects and designers: membership, levels, benefits, use of content, data protection and the membership terms."
 msgstr ""
 
-#: includes/class-regulation.php:740
+#: includes/class-regulation.php:988
 msgid "The regulation PDF could not be made."
 msgstr ""
 
@@ -2306,419 +4115,475 @@ msgstr ""
 msgid "All countries"
 msgstr ""
 
-#: includes/class-settings.php:123
+#: includes/class-settings.php:133
 msgid "Atelier Page"
 msgstr ""
 
-#: includes/class-settings.php:199
-#: includes/class-settings.php:787
+#: includes/class-settings.php:209
+#: includes/class-settings.php:873
 msgid "Atelier settings"
 msgstr ""
 
-#: includes/class-settings.php:200
+#: includes/class-settings.php:210
+#: build/atelier-logo/index.js:1
 msgid "Settings"
 msgstr ""
 
-#: includes/class-settings.php:234
+#: includes/class-settings.php:244
 msgid "Description"
 msgstr ""
 
-#: includes/class-settings.php:241
+#: includes/class-settings.php:251
 msgid "Page"
 msgstr ""
 
-#: includes/class-settings.php:245
+#: includes/class-settings.php:255
 msgid "Atelier page"
 msgstr ""
 
-#: includes/class-settings.php:254
+#: includes/class-settings.php:264
 msgid "Regulation page"
 msgstr ""
 
-#: includes/class-settings.php:265
+#: includes/class-settings.php:273
+msgid "Regulation date format"
+msgstr ""
+
+#: includes/class-settings.php:286
+msgid "Regulation long date format"
+msgstr ""
+
+#: includes/class-settings.php:301
 msgid "New members"
 msgstr ""
 
-#: includes/class-settings.php:274
+#: includes/class-settings.php:310
 msgid "Dashboard access"
 msgstr ""
 
-#: includes/class-settings.php:294
+#: includes/class-settings.php:330
 msgid "Google Maps Platform"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:300
+#: includes/class-settings.php:336
 #, php-format
 msgid "Google Maps Platform suggests addresses while the street is typed (Places API New) and fills in the address fields. For more details, visit Google Maps' %1$sUsing API Keys%2$s page."
 msgstr ""
 
-#: includes/class-settings.php:308
+#: includes/class-settings.php:344
 msgid "Address autocomplete"
 msgstr ""
 
-#: includes/class-settings.php:309
+#: includes/class-settings.php:345
 msgid "API key"
 msgstr ""
 
-#: includes/class-settings.php:310
+#: includes/class-settings.php:346
 msgid "Cache"
 msgstr ""
 
-#: includes/class-settings.php:320
+#: includes/class-settings.php:356
 msgid "reCAPTCHA on the forms"
 msgstr ""
 
-#: includes/class-settings.php:321
+#: includes/class-settings.php:357
 msgid "Protection"
 msgstr ""
 
-#: includes/class-settings.php:322
+#: includes/class-settings.php:358
 msgid "Version"
 msgstr ""
 
-#: includes/class-settings.php:323
+#: includes/class-settings.php:359
 msgid "Local sites"
 msgstr ""
 
-#: includes/class-settings.php:341
+#: includes/class-settings.php:377
 msgid "reCAPTCHA v2"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:343
+#: includes/class-settings.php:379
 #, php-format
 msgid "%1$sreCAPTCHA v2%2$s is a free service by Google that protects your website from spam and abuse. It does this while letting your valid users pass through with ease."
 msgstr ""
 
-#: includes/class-settings.php:348
+#: includes/class-settings.php:384
 msgid "reCAPTCHA v3"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:350
+#: includes/class-settings.php:386
 #, php-format
 msgid "%1$sreCAPTCHA v3%2$s is a free service by Google that protects your website from spam and abuse. It does this while letting your valid users pass through with ease."
 msgstr ""
 
-#: includes/class-settings.php:359
+#: includes/class-settings.php:395
 msgid "Site key"
 msgstr ""
 
-#: includes/class-settings.php:360
+#: includes/class-settings.php:396
 msgid "Secret key"
 msgstr ""
 
-#: includes/class-settings.php:362
+#: includes/class-settings.php:398
 msgid "Score threshold"
 msgstr ""
 
 #. translators: %s: the invalid e-mail addresses.
-#: includes/class-settings.php:480
+#: includes/class-settings.php:522
 #, php-format
 msgid "Left out, not valid e-mail addresses: %s"
 msgstr ""
 
-#: includes/class-settings.php:495
-#: includes/class-settings.php:525
+#: includes/class-settings.php:537
+#: includes/class-settings.php:567
 msgid "— Select —"
 msgstr ""
 
-#: includes/class-settings.php:504
-#: includes/class-settings.php:534
+#: includes/class-settings.php:546
+#: includes/class-settings.php:576
 #: build/admin/resellers/index.js:175
 msgid "Edit"
 msgstr ""
 
-#: includes/class-settings.php:506
-#: includes/class-settings.php:536
+#: includes/class-settings.php:548
+#: includes/class-settings.php:578
 #: build/admin/members/index.js:175
 msgid "View"
 msgstr ""
 
-#: includes/class-settings.php:511
+#: includes/class-settings.php:553
 msgid "The page of the Atelier landing: its slug can change. With a block theme, use the Atelier Axell template on it. Empty, no page is the Atelier page."
 msgstr ""
 
-#: includes/class-settings.php:538
+#: includes/class-settings.php:580
 msgid "PDF"
 msgstr ""
 
-#: includes/class-settings.php:543
+#: includes/class-settings.php:585
 msgid "The page of the Atelier Axell regulation: its blocks are the text of the page, the dialog, the PDF and the Markdown. Empty, there is no regulation."
 msgstr ""
 
+#. translators: %s: the regulation's date in the format in use.
+#: includes/class-settings.php:618
+#, php-format
+msgid "Preview: %s"
+msgstr ""
+
+#. translators: %s: the placeholder, {date_long}.
+#: includes/class-settings.php:625
+#, php-format
+msgid "The format of the regulation's %s placeholder. Empty, the site's date format (Settings › General)."
+msgstr ""
+
+#. translators: %s: the placeholder, {date}.
+#: includes/class-settings.php:627
+#, php-format
+msgid "The format of the regulation's %s placeholder, a short numeric date. Empty, the format shown here."
+msgstr ""
+
+#: includes/class-settings.php:628
+msgid "https://wordpress.org/documentation/article/customize-date-and-time-format/"
+msgstr ""
+
+#: includes/class-settings.php:629
+msgid "Documentation on date and time formatting."
+msgstr ""
+
 #. translators: %s: the placeholder, {atelier_name}.
-#: includes/class-settings.php:557
+#: includes/class-settings.php:643
 #, php-format
 msgid "Used by the e-mails' %s placeholder and as their header's brand in text."
 msgstr ""
 
-#: includes/class-settings.php:570
+#: includes/class-settings.php:656
 msgid "Below the name in the e-mails' header, when it has no logo."
 msgstr ""
 
-#: includes/class-settings.php:582
+#: includes/class-settings.php:668
 msgid "Create new members as pending"
 msgstr ""
 
-#: includes/class-settings.php:583
+#: includes/class-settings.php:669
 msgid "When on, an application creates a pending member who waits for approval. When off, it creates the member already approved."
 msgstr ""
 
-#: includes/class-settings.php:595
+#: includes/class-settings.php:681
 msgid "Allow members to log in"
 msgstr ""
 
-#: includes/class-settings.php:596
+#: includes/class-settings.php:682
 msgid "Approved members can log in and reset their password. Pending members never can."
 msgstr ""
 
-#: includes/class-settings.php:608
+#: includes/class-settings.php:694
 msgid "Enable reCAPTCHA on the forms"
 msgstr ""
 
-#: includes/class-settings.php:609
+#: includes/class-settings.php:695
 msgid "A submission is only accepted after Google confirms it, with the keys of the version chosen below."
 msgstr ""
 
-#: includes/class-settings.php:619
+#: includes/class-settings.php:705
 msgid "reCAPTCHA v3 (invisible, a score)"
 msgstr ""
 
-#: includes/class-settings.php:620
+#: includes/class-settings.php:706
 msgid "reCAPTCHA v2 (\"I'm not a robot\" box)"
 msgstr ""
 
-#: includes/class-settings.php:637
+#: includes/class-settings.php:723
 msgid "Disable on local sites"
 msgstr ""
 
-#: includes/class-settings.php:638
+#: includes/class-settings.php:724
 msgid "Addresses on localhost, 127.0.0.1, .local and .test, and sites with the \"local\" environment type."
 msgstr ""
 
-#: includes/class-settings.php:650
+#: includes/class-settings.php:736
 msgid "Suggest Google addresses while the street is typed"
 msgstr ""
 
-#: includes/class-settings.php:651
+#: includes/class-settings.php:737
 msgid "On the application form and on the user profile. Choosing an address fills in street, number, neighborhood, state, city and CEP. Needs the API key below, with the Places API (New) enabled."
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:654
+#: includes/class-settings.php:740
 #, php-format
 msgid "Costs: the Google Cloud project needs a billing account with a payment method. Google charges for the suggestions and the addresses looked up beyond the free monthly limit, at the prices on %1$sPlaces API usage and billing%2$s. Set quotas and budget alerts in Google Cloud to cap the cost."
 msgstr ""
 
 #. translators: %d: number of cached answers deleted.
-#: includes/class-settings.php:673
+#: includes/class-settings.php:759
 #, php-format
 msgid "%d cached answer deleted."
 msgid_plural "%d cached answers deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:683
+#: includes/class-settings.php:769
 msgid "Clear address cache"
 msgstr ""
 
 #. translators: %d: number of cached answers.
-#: includes/class-settings.php:687
+#: includes/class-settings.php:773
 #, php-format
 msgid "%d answer cached."
 msgid_plural "%d answers cached."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:689
+#: includes/class-settings.php:775
 msgid "Suggestions and addresses already asked are kept for a day, so the same search is not charged again. They expire on their own."
 msgstr ""
 
-#: includes/class-settings.php:719
+#: includes/class-settings.php:805
 msgid "Score threshold should be a value between 0 and 1, default: 0.5"
 msgstr ""
 
-#: includes/class-settings.php:781
+#: includes/class-settings.php:867
 msgid "General"
 msgstr ""
 
-#: includes/class-settings.php:783
-#: includes/class-settings.php:1020
+#: includes/class-settings.php:869
+#: includes/class-settings.php:1115
 msgid "E-mails"
 msgstr ""
 
-#: includes/class-settings.php:784
+#: includes/class-settings.php:870
 msgid "Integrations"
 msgstr ""
 
-#: includes/class-settings.php:788
+#: includes/class-settings.php:874
 msgid "Settings sections"
 msgstr ""
 
-#: includes/class-settings.php:831
+#: includes/class-settings.php:917
 msgid "Create Atelier page"
 msgstr ""
 
-#: includes/class-settings.php:832
+#: includes/class-settings.php:918
 msgid "Creates a page with the Atelier landing content and makes it the Atelier page."
 msgstr ""
 
-#: includes/class-settings.php:839
+#: includes/class-settings.php:925
 msgid "Create regulation page"
 msgstr ""
 
-#: includes/class-settings.php:840
+#: includes/class-settings.php:926
 msgid "Creates a page with the Atelier Axell regulation content and makes it the regulation page."
 msgstr ""
 
-#: includes/class-settings.php:862
+#: includes/class-settings.php:931
+msgid "Replace the header and footer template parts with the plugin's content?"
+msgstr ""
+
+#: includes/class-settings.php:934
+msgid "Recreate header and footer"
+msgstr ""
+
+#: includes/class-settings.php:935
+msgid "Rewrites the header and footer template parts (the Atelier page's and the regulation's) with the plugin's content. Edits made to them in the Site Editor are replaced; the earlier versions stay in their revisions."
+msgstr ""
+
+#: includes/class-settings.php:957
 msgid "This image is an SVG: Gmail and other e-mail clients do not show SVG. Prefer a PNG."
 msgstr ""
 
-#: includes/class-settings.php:866
+#: includes/class-settings.php:961
 msgid "E-mail header"
 msgstr ""
 
-#: includes/class-settings.php:868
-#: includes/class-settings.php:869
+#: includes/class-settings.php:963
+#: includes/class-settings.php:964
+#: includes/class-template-parts.php:156
 msgid "Logo"
 msgstr ""
 
-#: includes/class-settings.php:876
+#: includes/class-settings.php:971
 msgid "None: the brand in text"
 msgstr ""
 
-#: includes/class-settings.php:885
+#: includes/class-settings.php:980
 msgid "Use the site's logo"
 msgstr ""
 
-#: includes/class-settings.php:886
+#: includes/class-settings.php:981
 msgid "The theme has no logo (Appearance > Customize > Site Identity)."
 msgstr ""
 
-#: includes/class-settings.php:894
+#: includes/class-settings.php:989
 msgid "Image (by default, the Atelier logo)"
 msgstr ""
 
-#: includes/class-settings.php:899
+#: includes/class-settings.php:994
 msgid "Choose image"
 msgstr ""
 
-#: includes/class-settings.php:901
+#: includes/class-settings.php:996
 msgid "Use the default"
 msgstr ""
 
-#: includes/class-settings.php:911
+#: includes/class-settings.php:1006
 msgid "Logo width"
 msgstr ""
 
 #. translators: 1: the logo's width in px, 2: twice that width.
-#: includes/class-settings.php:920
+#: includes/class-settings.php:1015
 #, php-format
 msgid "Shown at the top of every e-mail, %1$dpx wide. Use an image %2$dpx wide (twice the size) so it stays sharp on high-resolution screens. A PNG works in every e-mail client."
 msgstr ""
 
-#: includes/class-settings.php:975
+#: includes/class-settings.php:1070
 msgid "E-mails sent by the Atelier. Each one is on until turned off; manage one to edit its subject, heading and text."
 msgstr ""
 
-#: includes/class-settings.php:980
+#: includes/class-settings.php:1075
 msgid "Recipient"
 msgstr ""
 
-#: includes/class-settings.php:982
+#: includes/class-settings.php:1077
 msgid "Actions"
 msgstr ""
 
-#: includes/class-settings.php:995
+#: includes/class-settings.php:1090
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-settings.php:995
+#: includes/class-settings.php:1090
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-settings.php:996
+#: includes/class-settings.php:1091
 msgid "Manage"
 msgstr ""
 
-#: includes/class-settings.php:1027
+#: includes/class-settings.php:1122
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/class-settings.php:1031
+#: includes/class-settings.php:1126
 msgid "Enable this e-mail"
 msgstr ""
 
-#: includes/class-settings.php:1037
+#: includes/class-settings.php:1132
 msgid "Recipients"
 msgstr ""
 
-#: includes/class-settings.php:1041
+#: includes/class-settings.php:1136
 msgid "One or more e-mail addresses, separated by commas. Empty, the site's admin e-mail."
 msgstr ""
 
-#: includes/class-settings.php:1045
+#: includes/class-settings.php:1140
 #: build/form/form-atelier/index.js:1
 #: build/form/form/index.js:1
 msgid "Subject"
 msgstr ""
 
-#: includes/class-settings.php:1045
+#: includes/class-settings.php:1140
 msgid "The line shown in the inbox, before the e-mail is opened. Accepts placeholders."
 msgstr ""
 
-#: includes/class-settings.php:1046
+#: includes/class-settings.php:1141
 msgid "E-mail heading"
 msgstr ""
 
-#: includes/class-settings.php:1046
+#: includes/class-settings.php:1141
 msgid "The large title at the top of the opened e-mail, below the logo. Accepts placeholders."
 msgstr ""
 
-#: includes/class-settings.php:1060
+#: includes/class-settings.php:1155
 #: build/form/form-input/index.js:1
 #: includes/blocks/form/form-control/index.js:46
 #: includes/blocks/form/form-input/index.js:55
 msgid "Text"
 msgstr ""
 
-#: includes/class-settings.php:1063
+#: includes/class-settings.php:1158
 msgid "Plain text: a blank line starts a paragraph and addresses become links. Sent as an HTML e-mail in the Atelier's colors."
 msgstr ""
 
-#: includes/class-settings.php:1065
+#: includes/class-settings.php:1160
 msgid "Placeholders"
 msgstr ""
 
-#: includes/class-settings.php:1072
+#: includes/class-settings.php:1167
 msgid "Preview"
 msgstr ""
 
-#: includes/class-settings.php:1074
+#: includes/class-settings.php:1169
 msgid "Open the preview"
 msgstr ""
 
-#: includes/class-settings.php:1075
+#: includes/class-settings.php:1170
 msgid "The saved e-mail, with a sample member."
 msgstr ""
 
-#: includes/class-settings.php:1092
+#: includes/class-settings.php:1187
 msgid "Atelier page created."
 msgstr ""
 
-#: includes/class-settings.php:1094
+#: includes/class-settings.php:1189
 msgid "Could not create the Atelier page."
 msgstr ""
 
-#: includes/class-settings.php:1111
+#: includes/class-settings.php:1206
 msgid "Regulation page created."
 msgstr ""
 
-#: includes/class-settings.php:1113
+#: includes/class-settings.php:1208
 msgid "Could not create the regulation page."
+msgstr ""
+
+#: includes/class-settings.php:1225
+msgid "Header and footer recreated."
+msgstr ""
+
+#: includes/class-settings.php:1227
+msgid "Could not recreate the header and footer."
 msgstr ""
 
 #: includes/class-template-loader.php:108
@@ -2743,6 +4608,14 @@ msgstr ""
 
 #: includes/class-template-loader.php:133
 msgid "The Atelier regulation as a web document: the regulation header and footer template parts around the page content."
+msgstr ""
+
+#: includes/class-template-parts.php:155
+msgid "Regulation bar"
+msgstr ""
+
+#: includes/class-template-parts.php:164
+msgid "Regulation footer"
 msgstr ""
 
 #: includes/data/countries.php:15
@@ -3882,6 +5755,34 @@ msgstr ""
 msgid "Create reseller"
 msgstr ""
 
+#: build/atelier-logo/index.js:1
+msgid "Replace logo"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "Use the Atelier logo"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "Image width"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "Link to the Atelier page"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "Open the link"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "In the same tab"
+msgstr ""
+
+#: build/atelier-logo/index.js:1
+msgid "In a new tab"
+msgstr ""
+
 #: build/chapters/chapter/index.js:1
 #: includes/blocks/chapters/chapter/index.js:78
 msgid "Chapter name…"
@@ -3962,6 +5863,381 @@ msgstr ""
 #: build/form/form-atelier/index.js:1
 #: build/form/form/index.js:1
 msgid "Tags: {a field's name}, for example {nome}, and {all_fields} with every field."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Authorship"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Full name"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "How should we address you?"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "How should we address you?"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Office / Studio"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Office name"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Office name"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Professional e-mail"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "you@office.com"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "you@office.com"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Phone"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Registration (CAU / CREA / ABD)"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Main field of work"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Select an option"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "High-end residential architecture"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Interior design"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Corporate / hospitality architecture"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Wellness · Spa · Hospitality"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Other"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Select an option"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Select an option"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "High-end residential architecture"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Interior design"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Corporate / hospitality architecture"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Wellness · Spa · Hospitality"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Other"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Portfolio (URL)"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "https://…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "https://…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Website, Instagram, Behance or drive with projects."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Document"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Registration type"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Select"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Individual · CPF"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Legal entity · CNPJ"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Select"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Select"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Individual · CPF"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Legal entity · CNPJ"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "CPF or CNPJ"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Used for issuing bonuses and the invoice."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Office address"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Street"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Street, Avenue, Alley…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Street, Avenue, Alley…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Number"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Address line 2"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Suite, floor, unit"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Suite, floor, unit"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Neighborhood"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Neighborhood"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Neighborhood"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Landmark"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Near…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Near…"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "State"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "City"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "São Paulo"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "São Paulo"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Postal code"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Partner stores"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Where do you usually specify Axell?"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "List up to <strong>five</strong> partner resellers or showrooms you work with. Fill in only what makes sense — empty fields can stay blank."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form label"
+msgid "Store name · city"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form attribute"
+msgid "Store name · city"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Partner store 2"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Partner store 3"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Partner store 4"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Partner store 5"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "I have read and agree to the <a href=\"/atelier/regulamento/\" target=\"_blank\" rel=\"noopener\" class=\"aa-regulation-link\">Atelier Axell regulation</a> and to the handling of my data under the Privacy Policy and the LGPD."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Submit"
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "By submitting, you agree to receive communications from Atelier Axell. Registration subject to approval by the Axell curators."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "Your request has been sent."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "The Axell curators will contact you soon with the next step. Welcome to the Atelier."
+msgstr ""
+
+#: build/form/form-atelier/index.js:1
+msgctxt "atelier form text"
+msgid "We could not send your request. Please try again in a moment."
 msgstr ""
 
 #: build/form/form-check/index.js:1
@@ -4448,6 +6724,7 @@ msgstr ""
 
 #: build/form/form-input/index.js:1
 #: build/form/form-label/index.js:1
+#: build/regulation-action/index.js:1
 #: includes/blocks/form/form-input/index.js:321
 #: includes/blocks/form/form-label/index.js:61
 #: includes/blocks/form/form-label/index.js:91
@@ -4626,6 +6903,35 @@ msgstr ""
 msgid "Page break"
 msgstr ""
 
+#: build/regulation-action/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/regulation-action/index.js:1
+msgid "Action"
+msgstr ""
+
+#: build/regulation-action/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/regulation-action/index.js:1
+msgid "Hover text"
+msgstr ""
+
+#: build/regulation-action/index.js:1
+msgid "Hover background"
+msgstr ""
+
+#: build/regulation-action/index.js:1
+msgid "Hover border"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "regulation toolbar"
+msgid "Expand contents"
+msgstr ""
+
 #: build/regulation/index.js:1
 msgctxt "regulation view"
 msgid "Cover"
@@ -4667,6 +6973,11 @@ msgstr ""
 #: build/regulation/index.js:1
 msgctxt "block variation"
 msgid "Regulation colophon"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "regulation format"
+msgid "Tracked"
 msgstr ""
 
 #: build/reveal/index.js:1
@@ -4755,6 +7066,38 @@ msgstr ""
 
 #: includes/blocks/form/form/index.js:114
 msgid "A plain wrapper rendered as a real <legend> — for hand-composing a fieldset from plain groups instead of the Form Fieldset block."
+msgstr ""
+
+#: build/atelier-logo/block.json
+#: src/atelier-logo/block.json
+msgctxt "block title"
+msgid "Atelier logo"
+msgstr ""
+
+#: build/atelier-logo/block.json
+#: src/atelier-logo/block.json
+msgctxt "block description"
+msgid "The Atelier Axell logo (the bundled one, or an image of the media library), linked to the Atelier page. Update this block and the changes apply where it is used."
+msgstr ""
+
+#: build/atelier-logo/block.json
+#: src/atelier-logo/block.json
+msgctxt "block keyword"
+msgid "logo"
+msgstr ""
+
+#: build/atelier-logo/block.json
+#: build/form/form-atelier/block.json
+#: src/atelier-logo/block.json
+#: src/form/form-atelier/block.json
+msgctxt "block keyword"
+msgid "atelier"
+msgstr ""
+
+#: build/atelier-logo/block.json
+#: src/atelier-logo/block.json
+msgctxt "block keyword"
+msgid "brand"
 msgstr ""
 
 #: build/chapters/chapter/block.json
@@ -4862,12 +7205,6 @@ msgstr ""
 #: src/form/form/block.json
 msgctxt "block keyword"
 msgid "form"
-msgstr ""
-
-#: build/form/form-atelier/block.json
-#: src/form/form-atelier/block.json
-msgctxt "block keyword"
-msgid "atelier"
 msgstr ""
 
 #: build/form/form-atelier/block.json
@@ -5432,39 +7769,71 @@ msgid "break"
 msgstr ""
 
 #: build/page-break/block.json
+#: build/regulation-action/block.json
 #: build/regulation-actions/block.json
 #: src/page-break/block.json
+#: src/regulation-action/block.json
 #: src/regulation-actions/block.json
 msgctxt "block keyword"
 msgid "pdf"
 msgstr ""
 
-#: build/regulation-actions/block.json
-#: src/regulation-actions/block.json
+#: build/regulation-action/block.json
+#: src/regulation-action/block.json
 msgctxt "block title"
-msgid "Regulation actions"
+msgid "Regulation button"
 msgstr ""
 
-#: build/regulation-actions/block.json
-#: src/regulation-actions/block.json
+#: build/regulation-action/block.json
+#: src/regulation-action/block.json
 msgctxt "block description"
-msgid "The regulation page's buttons: open the PDF and close (back to the Atelier page)."
+msgid "One icon button of the regulation: open the PDF, close, or open the page in a new tab. Its label is the tooltip and the accessible name; colors and border (and their hover) are the block's own."
 msgstr ""
 
+#: build/regulation-action/block.json
 #: build/regulation-actions/block.json
 #: build/regulation-colophon/block.json
+#: build/regulation-contents/block.json
 #: build/regulation/block.json
+#: src/regulation-action/block.json
 #: src/regulation-actions/block.json
 #: src/regulation-colophon/block.json
+#: src/regulation-contents/block.json
 #: src/regulation/block.json
 msgctxt "block keyword"
 msgid "regulation"
 msgstr ""
 
+#: build/regulation-action/block.json
 #: build/regulation-actions/block.json
+#: src/regulation-action/block.json
 #: src/regulation-actions/block.json
 msgctxt "block keyword"
 msgid "close"
+msgstr ""
+
+#: build/regulation-action/block.json
+#: src/regulation-action/block.json
+msgctxt "block keyword"
+msgid "button"
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block title"
+msgid "Regulation buttons"
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block description"
+msgid "The regulation page's buttons (the page's header and the dialog's): a row of Regulation action blocks."
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block keyword"
+msgid "buttons"
 msgstr ""
 
 #: build/regulation-colophon/block.json
@@ -5489,6 +7858,30 @@ msgstr ""
 #: src/regulation-colophon/block.json
 msgctxt "block keyword"
 msgid "footer"
+msgstr ""
+
+#: build/regulation-contents/block.json
+#: src/regulation-contents/block.json
+msgctxt "block title"
+msgid "Regulation contents"
+msgstr ""
+
+#: build/regulation-contents/block.json
+#: src/regulation-contents/block.json
+msgctxt "block description"
+msgid "The regulation's list of chapters, built from the document's sections."
+msgstr ""
+
+#: build/regulation-contents/block.json
+#: src/regulation-contents/block.json
+msgctxt "block keyword"
+msgid "contents"
+msgstr ""
+
+#: build/regulation-contents/block.json
+#: src/regulation-contents/block.json
+msgctxt "block keyword"
+msgid "index"
 msgstr ""
 
 #: build/regulation-dialog/block.json

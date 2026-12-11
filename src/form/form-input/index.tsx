@@ -16,9 +16,13 @@ import './style.scss';
 const metadata =
 	metadataJson as unknown as BlockConfiguration< FormInputAttributes >;
 
-registerBlockType< FormInputAttributes >( metadata.name as string, {
-	...metadata,
-	icon,
-	edit: Edit,
-	save,
-} );
+registerBlockType< FormInputAttributes >(
+	metadata.name as string,
+	{
+		icon,
+		edit: Edit,
+		save,
+	} as unknown as Parameters<
+		typeof registerBlockType< FormInputAttributes >
+	>[ 1 ]
+);

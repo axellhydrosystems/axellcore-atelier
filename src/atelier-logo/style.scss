@@ -1,0 +1,28 @@
+.wp-block-axell-atelier-logo {
+	margin: 0;
+	line-height: 0;
+
+	a,
+	img {
+		display: block;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	a:focus {
+		outline: none;
+	}
+
+	a:focus-visible {
+		outline: 1.5px solid currentcolor;
+		outline-offset: 1.5px;
+	}
+}
+
+// In the editor the logo is a preview: not clickable.
+.aa-atelier-logo-preview a {
+	pointer-events: none;
+}

@@ -104,6 +104,7 @@ const filtered = ( context: SelectContext ): Item[] => {
 	// starts so, then a name that has it ("sp" never puts Espírito Santo
 	// before São Paulo). -1: no match.
 	const rank = ( item: Item ) => {
+		// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 		const text = fold( textOf( context, item ) );
 		const code = context.kind === 'uf' ? fold( item.value ) : '';
 		if ( code === query ) {
@@ -133,7 +134,11 @@ const toggleOf = ( box: Element | null | undefined ) =>
 const wrapper = () =>
 	getElement().ref?.closest< HTMLElement >( '.aa-select' ) ?? null;
 
-/** Keep the highlighted option in view (after the list renders). */
+/**
+ * Keep the highlighted option in view (after the list renders).
+ *
+ * @param box Listbox element.
+ */
 const scrollActive = ( box: HTMLElement | null ) => {
 	setTimeout( () => {
 		box?.querySelector( '[aria-selected="true"]' )?.scrollIntoView( {
@@ -246,6 +251,7 @@ const { state } = store( 'axell/select', {
 	actions: {
 		toggle() {
 			const context = getContext< SelectContext >();
+			// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 			const box = wrapper();
 			if ( context.disabled ) {
 				return;
@@ -389,6 +395,7 @@ const { state } = store( 'axell/select', {
 	},
 	callbacks: {
 		init() {
+			// eslint-disable-next-line @wordpress/no-unused-vars-before-return
 			const context = getContext< SelectContext >();
 			const box = getElement().ref as HTMLElement;
 			const select = nativeOf( box );

@@ -242,11 +242,16 @@
 		text-align: center;
 	}
 
+	/* Each line across the page, or centered in its own width (the title's
+	   and the lead's style.dimensions.width, inline): where it wraps. */
 	.cover > p,
 	.cover__title {
 		position: absolute;
+		right: 0;
 		left: 0;
 		width: 100%;
+		max-width: 100%;
+		margin-inline: auto;
 	}
 
 	.cover__brand {
@@ -270,11 +275,12 @@
 		font: 400 58.56px / 66.13px var(--f-serif);
 	}
 
+	/* Centered under the title, whatever its width. */
 	.cover__title::after {
 		content: "";
 		position: absolute;
 		top: 237.16px;
-		left: 348px;
+		left: calc(50% - 49px);
 		width: 98px;
 		height: 2px;
 		background: var(--c-accent);
@@ -322,9 +328,10 @@
 		letter-spacing: 0.17em;
 	}
 
-	.cover__cnpj {
+	/* The CNPJ number: its color is the text color format's (inline). */
+	.cover__company mark {
+		background: none;
 		font: 10.56px / 0 Helvetica, var(--f-sans);
-		color: #948a54;
 	}
 
 	/* Contents */
@@ -462,11 +469,6 @@
 	}
 
 	/* Last line of the colophon: in the PDF it is shifted to the left */
-	.colophon__end {
-		display: inline-block;
-		margin-right: 174.6px;
-	}
-
 	/* E-mail address in the text */
 	.email {
 		color: var(--c-link);
@@ -537,11 +539,6 @@
 
 		.colophon {
 			padding-left: 0;
-		}
-
-		.colophon__end {
-			display: inline;
-			margin-right: 0;
 		}
 
 		.cover {
@@ -670,11 +667,6 @@
 		margin-bottom: 4rem;
 		padding-left: 0;
 	}
-
-	.doc .colophon__end {
-		display: inline;
-		margin-right: 0;
-	}
 }
 
 @layer print {
@@ -755,4 +747,9 @@
 			print-color-adjust: exact;
 		}
 	}
+}
+
+/* A value that never breaks (the CNPJ, the postal code: Regulation_Fields). */
+.nowrap {
+	white-space: nowrap;
 }

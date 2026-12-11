@@ -1,23 +1,72 @@
 [
-    {
-        "file": "atelier-hero.webp",
-        "id": 819,
-        "url": "http://localhost:8906/wp-content/uploads/2026/10/atelier-hero.webp",
-        "title": "Atelier Hero",
-        "alt": "Suíte spa com banheira freestanding em pedra e vista noturna"
-    },
-    {
-        "file": "atelier-axell.svg",
-        "id": 755,
-        "url": "http://localhost:8906/wp-content/uploads/2026/10/atelier-axell.svg",
-        "title": "Atelier Axell",
-        "alt": "Atelier Axell - The Axell World"
-    },
-    {
-        "file": "atelier-hero.webp",
-        "id": 7519,
-        "url": "https://axell.com.br/wp-content/uploads/2026/10/atelier-hero.webp",
-        "title": "Atelier Hero",
-        "alt": "Suíte spa com banheira freestanding em pedra e vista noturna"
-    }
+  {
+    "file": "atelier-hero.webp",
+    "id": 819,
+    "url": "http://localhost:8906/wp-content/uploads/2026/10/atelier-hero.webp",
+    "title": "Atelier Hero",
+    "alt": "Suíte spa com banheira freestanding em pedra e vista noturna"
+  },
+  {
+    "file": "atelier-axell.svg",
+    "id": 755,
+    "url": "http://localhost:8906/wp-content/uploads/2026/10/atelier-axell.svg",
+    "title": "Atelier Axell",
+    "alt": "Atelier Axell - The Axell World"
+  },
+  {
+    "file": "atelier-hero.webp",
+    "id": 7519,
+    "url": "https://axell.com.br/wp-content/uploads/2026/10/atelier-hero.webp",
+    "title": "Atelier Hero",
+    "alt": "Suíte spa com banheira freestanding em pedra e vista noturna"
+  },
+  {
+    "file": "plca-atelier-pra-arquitetors.jpg",
+    "id": 7559,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/plca-atelier-pra-arquitetors.jpg",
+    "title": "Plca Atelier Pra Arquitetors",
+    "alt": ""
+  },
+  {
+    "file": "atelier-experiencia-revestir.jpg",
+    "id": 7587,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-revestir.jpg",
+    "title": "Atelier Experiencia Revestir",
+    "alt": "Revestir — São Paulo"
+  },
+  {
+    "file": "atelier-experiencia-feicon.jpg",
+    "id": 7589,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-feicon.jpg",
+    "title": "Atelier Experiencia Feicon",
+    "alt": "FEICON — São Paulo"
+  },
+  {
+    "file": "atelier-experiencia-adit-arquit.jpg",
+    "id": 7590,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-adit-arquit.jpg",
+    "title": "Atelier Experiencia Adit Arquit",
+    "alt": "ADIT ARQUIT — Rio de Janeiro"
+  },
+  {
+    "file": "atelier-experiencia-salao-de-gramado.jpg",
+    "id": 7591,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-salao-de-gramado.jpg",
+    "title": "Atelier Experiencia Salao De Gramado",
+    "alt": "Salão de Gramado — Gramado"
+  },
+  {
+    "file": "atelier-experiencia-fimma.jpg",
+    "id": 7592,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-fimma.jpg",
+    "title": "Atelier Experiencia Fimma",
+    "alt": "FIMMA — Bento Gonçalves"
+  },
+  {
+    "file": "atelier-experiencia-caminho-das-nuvens.jpg",
+    "id": 7588,
+    "url": "https://axell.com.br/wp-content/uploads/2026/11/atelier-experiencia-caminho-das-nuvens.jpg",
+    "title": "Atelier Experiencia Caminho Das Nuvens",
+    "alt": "Caminho das Nuvens — Bom Retiro"
+  }
 ]

@@ -11,13 +11,6 @@
 		display: none;
 	}
 
-	// The printed cover places its lines (regulation.css); the editor makes
-	// every block position: relative.
-	&.is-view-cover .regulation > .cover > * {
-		position: absolute;
-		margin: 0;
-	}
-
 	// The hidden label paragraph of each chapter, added on render.
 	.regulation > .chapter::before {
 		content: var(--label-chapter, "Chapter ") counter(chapter, upper-roman);
@@ -28,7 +21,7 @@
 		color: var(--c-accent);
 	}
 
-	// <!--lb--> and <!--pb--> in the text: shown as small marks.
+	// <!--pb--> in the text: shown as a small mark.
 	[data-rich-text-comment] {
 		display: inline-block;
 		margin: 0 0.15em;
@@ -41,23 +34,6 @@
 		vertical-align: middle;
 	}
 
-	[data-rich-text-comment="lb"]::before {
-		content: "↵";
-	}
-
-	[data-rich-text-comment="lb"] > span {
-		display: none;
-	}
-
-	// The cover as printed: the mark is the line break (hidden, the
-	// caret still steps over it).
-	&.is-view-cover [data-rich-text-comment="lb"] {
-		display: block;
-		height: 0;
-		margin: 0;
-		padding: 0;
-		overflow: hidden;
-	}
 }
 
 // The editor's own list styles would number the contents and the terms.
@@ -67,4 +43,49 @@
 		list-style: none;
 		padding-left: 0;
 	}
+}
+
+// The contents' collapse (core/details): its summary as the page's (icon,
+// title, chevron; the icons are the ones Regulation::linear_article() adds).
+.wp-block-axell-regulation.linear .toc__details > summary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 0.75rem 0;
+	border-block: 1px solid var(--c-band);
+	list-style: none;
+	cursor: pointer;
+	font: 400 0.875rem / 1 var(--f-sans);
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		background: currentcolor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M11 8H20M15 16H20'/%3E%3Cpath d='M6 9.25C6.69 9.25 7.25 8.69 7.25 8 7.25 7.31 6.69 6.75 6 6.75 5.31 6.75 4.75 7.31 4.75 8 4.75 8.69 5.31 9.25 6 9.25Z' fill='%23000' stroke='none'/%3E%3Cpath d='M6 17.25C6.69 17.25 7.25 16.69 7.25 16 7.25 15.31 6.69 14.75 6 14.75 5.31 14.75 4.75 15.31 4.75 16 4.75 16.69 5.31 17.25 6 17.25Z' fill='%23000' stroke='none'/%3E%3Cpath d='M11 17.25C11.69 17.25 12.25 16.69 12.25 16 12.25 15.31 11.69 14.75 11 14.75 10.31 14.75 9.75 15.31 9.75 16 9.75 16.69 10.31 17.25 11 17.25Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	&::after {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M7 11L12 15L17 11'/%3E%3C/svg%3E");
+		transition: transform 0.15s;
+	}
+}
+
+.wp-block-axell-regulation.linear .toc__details[open] > summary::after {
+	transform: rotate(180deg);
+}
+
+// The contents in the editor: the entries as text, not links, with the
+// separator the page's links have (regulation.css, .toc__list a::before).
+.wp-block-axell-regulation .toc__entry::before {
+	content: " — ";
 }

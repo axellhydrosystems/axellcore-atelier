@@ -65,6 +65,51 @@ final class Classic_Styles {
 	private $active = false;
 
 	/**
+	 * Whether this request renders the regulation page under a classic
+	 * theme: only the theme's and builders' assets and output are left out
+	 * (the page has its own stylesheets, not the block theme's).
+	 *
+	 * @var bool
+	 */
+	private $plain = false;
+
+	/**
+	 * Whether this request is for the regulation page (the page, its PDF or
+	 * its Markdown) under the plugin's own template flow: other plugins'
+	 * and the theme's callbacks are taken off the hooks the request runs
+	 * (quiet_hooks()).
+	 *
+	 * @var bool
+	 */
+	private $quiet = false;
+
+	/**
+	 * Hooks of a request whose callbacks, when they come from a page builder,
+	 * the theme or a plugin with no use on a document, are removed: what
+	 * they enqueue and print, and what they do to every block, the content
+	 * and the template.
+	 */
+	const QUIET_HOOKS = array(
+		'template_redirect',
+		'template_include',
+		'wp_enqueue_scripts',
+		'wp_print_styles',
+		'wp_print_scripts',
+		'wp_head',
+		'wp_body_open',
+		'wp_footer',
+		'wp_print_footer_scripts',
+		'the_content',
+		'pre_render_block',
+		'render_block_data',
+		'render_block',
+		'body_class',
+		'post_class',
+		'script_loader_tag',
+		'style_loader_tag',
+	);
+
+	/**
 	 * Get the singleton instance.
 	 *
 	 * @return Classic_Styles
@@ -282,6 +327,29 @@ final class Classic_Styles {
 	 */
 	public function activate() {
 		$this->active = Classic_Template::is_active();
+		$this->plain  = ! $this->active && ! wp_is_block_theme() && Regulation::is_view();
+		$this->quiet  = ! $this->active && Regulation::is_document();
+		if ( $this->quiet ) {
+			$this->quiet_hooks();
+			// Some register theirs on template_redirect (Elementor's head output).
+			add_action( 'template_redirect', array( $this, 'quiet_hooks' ), 9999 );
+		}
+		if ( $this->plain ) {
+			// Also the head: the theme's description (the SEO plugin's
+			// stays), Elementor's generator and Google Fonts preconnect.
+			foreach ( array( 'wp_body_open', 'wp_footer' ) as $hook ) {
+				$this->remove_builder_output( $hook );
+			}
+			// Elementor adds its head output on template_redirect, after this.
+			add_action(
+				'wp_head',
+				function () {
+					$this->remove_builder_output( 'wp_head' );
+				},
+				0
+			);
+			remove_action( 'wp_head', 'wp_custom_css_cb', 101 );
+		}
 		if ( $this->active ) {
 			wp_clean_theme_json_cache();
 			remove_filter( 'render_block_core/group', 'wp_restore_group_inner_container' );
@@ -307,20 +375,39 @@ final class Classic_Styles {
 	}
 
 	/**
+	 * Take other plugins' and the theme's callbacks off the request's hooks
+	 * (QUIET_HOOKS): the page builders and, on the regulation page, the
+	 * plugins that do nothing on a document.
+	 */
+	public function quiet_hooks() {
+		/**
+		 * Plugin folder prefixes whose callbacks are removed from the
+		 * regulation page's hooks, besides the page builders'.
+		 *
+		 * @param string[] $prefixes Default: a captcha, image optimizers, the white label and user switching plugins.
+		 */
+		$extra = (array) apply_filters( 'axellcore_atelier_regulation_quiet_plugins', array( 'google-captcha', 'ewww-image-optimizer', 'webp-converter-for-media', 'white-label-cms', 'user-switching' ) );
+		foreach ( self::QUIET_HOOKS as $hook ) {
+			$this->remove_builder_output( $hook, $extra );
+		}
+	}
+
+	/**
 	 * Remove what the theme and page builders hook (Elementor Pro's popups
 	 * on the page, whose stylesheets are dequeued, or Elementor's switch in
 	 * the editor). Analytics and other plugins keep their output.
 	 *
-	 * @param string $hook Action name.
+	 * @param string   $hook  Action or filter name.
+	 * @param string[] $extra Further plugin folder prefixes.
 	 */
-	private function remove_builder_output( $hook ) {
+	private function remove_builder_output( $hook, array $extra = array() ) {
 		/**
 		 * Plugin folder prefixes of page builders whose output is left out of
 		 * the Atelier page under a classic theme.
 		 *
 		 * @param string[] $prefixes Default Elementor, Essential Addons and JetPlugins.
 		 */
-		$prefixes = (array) apply_filters( 'axellcore_atelier_classic_builder_plugins', array( 'elementor', 'essential-addons-for-elementor', 'jet-' ) );
+		$prefixes = array_merge( (array) apply_filters( 'axellcore_atelier_classic_builder_plugins', array( 'elementor', 'essential-addons-for-elementor', 'jet-' ) ), $extra );
 		$dirs     = array( wp_normalize_path( get_template_directory() ) . '/', wp_normalize_path( get_stylesheet_directory() ) . '/' );
 		foreach ( $prefixes as $prefix ) {
 			$dirs[] = wp_normalize_path( WP_PLUGIN_DIR ) . '/' . $prefix;
@@ -403,6 +490,10 @@ final class Classic_Styles {
 	 * The site's Customizer CSS is for the classic theme's pages: left out.
 	 */
 	public function enqueue() {
+		if ( $this->plain ) {
+			wp_dequeue_style( 'wp-emoji-styles' );
+			$this->dequeue_foreign();
+		}
 		if ( ! $this->active ) {
 			return;
 		}
@@ -447,7 +538,7 @@ final class Classic_Styles {
 	 * Runs again before printing, for the ones enqueued late.
 	 */
 	public function dequeue_foreign() {
-		if ( ! $this->active ) {
+		if ( ! $this->active && ! $this->plain ) {
 			return;
 		}
 		wp_dequeue_style( 'classic-theme-styles' );

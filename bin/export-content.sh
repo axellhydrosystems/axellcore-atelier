@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Exports the live site's pages and template parts into content/, the files
-# Activator reads on activation: atelier-page.html (landing), pages.json (every
-# page under /atelier: path, title, template, parents first) with
-# pages/{path}.html (e.g. pages/pure/adesao.html), header-part.html /
-# footer-part.html, media/ + media.json (images the content uses) and
-# navigation/ + navigation.json (menus its navigation blocks reference). Also
-# regenerates the axell/form-atelier template.ts. Run from anywhere while the Studio site is running. The database is the source of
-# truth; this only copies it into the repository. On a site without the
-# development pages under /atelier it stops before writing anything: there,
-# bin/export-landing.php exports the landing alone.
+# Exports the live site's landing, template parts, menus and images:
+# - bin/content-i18n/source/*.html: the Portuguese markup of the landing
+#   (atelier-page.html), the header and footer parts and the menus, which
+#   bin/content-to-php.py turns into the translatable content/*.php;
+# - content/media/ + media.json: the images the content uses;
+# - content/navigation.json: the menus its navigation blocks reference;
+# - content/global-styles.json: the block theme's saved global styles.
+# Run from anywhere while the Studio site is running. The database is the
+# source of truth; this only copies it into the repository. On a copy of
+# production, bin/export-landing.php exports the landing alone.
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,81 +18,17 @@ PHP="$(cat <<'PHP'
 $dir = AXELLCORE_ATELIER_PATH . 'content/';
 $landing = get_page_by_path( 'atelier', OBJECT, 'page' );
 if ( ! $landing ) { echo "landing not found\n"; return; }
-file_put_contents( $dir . 'atelier-page.html', $landing->post_content );
-echo "atelier-page.html\n";
-// Every page under /atelier, parents first, by its path below /atelier.
-// The regulation page is not one of them (its content is
-// content/regulation/regulamento.html). A site without the development
-// pages (e.g. a copy of production) would wipe content/pages/: stop, and
-// use bin/export-landing.php there.
-$listed   = json_decode( (string) file_get_contents( $dir . 'pages.json' ), true );
-$children = get_posts( array( 'post_type' => 'page', 'post_parent' => $landing->ID, 'post_status' => array( 'publish', 'private', 'draft' ), 'numberposts' => -1, 'meta_key' => '_axellcore_atelier_regulation', 'meta_compare' => 'NOT EXISTS', 'fields' => 'ids' ) );
-if ( ! empty( $listed ) && ! $children ) {
-	echo "This site has no pages under the Atelier page, but content/pages.json lists " . count( $listed ) . ". Stopped after atelier-page.html (bin/export-landing.php also adds its images to media.json).\n";
-	return;
-}
-$pages_dir = $dir . 'pages/';
-foreach ( glob( $pages_dir . '{*.html,*/*.html,*/*/*.html}', GLOB_BRACE ) as $stale ) {
-	unlink( $stale );
-}
-$manifest = array();
-$walk     = function ( $parent_id, $prefix ) use ( &$walk, &$manifest, $pages_dir ) {
-	$children = get_posts( array( 'post_type' => 'page', 'post_parent' => $parent_id, 'post_status' => array( 'publish', 'private', 'draft' ), 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
-	foreach ( $children as $child ) {
-		if ( get_post_meta( $child->ID, '_axellcore_atelier_regulation', true ) ) {
-			continue;
-		}
-		$path = $prefix . $child->post_name;
-		$file = $pages_dir . $path . '.html';
-		if ( ! is_dir( dirname( $file ) ) ) {
-			mkdir( dirname( $file ), 0755, true );
-		}
-		file_put_contents( $file, $child->post_content );
-		$manifest[] = array(
-			'path'     => $path,
-			'title'    => $child->post_title,
-			'template' => (string) get_page_template_slug( $child ),
-		);
-		echo 'pages/' . $path . ".html\n";
-		$walk( $child->ID, $path . '/' );
-	}
-};
-$walk( $landing->ID, '' );
-file_put_contents( $dir . 'pages.json', wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
-echo "pages.json\n";
-
-// Template of axell/form-atelier: the inner blocks of the atelier form on
-// /atelier/pure/adesao, serialized into src/form/form-atelier/template.ts (the
-// default content of the block; run npm run build afterwards).
-$template_page = get_page_by_path( 'atelier/pure/adesao', OBJECT, 'page' );
-$find_form     = function ( $blocks ) use ( &$find_form ) {
-	foreach ( $blocks as $block ) {
-		if ( 'axell/form-atelier' === $block['blockName'] ) {
-			return $block;
-		}
-		if ( ! empty( $block['innerBlocks'] ) ) {
-			$found = $find_form( $block['innerBlocks'] );
-			if ( $found ) {
-				return $found;
-			}
-		}
-	}
-	return null;
-};
-$atelier_form = $template_page ? $find_form( parse_blocks( $template_page->post_content ) ) : null;
-if ( $atelier_form ) {
-	$markup = serialize_blocks( $atelier_form['innerBlocks'] );
-	$ts     = "/**\n * Default content of axell/form-atelier: the inner blocks of the atelier\n * form on /atelier/pure/adesao. Generated by bin/export-content.sh from the\n * database; do not edit by hand (edit the page, export, then build).\n */\nexport const ATELIER_TEMPLATE = " . wp_json_encode( $markup, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ";\n";
-	file_put_contents( AXELLCORE_ATELIER_PATH . 'src/form/form-atelier/template.ts', $ts );
-	echo "src/form/form-atelier/template.ts\n";
-}
-
+// The landing, the parts and the menus are exported as Portuguese sources: bin/content-to-php.py
+// turns them into the translatable content/*.php.
+$source = AXELLCORE_ATELIER_PATH . 'bin/content-i18n/source/';
+file_put_contents( $source . 'atelier-page.html', $landing->post_content );
+echo "bin/content-i18n/source/atelier-page.html\n";
 $parts = array( 'axellcore-header' => 'header-part.html', 'axellcore-footer' => 'footer-part.html' );
 foreach ( $parts as $slug => $file ) {
 	$part = get_posts( array( 'post_type' => 'wp_template_part', 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1 ) );
 	if ( $part ) {
-		file_put_contents( $dir . $file, $part[0]->post_content );
-		echo $file . "\n";
+		file_put_contents( $source . $file, $part[0]->post_content );
+		echo 'bin/content-i18n/source/' . $file . "\n";
 	}
 }
 
@@ -132,7 +68,7 @@ if ( wp_is_block_theme() ) {
 // so Activator can import them on a clean install and point the content at
 // the new attachments.
 $exported = '';
-foreach ( glob( $dir . '{*.html,pages/*.html,pages/*/*.html,pages/*/*/*.html}', GLOB_BRACE ) as $html ) {
+foreach ( glob( $source . '*.html' ) as $html ) {
 	$exported .= file_get_contents( $html );
 }
 preg_match_all( '/\bwp-image-(\d+)\b/', $exported, $found );
@@ -165,13 +101,7 @@ foreach ( array_unique( array_map( 'intval', $found[1] ) ) as $id ) {
 // menu content goes to navigation/{slug}.html and navigation.json keeps the id
 // it had here, so Activator can create it and fix the "ref".
 preg_match_all( '/<!-- wp:navigation (\{.*?\}) \/?-->/', $exported, $navs );
-$nav_dir = $dir . 'navigation/';
-if ( ! is_dir( $nav_dir ) ) {
-	mkdir( $nav_dir, 0755, true );
-}
-foreach ( glob( $nav_dir . '*' ) as $stale ) {
-	unlink( $stale );
-}
+$nav_dir = $source; // the menus are Portuguese sources too (bin/content-to-php.py writes content/navigation/*.php).
 $navigation = array();
 foreach ( $navs[1] as $json ) {
 	$attrs = json_decode( $json, true );
@@ -187,7 +117,7 @@ foreach ( $navs[1] as $json ) {
 		'id'    => $menu->ID,
 		'title' => $menu->post_title,
 	);
-	echo 'navigation/' . $file . "\n";
+	echo 'bin/content-i18n/source/' . $file . "\n";
 }
 file_put_contents( $dir . 'navigation.json', wp_json_encode( array_values( $navigation ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
 echo "navigation.json\n";

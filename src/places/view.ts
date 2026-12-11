@@ -110,7 +110,13 @@ const fieldOf = (
 	);
 };
 
-/** Set a field as if typed: its input (or change) handlers follow. */
+/**
+ * Set a field as if typed: its input (or change) handlers follow.
+ *
+ * @param el    Field to set.
+ * @param value New value.
+ * @param type  Event dispatched after the value is set.
+ */
 const setField = (
 	el: HTMLInputElement | HTMLSelectElement | undefined,
 	value: string,

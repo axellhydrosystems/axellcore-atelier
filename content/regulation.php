@@ -6,9 +6,8 @@
  * language; edit the blocks here, then regenerate the POT and translate the
  * new or changed strings in the .po (msgctxt "regulation …").
  *
- * Inline markers: <!--lb--> a line break of the printed layout and <!--pb-->
- * a page break inside a paragraph (both only in translations that follow
- * the PDF); {name} a field of the regulation block (Regulation_Fields);
+ * Inline marker: <!--pb--> a page break inside a paragraph (only in
+ * translations that follow the PDF); {name} a field of the regulation block (Regulation_Fields);
  * {clause:slug}, {chapters:slug,slug}… a cross reference (Regulation_Markup).
  *
  * @package Axellcore_Atelier
@@ -24,16 +23,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 return '<!-- wp:axell/regulation ' . serialize_block_attributes( Regulation_Fields::defaults() ) . ' --><!-- wp:group {"tagName":"header","className":"cover","style":{"color":{"gradient":"linear-gradient(160deg,#0f0f0f 0%,#29241c 100%)","text":"#ffffff"}}} --><header class="wp-block-group cover has-text-color has-background" style="color:#ffffff;background:linear-gradient(160deg,#0f0f0f 0%,#29241c 100%)">
 <!-- wp:paragraph {"className":"cover__brand"} --><p class="cover__brand">' . _x( 'The Axell World', 'regulation cover brand', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"cover__program"} --><p class="cover__program">' . _x( 'Atelier · Axell', 'regulation cover program', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":1,"className":"cover__title"} --><h1 class="wp-block-heading cover__title">' . _x( 'Atelier Axell Regulation', 'regulation cover title', 'axellcore-atelier' ) . '</h1><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"cover__lead"} --><p class="cover__lead">' . _x( 'General terms of membership, participation, benefits, use of content, intellectual property and image rights of the relationship program for architects and designers.', 'regulation cover lead', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"className":"cover__title","style":{"dimensions":{"width":"330px"}}} --><h1 class="wp-block-heading cover__title" style="width:330px">' . _x( 'Atelier Axell Regulation', 'regulation cover title', 'axellcore-atelier' ) . '</h1><!-- /wp:heading -->
+<!-- wp:paragraph {"className":"cover__lead","style":{"dimensions":{"width":"460px"}}} --><p class="cover__lead" style="width:460px">' . _x( 'General terms of membership, participation, benefits, use of content, intellectual property and image rights of the relationship program for architects and designers.', 'regulation cover lead', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"cover__edition"} --><p class="cover__edition">' . _x( '{edition} Edition · {year}', 'regulation cover edition', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"cover__version"} --><p class="cover__version">' . _x( '<span class="cover__tracked">VERSION {version} —</span> {date_long}', 'regulation cover version', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"cover__company"} --><p class="cover__company">' . _x( '{company} <span class="cover__tracked">· CNPJ NO.</span> <span class="cover__cnpj">{document}</span>', 'regulation cover company', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"cover__company"} --><p class="cover__company">' . _x( '{company} <span class="cover__tracked">· CNPJ NO.</span> <mark style="background-color:rgba(0, 0, 0, 0);color:#948a54" class="has-inline-color">{document}</mark>', 'regulation cover company', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"cover__address"} --><p class="cover__address">' . _x( '{address}', 'regulation cover address', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"cover__city"} --><p class="cover__city">' . _x( '{city} {state}', 'regulation cover city', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 </header><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"toc"} --><section class="wp-block-group toc">
-<!-- wp:heading {"className":"toc__title"} --><h2 class="wp-block-heading toc__title" id="toc-title">' . _x( 'Contents', 'regulation contents title', 'axellcore-atelier' ) . '</h2><!-- /wp:heading -->
+<!-- wp:details {"className":"toc__details"} --><details class="wp-block-details toc__details"><summary>' . _x( 'Contents', 'regulation contents title', 'axellcore-atelier' ) . '</summary><!-- wp:axell/regulation-contents /--></details><!-- /wp:details -->
 <!-- wp:group {"tagName":"aside","className":"callout","style":{"border":{"left":{"color":"#c8b18b","width":"4px","style":"solid"}},"color":{"background":"#f4f1e9","text":"#5e5e5e"},"typography":{"fontStyle":"italic"}}} --><aside class="wp-block-group callout has-text-color has-background" style="border-left-color:#c8b18b;border-left-style:solid;border-left-width:4px;color:#5e5e5e;background-color:#f4f1e9;font-style:italic">
 <!-- wp:paragraph --><p>' . _x( 'This Regulation is a mandatory membership document of the Atelier Axell Club. The membership application, with the express agreement given in the registration form, means full and unrestricted acceptance of all the clauses below, as set out in {clause:express_acceptance}.', 'regulation contents callout', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 </aside><!-- /wp:group -->
@@ -79,7 +78,7 @@ return '<!-- wp:axell/regulation ' . serialize_block_attributes( Regulation_Fiel
 </section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"clause"} --><section id="clause-2-2" class="wp-block-group clause">
 <!-- wp:heading {"level":3,"className":"clause__title"} --><h3 class="wp-block-heading clause__title">' . _x( 'Ineligibility', 'regulation clause-2-2 title', 'axellcore-atelier' ) . '</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>' . _x( 'The following are not eligible and will be refused, or excluded immediately if identified later: (i) AXELL\'s direct competitors and their staff; (ii) minors under eighteen or legally incapable persons; (iii) professionals whose professional registration is suspended, revoked or expired at the time of membership; (iv) persons on national or international sanctions, restrictions or compliance lists; (v) persons excluded from the CLUB in the last 24 months; and (vi) persons in judicial or extrajudicial litigation against AXELL, its affiliates, subsidiaries and parent companies.', 'regulation clause-2-2 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>' . _x( 'The following are not eligible and will be refused, or excluded immediately if identified later: (i) AXELL\'s direct competitors and their staff; (ii) minors under eighteen or legally incapable persons; (iii) professionals whose professional registration is suspended, revoked or expired at the time of membership; (iv) persons on national or international sanctions, restrictions or compliance lists; (v) persons excluded from the CLUB in the last [24] months; and (vi) persons in judicial or extrajudicial litigation against AXELL, its affiliates, subsidiaries and parent companies.', 'regulation clause-2-2 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 </section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"clause"} --><section id="clause-2-3" class="wp-block-group clause">
 <!-- wp:heading {"level":3,"className":"clause__title"} --><h3 class="wp-block-heading clause__title">' . _x( 'Application and registration', 'regulation clause-2-3 title', 'axellcore-atelier' ) . '</h3><!-- /wp:heading -->
@@ -254,7 +253,7 @@ return '<!-- wp:axell/regulation ' . serialize_block_attributes( Regulation_Fiel
 </section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"clause"} --><section id="clause-8-4" class="wp-block-group clause">
 <!-- wp:heading {"level":3,"className":"clause__title"} --><h3 class="wp-block-heading clause__title">' . _x( 'Duration of confidentiality', 'regulation clause-8-4 title', 'axellcore-atelier' ) . '</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>' . _x( 'The confidentiality obligations remain in force for as long as the information remains confidential and, in any case, for no less than 5 years from the end of the relationship or, for industrial and trade secrets, for as long as they last, under articles 195 et seq. of Law no. 9,279/1996. On leaving, the MEMBER must return or destroy, as AXELL directs, all materials and copies containing CONFIDENTIAL INFORMATION in their possession.', 'regulation clause-8-4 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>' . _x( 'The confidentiality obligations remain in force for as long as the information remains confidential and, in any case, for no less than [5] years from the end of the relationship or, for industrial and trade secrets, for as long as they last, under articles 195 et seq. of Law no. 9,279/1996. On leaving, the MEMBER must return or destroy, as AXELL directs, all materials and copies containing CONFIDENTIAL INFORMATION in their possession.', 'regulation clause-8-4 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:axell/page-break /-->
 </section><!-- /wp:group -->
 </section><!-- /wp:group -->
@@ -302,7 +301,7 @@ return '<!-- wp:axell/regulation ' . serialize_block_attributes( Regulation_Fiel
 </section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"clause"} --><section id="clause-10-3" class="wp-block-group clause">
 <!-- wp:heading {"level":3,"className":"clause__title"} --><h3 class="wp-block-heading clause__title">' . _x( 'Limitation of AXELL\'s liability', 'regulation clause-10-3 title', 'axellcore-atelier' ) . '</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>' . _x( 'AXELL\'s liability, in any event, is limited at most to the amount of the bonuses actually due and paid to the MEMBER in the 12 months before the event that caused the damage, and excludes, in any case: (i) lost profits, loss of opportunity, and indirect, consequential or punitive damages; (ii) damages resulting from acts of third parties (stores, representatives, operators, carriers, event and travel providers); (iii) damages resulting from acts of God, force majeure, acts of authority or events beyond its reasonable control; and (iv) damages resulting from unavailability, interruption or temporary failures of the PLATFORM and the digital channels, which AXELL will make efforts to minimize, without this creating an obligation to indemnify.', 'regulation clause-10-3 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>' . _x( 'AXELL\'s liability, in any event, is limited at most to the amount of the bonuses actually due and paid to the MEMBER in the [12] months before the event that caused the damage, and excludes, in any case: (i) lost profits, loss of opportunity, and indirect, consequential or punitive damages; (ii) damages resulting from acts of third parties (stores, representatives, operators, carriers, event and travel providers); (iii) damages resulting from acts of God, force majeure, acts of authority or events beyond its reasonable control; and (iv) damages resulting from unavailability, interruption or temporary failures of the PLATFORM and the digital channels, which AXELL will make efforts to minimize, without this creating an obligation to indemnify.', 'regulation clause-10-3 p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 </section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"clause"} --><section id="clause-10-4" class="wp-block-group clause">
 <!-- wp:heading {"level":3,"className":"clause__title"} --><h3 class="wp-block-heading clause__title">' . _x( 'Third-party content', 'regulation clause-10-4 title', 'axellcore-atelier' ) . '</h3><!-- /wp:heading -->
@@ -398,7 +397,7 @@ return '<!-- wp:axell/regulation ' . serialize_block_attributes( Regulation_Fiel
 <!-- wp:paragraph {"className":"terms__stray"} --><p class="terms__stray">' . _x( '.', 'regulation terms stray', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"closing"} --><p class="closing">' . _x( 'END', 'regulation terms closing', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 <!-- wp:group {"tagName":"footer","className":"colophon"} --><footer class="wp-block-group colophon">
-<!-- wp:paragraph --><p>' . _x( 'Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. <span class="colophon__end">Version {version} — {date}</span>', 'regulation colophon p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>' . _x( 'Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. Version {version} — {date}', 'regulation colophon p1', 'axellcore-atelier' ) . '</p><!-- /wp:paragraph -->
 </footer><!-- /wp:group -->
 </section><!-- /wp:group -->
 <!-- /wp:axell/regulation -->

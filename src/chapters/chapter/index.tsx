@@ -5,7 +5,8 @@ import save from './save';
 import type { ChapterAttributes } from './types';
 
 registerBlockType< ChapterAttributes >( metadata.name, {
-	...metadata,
 	edit: Edit,
 	save,
-} );
+} as unknown as Parameters<
+	typeof registerBlockType< ChapterAttributes >
+>[ 1 ] );

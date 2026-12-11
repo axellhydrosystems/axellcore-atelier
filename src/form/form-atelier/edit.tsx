@@ -1,7 +1,7 @@
 import type { BlockEditProps } from '@wordpress/blocks';
 import { FormEdit } from '../form/form-edit';
 import type { FormAttributes } from '../form/types';
-import { ATELIER_TEMPLATE } from './template';
+import { atelierTemplate } from './template';
 
 /**
  * axell/form-atelier — the atelier application form: stores into members
@@ -9,5 +9,8 @@ import { ATELIER_TEMPLATE } from './template';
  * @param props Block edit props.
  */
 export default function Edit( props: BlockEditProps< FormAttributes > ) {
-	return FormEdit( props, { lockedStore: true, initialMarkup: ATELIER_TEMPLATE } );
+	return FormEdit( props, {
+		lockedStore: true,
+		initialMarkup: atelierTemplate(),
+	} );
 }

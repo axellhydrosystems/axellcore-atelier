@@ -169,6 +169,31 @@ final class Regulation_Fields {
 	}
 
 	/**
+	 * The format of a date placeholder: the Atelier setting ({date_long}:
+	 * regulation_date_long_format, {date}: regulation_date_format), or,
+	 * empty, its default (default_date_format()).
+	 *
+	 * @param string $slug Placeholder slug, date or date_long.
+	 * @return string
+	 */
+	public static function date_format( $slug ) {
+		$format = trim( (string) Settings::get( 'date_long' === $slug ? 'regulation_date_long_format' : 'regulation_date_format' ) );
+		return '' !== $format ? $format : self::default_date_format( $slug );
+	}
+
+	/**
+	 * The format used while the setting is empty: {date_long} follows the
+	 * site's date format (Settings › General); {date} is a short numeric
+	 * date, in the order of the site language.
+	 *
+	 * @param string $slug Placeholder slug, date or date_long.
+	 * @return string
+	 */
+	public static function default_date_format( $slug ) {
+		return 'date_long' === $slug ? (string) get_option( 'date_format' ) : _x( 'm/d/Y', 'regulation short date format', 'axellcore-atelier' );
+	}
+
+	/**
 	 * The value of a placeholder, as HTML.
 	 *
 	 * @param string              $slug  Placeholder slug.
@@ -183,13 +208,12 @@ final class Regulation_Fields {
 			if ( false === $time ) {
 				return '';
 			}
-			$utc = new \DateTimeZone( 'UTC' );
-			if ( 'date_long' === $slug ) {
-				/* translators: date format of the regulation's cover, see https://www.php.net/manual/datetime.format.php */
-				return esc_html( wp_date( _x( 'F j, Y', 'regulation long date', 'axellcore-atelier' ), $time, $utc ) );
-			}
-			/* translators: short date format of the regulation, see https://www.php.net/manual/datetime.format.php */
-			return esc_html( wp_date( _x( 'm/d/Y', 'regulation short date', 'axellcore-atelier' ), $time, $utc ) );
+			return esc_html( (string) wp_date( self::date_format( $slug ), $time, new \DateTimeZone( 'UTC' ) ) );
+		}
+		// The CNPJ and the postal code never break at their hyphen (dompdf
+		// does, Regulation_Pdf).
+		if ( '' !== $value && ( 'document' === $key || 'postal' === $key ) ) {
+			return '<span class="nowrap">' . esc_html( $value ) . '</span>';
 		}
 		return esc_html( $value );
 	}

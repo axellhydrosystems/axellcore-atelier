@@ -1,7 +1,12 @@
 [
-    {
-        "file": "menu.html",
-        "id": 763,
-        "title": "Menu"
-    }
+  {
+    "file": "menu.html",
+    "id": 763,
+    "title": "Menu"
+  },
+  {
+    "file": "rodape.html",
+    "id": 764,
+    "title": "Rodapé"
+  }
 ]

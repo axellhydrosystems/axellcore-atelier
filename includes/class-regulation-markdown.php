@@ -284,11 +284,11 @@ final class Regulation_Markdown {
 				continue;
 			}
 			$tag = strtolower( $child->tagName );
-			if ( self::has( $child, 'lb' ) || self::has( $child, 'pb' ) ) {
+			if ( self::has( $child, 'pb' ) ) {
 				continue;
 			}
 			if ( 'br' === $tag ) {
-				$out .= ' ';
+				$out .= "\x1F"; // A hard line break, after the spaces collapse.
 			} elseif ( 'strong' === $tag || 'b' === $tag ) {
 				$inner = trim( $this->inline( $child ) );
 				$out  .= '' !== $inner ? '**' . $inner . '**' : '';
@@ -303,6 +303,7 @@ final class Regulation_Markdown {
 				$out .= $this->inline( $child );
 			}
 		}
-		return trim( (string) preg_replace( '/[ \t\r\n\x{00A0}]+/u', ' ', $out ) );
+		$out = trim( (string) preg_replace( '/[ \t\r\n\x{00A0}]+/u', ' ', $out ) );
+		return (string) preg_replace( '/ ?\x1F ?/', "  \n", $out );
 	}
 }

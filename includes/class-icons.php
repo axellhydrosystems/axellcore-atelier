@@ -126,6 +126,32 @@ final class Icons {
 			)
 		);
 
+		// The regulation buttons' icons (the design system's thin strokes, 24 grid,
+		// in the text color; the buttons' CSS keeps them unfilled).
+		wp_register_icon(
+			self::COLLECTION . '/file',
+			array(
+				'label'   => __( 'File', 'axellcore-atelier' ),
+				'content' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" style="fill:none"><path d="M14 4.75V7.75C14 8.44036 14.5596 9 15.25 9H18.25"/><path d="M5.75 18L5.75 6C5.75 5.30964 6.30964 4.75 7 4.75H14L18.25 9V18C18.25 18.6904 17.6904 19.25 17 19.25H7C6.30964 19.25 5.75 18.6904 5.75 18Z" stroke-linejoin="round"/></svg>',
+			)
+		);
+
+		wp_register_icon(
+			self::COLLECTION . '/close',
+			array(
+				'label'   => __( 'Close', 'axellcore-atelier' ),
+				'content' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" style="fill:none"><path d="M7.75 16.25L16.25 7.75M16.25 16.25L7.75 7.75"/></svg>',
+			)
+		);
+
+		wp_register_icon(
+			self::COLLECTION . '/external',
+			array(
+				'label'   => __( 'External link', 'axellcore-atelier' ),
+				'content' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" style="fill:none"><path d="M9.5 6.25H6.5C5.80964 6.25 5.25 6.80964 5.25 7.5V17.5C5.25 18.1904 5.80964 18.75 6.5 18.75H16.5C17.1904 18.75 17.75 18.1904 17.75 17.5V14.5M11.5 12.5L18.75 5.25M12.5 5.25H18.75V11.5"/></svg>',
+			)
+		);
+
 		wp_register_icon(
 			self::COLLECTION . '/lock',
 			array(

@@ -1,17 +1,21 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
+  "textdomain": "axellcore-atelier",
   "name": "axell/regulation-actions",
-  "title": "Regulation actions",
+  "title": "Regulation buttons",
   "category": "widgets",
-  "icon": "media-document",
-  "description": "The regulation page's buttons: open the PDF and close (back to the Atelier page).",
+  "allowedBlocks": [
+    "axell/regulation-action"
+  ],
+  "icon": "buttons",
+  "description": "The regulation page's buttons (the page's header and the dialog's): a row of Regulation action blocks.",
   "keywords": [
     "regulation",
     "pdf",
-    "close"
+    "close",
+    "buttons"
   ],
-  "textdomain": "axellcore-atelier",
   "attributes": {},
   "supports": {
     "html": false,
@@ -21,5 +25,6 @@
     "interactivity": true
   },
   "render": "file:./render.php",
-  "editorScript": "file:./index.js"
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
 }

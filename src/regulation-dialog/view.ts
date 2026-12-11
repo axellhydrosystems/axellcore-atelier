@@ -29,6 +29,8 @@ const LINK = 'a.aa-regulation-link';
 /**
  * Whether a link points at the regulation page (its own address, with or
  * without the trailing slash; not /pdf/ or /md).
+ *
+ * @param link Link to test.
  */
 function isPageLink( link: HTMLAnchorElement ): boolean {
 	if ( link.matches( LINK ) ) {

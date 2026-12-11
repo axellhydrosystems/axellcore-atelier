@@ -31,7 +31,7 @@ body { font-family: "Liberation Serif", serif; font-size: 14.08px; line-height: 
 .cover__address { top: 980.13px; }
 .cover__city { top: 1013.73px; }
 .cover__tracked { letter-spacing: 1.9px; }
-.cover__cnpj { font-size: 10.56px; color: #948a54; }
+.cover__company mark { font-size: 10.56px; background: transparent; }
 
 /* Chapter */
 .chapter__label { padding-top: 3.52px; font: 10.56px/1 "Liberation Sans", sans-serif; letter-spacing: 4.7px; text-transform: uppercase; color: #a8885e; }

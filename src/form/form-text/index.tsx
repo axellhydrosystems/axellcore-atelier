@@ -6,7 +6,6 @@ import save from './save';
 import './style.scss';
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	icon: paragraphIcon,
 	edit: Edit,
 	save,

@@ -49,6 +49,8 @@ const FIELD = 'wp-block-axell-form-control';
 /**
  * The chosen country as a code: upper case, and Brazil when the block has none
  * stored (blocks saved before the country was written out).
+ *
+ * @param country Country code stored in the block, if any.
  */
 export function chosenCountry( country?: string ): string {
 	return ( country ?? 'BR' ).toUpperCase();

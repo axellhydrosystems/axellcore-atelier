@@ -106,11 +106,7 @@ final class Template_Parts {
 		if ( ! isset( self::PARTS[ $slug ] ) ) {
 			return '';
 		}
-		$path = AXELLCORE_ATELIER_PATH . self::PARTS[ $slug ];
-		if ( ! is_readable( $path ) ) {
-			return '';
-		}
-		return (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return Content_Files::read( AXELLCORE_ATELIER_PATH . self::PARTS[ $slug ] );
 	}
 
 	/**
@@ -138,7 +134,38 @@ final class Template_Parts {
 	 */
 	public function content( $slug ) {
 		$raw = $this->raw( $slug );
-		return '' === $raw ? '' : Activator::localize( $raw );
+		return '' === $raw ? '' : $this->translate( $slug, Activator::localize( $raw ) );
+	}
+
+	/**
+	 * The labels written in a part's content file (English) in the site
+	 * language.
+	 *
+	 * @param string $slug    Part slug.
+	 * @param string $content Part content.
+	 * @return string
+	 */
+	private function translate( $slug, $content ) {
+		if ( 'axellcore-regulation-header' === $slug ) {
+			return strtr(
+				$content,
+				array(
+					'"label":"Open PDF"'                   => '"label":' . wp_json_encode( __( 'Open PDF', 'axellcore-atelier' ) ),
+					'"label":"Close"'                      => '"label":' . wp_json_encode( __( 'Close', 'axellcore-atelier' ) ),
+					'"metadata":{"name":"Regulation bar"}' => '"metadata":{"name":' . wp_json_encode( __( 'Regulation bar', 'axellcore-atelier' ) ) . '}',
+					'"metadata":{"name":"Logo"}'           => '"metadata":{"name":' . wp_json_encode( __( 'Logo', 'axellcore-atelier' ) ) . '}',
+				)
+			);
+		}
+		if ( 'axellcore-regulation-footer' === $slug ) {
+			return strtr(
+				$content,
+				array(
+					'"metadata":{"name":"Regulation footer"}' => '"metadata":{"name":' . wp_json_encode( __( 'Regulation footer', 'axellcore-atelier' ) ) . '}',
+				)
+			);
+		}
+		return $content;
 	}
 
 	/**

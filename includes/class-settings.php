@@ -40,18 +40,22 @@ final class Settings {
 	 */
 	const DEFAULTS = array(
 		// New members wait for approval (role member_pending).
-		'pending_on_create'    => true,
+		'pending_on_create'           => true,
 		// Approved members log in and reset their password (pending never).
-		'members_can_log_in'   => false,
+		'members_can_log_in'          => false,
 		// The Atelier page; 0 = none.
-		'page_id'              => 0,
+		'page_id'                     => 0,
 		// reCAPTCHA on the forms (Recaptcha): on (it works once the keys are
 		// filled), v3, never on a local address.
-		'recaptcha_enabled'    => true,
-		'recaptcha_version'    => 'v3',
-		'recaptcha_skip_local' => true,
+		'recaptcha_enabled'           => true,
+		'recaptcha_version'           => 'v3',
+		'recaptcha_skip_local'        => true,
 		// Google's address suggestions (Places): on (it works once the key is filled).
-		'places_enabled'       => true,
+		'places_enabled'              => true,
+		// The regulation's {date} and {date_long} formats; empty = their
+		// default (Regulation_Fields::default_date_format()).
+		'regulation_date_format'      => '',
+		'regulation_date_long_format' => '',
 	);
 
 	/**
@@ -74,6 +78,11 @@ final class Settings {
 	 * The admin-post action of "Create regulation page".
 	 */
 	const CREATE_REGULATION_ACTION = 'axellcore_atelier_create_regulation_page';
+
+	/**
+	 * The admin-post action of "Recreate header and footer".
+	 */
+	const RECREATE_PARTS_ACTION = 'axellcore_atelier_recreate_parts';
 
 	/**
 	 * Singleton instance.
@@ -107,6 +116,7 @@ final class Settings {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_post_' . self::CREATE_ACTION, array( $this, 'handle_create_page' ) );
 		add_action( 'admin_post_' . self::CREATE_REGULATION_ACTION, array( $this, 'handle_create_regulation_page' ) );
+		add_action( 'admin_post_' . self::RECREATE_PARTS_ACTION, array( $this, 'handle_recreate_parts' ) );
 		add_filter( 'display_post_states', array( $this, 'post_state' ), 10, 2 );
 	}
 
@@ -258,6 +268,32 @@ final class Settings {
 			array( 'label_for' => self::OPTION . '-regulation_page_id' )
 		);
 
+		add_settings_field(
+			'regulation_date_format',
+			__( 'Regulation date format', 'axellcore-atelier' ),
+			array( $this, 'render_regulation_date_format' ),
+			self::PAGE . '-general',
+			'page',
+			array(
+				'label_for' => self::OPTION . '-regulation_date_format',
+				'key'       => 'regulation_date_format',
+				'slug'      => 'date',
+			)
+		);
+
+		add_settings_field(
+			'regulation_date_long_format',
+			__( 'Regulation long date format', 'axellcore-atelier' ),
+			array( $this, 'render_regulation_date_format' ),
+			self::PAGE . '-general',
+			'page',
+			array(
+				'label_for' => self::OPTION . '-regulation_date_long_format',
+				'key'       => 'regulation_date_long_format',
+				'slug'      => 'date_long',
+			)
+		);
+
 		add_settings_section( 'members', __( 'Members', 'axellcore-atelier' ), '__return_false', self::PAGE . '-members' );
 
 		add_settings_field(
@@ -396,6 +432,12 @@ final class Settings {
 		if ( array_key_exists( 'page_id', $input ) ) {
 			$page_id           = absint( $input['page_id'] );
 			$values['page_id'] = $page_id && 'page' === get_post_type( $page_id ) ? $page_id : 0;
+		}
+		// Date formats as WordPress sanitizes its own (empty: the site's).
+		foreach ( array( 'regulation_date_format', 'regulation_date_long_format' ) as $key ) {
+			if ( array_key_exists( $key, $input ) && is_scalar( $input[ $key ] ) ) {
+				$values[ $key ] = trim( (string) sanitize_option( 'date_format', (string) $input[ $key ] ) );
+			}
 		}
 		// Not stored here: the regulation page is the page with its meta.
 		if ( array_key_exists( 'regulation_page_id', $input ) && is_scalar( $input['regulation_page_id'] ) ) {
@@ -541,6 +583,50 @@ final class Settings {
 		printf(
 			'<p class="description">%s</p>',
 			esc_html__( 'The page of the Atelier Axell regulation: its blocks are the text of the page, the dialog, the PDF and the Markdown. Empty, there is no regulation.', 'axellcore-atelier' )
+		);
+	}
+
+	/**
+	 * A date format of the regulation: empty by default, the site's format
+	 * (Settings › General) as the placeholder and in use; a preview of the
+	 * regulation's date in the format in use.
+	 *
+	 * @param array<string,string> $args Field arguments: key, slug.
+	 */
+	public function render_regulation_date_format( $args ) {
+		$key = $args['key'];
+		// The date of the regulation block on its page, else the default.
+		$date = (string) Regulation_Fields::defaults()['date'];
+		$page = Regulation::page();
+		foreach ( $page ? parse_blocks( $page->post_content ) : array() as $block ) {
+			if ( Regulation_Markup::BLOCK === $block['blockName'] && ! empty( $block['attrs']['date'] ) && is_string( $block['attrs']['date'] ) ) {
+				$date = $block['attrs']['date'];
+			}
+		}
+		$time = strtotime( $date . ' 12:00:00 UTC' );
+		printf(
+			'<input type="text" class="regular-text code" id="%1$s-%2$s" name="%1$s[%2$s]" value="%3$s" placeholder="%4$s">',
+			esc_attr( self::OPTION ),
+			esc_attr( $key ),
+			esc_attr( (string) self::get( $key ) ),
+			esc_attr( Regulation_Fields::default_date_format( $args['slug'] ) )
+		);
+		if ( false !== $time ) {
+			printf(
+				' <span class="description">%s</span>',
+				/* translators: %s: the regulation's date in the format in use. */
+				esc_html( sprintf( __( 'Preview: %s', 'axellcore-atelier' ), (string) wp_date( Regulation_Fields::date_format( $args['slug'] ), $time, new \DateTimeZone( 'UTC' ) ) ) )
+			);
+		}
+		printf(
+			'<p class="description">%1$s <a href="%2$s">%3$s</a></p>',
+			'date_long' === $args['slug']
+				/* translators: %s: the placeholder, {date_long}. */
+				? esc_html( sprintf( __( 'The format of the regulation\'s %s placeholder. Empty, the site\'s date format (Settings › General).', 'axellcore-atelier' ), '{' . Regulation_Fields::slugs()[ $args['slug'] ] . '}' ) )
+				/* translators: %s: the placeholder, {date}. */
+				: esc_html( sprintf( __( 'The format of the regulation\'s %s placeholder, a short numeric date. Empty, the format shown here.', 'axellcore-atelier' ), '{' . Regulation_Fields::slugs()[ $args['slug'] ] . '}' ) ),
+			esc_url( __( 'https://wordpress.org/documentation/article/customize-date-and-time-format/', 'axellcore-atelier' ) ),
+			esc_html__( 'Documentation on date and time formatting.', 'axellcore-atelier' )
 		);
 	}
 
@@ -838,6 +924,15 @@ final class Settings {
 			wp_nonce_field( self::CREATE_REGULATION_ACTION );
 			submit_button( __( 'Create regulation page', 'axellcore-atelier' ), 'secondary', 'submit', false );
 			printf( '<p class="description">%s</p></form>', esc_html__( 'Creates a page with the Atelier Axell regulation content and makes it the regulation page.', 'axellcore-atelier' ) );
+			printf(
+				'<form method="post" action="%1$s" onsubmit="return confirm(%3$s);"><input type="hidden" name="action" value="%2$s">',
+				esc_url( admin_url( 'admin-post.php' ) ),
+				esc_attr( self::RECREATE_PARTS_ACTION ),
+				esc_attr( wp_json_encode( __( 'Replace the header and footer template parts with the plugin\'s content?', 'axellcore-atelier' ) ) )
+			);
+			wp_nonce_field( self::RECREATE_PARTS_ACTION );
+			submit_button( __( 'Recreate header and footer', 'axellcore-atelier' ), 'secondary', 'submit', false );
+			printf( '<p class="description">%s</p></form>', esc_html__( 'Rewrites the header and footer template parts (the Atelier page\'s and the regulation\'s) with the plugin\'s content. Edits made to them in the Site Editor are replaced; the earlier versions stay in their revisions.', 'axellcore-atelier' ) );
 		}
 		echo '</div>';
 	}
@@ -1111,6 +1206,25 @@ final class Settings {
 			add_settings_error( self::OPTION, 'regulation-created', __( 'Regulation page created.', 'axellcore-atelier' ), 'success' );
 		} else {
 			add_settings_error( self::OPTION, 'regulation-not-created', __( 'Could not create the regulation page.', 'axellcore-atelier' ) );
+		}
+		set_transient( 'settings_errors', get_settings_errors(), 30 );
+		wp_safe_redirect( add_query_arg( 'settings-updated', 'true', self::url( 'general' ) ) );
+		exit;
+	}
+
+	/**
+	 * "Recreate header and footer": the template parts rewritten from the
+	 * plugin's content, then back to the settings with a notice.
+	 */
+	public function handle_recreate_parts() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
+		}
+		check_admin_referer( self::RECREATE_PARTS_ACTION );
+		if ( Activator::recreate_template_parts() ) {
+			add_settings_error( self::OPTION, 'parts-recreated', __( 'Header and footer recreated.', 'axellcore-atelier' ), 'success' );
+		} else {
+			add_settings_error( self::OPTION, 'parts-not-recreated', __( 'Could not recreate the header and footer.', 'axellcore-atelier' ) );
 		}
 		set_transient( 'settings_errors', get_settings_errors(), 30 );
 		wp_safe_redirect( add_query_arg( 'settings-updated', 'true', self::url( 'general' ) ) );

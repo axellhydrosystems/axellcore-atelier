@@ -91,7 +91,10 @@ final class Blocks {
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/page-break' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-actions' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-action' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/atelier-logo' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-colophon' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-contents' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/chapters/chapters' );
 		register_block_type_from_metadata(
 			AXELLCORE_ATELIER_PATH . 'build/chapters/chapter',

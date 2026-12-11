@@ -66,7 +66,11 @@ export function v2Save( { attributes }: BlockSaveProps< LegacyAttributes > ) {
 	);
 }
 
-/** "Membro (REST)" becomes "store into members". */
+/**
+ * "Membro (REST)" becomes "store into members".
+ *
+ * @param attributes Attributes of the deprecated block.
+ */
 export function migrateLegacy( attributes: LegacyAttributes ) {
 	const { submitsToRest, ...rest } = attributes;
 	return { ...rest, storePostType: submitsToRest ? 'member' : '' };

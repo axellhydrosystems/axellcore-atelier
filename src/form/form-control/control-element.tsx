@@ -7,6 +7,9 @@ import { autocompleteMarkup } from './autocomplete-markup';
  * unselectable) hidden `<input>` — ported from the reference block's
  * `.is-input-hidden` treatment. Inline styles, not a stylesheet rule —
  * self-contained regardless of which page this block ends up on.
+ *
+ * @param root0       Component props.
+ * @param root0.label Text shown in the placeholder.
  */
 export function HiddenFieldPlaceholder( { label }: { label?: string } = {} ) {
 	return (
@@ -43,10 +46,15 @@ export function HiddenFieldPlaceholder( { label }: { label?: string } = {} ) {
  * control itself — `blockProps` (from `useBlockProps()`/`useBlockProps.save()`)
  * merged directly onto it, so the native color/typography/border supports
  * apply with zero extra plumbing.
- * @param attributes
- * @param isSave
- * @param setAttributes
- * @param blockProps
+ *
+ * @param attributes         Block attributes.
+ * @param isSave             Whether the save markup is being built.
+ * @param setAttributes      Attribute setter (editor only).
+ * @param blockProps         Block props to merge onto the control.
+ * @param renderAutocomplete Renders the autocomplete type.
+ * @param editing            Editor state of the placeholder being edited in place.
+ * @param editing.active     Whether the placeholder is being edited.
+ * @param editing.set        Sets that state.
  */
 export default function ControlElement(
 	attributes: FormControlAttributes,

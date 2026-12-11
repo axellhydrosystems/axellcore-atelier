@@ -7,7 +7,6 @@ import save from './save';
 import deprecated from './deprecated';
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	icon: groupIcon,
 	edit: Edit,
 	save,

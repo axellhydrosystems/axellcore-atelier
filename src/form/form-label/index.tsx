@@ -7,8 +7,9 @@ import type { FormLabelAttributes } from './types';
 import './style.scss';
 
 registerBlockType< FormLabelAttributes >( metadata.name, {
-	...metadata,
 	icon,
 	edit: Edit,
 	save,
-} );
+} as unknown as Parameters<
+	typeof registerBlockType< FormLabelAttributes >
+>[ 1 ] );

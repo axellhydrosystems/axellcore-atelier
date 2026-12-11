@@ -7,7 +7,6 @@ import deprecated from './deprecated';
 import './style.scss';
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	icon: groupIcon,
 	edit: Edit,
 	save,

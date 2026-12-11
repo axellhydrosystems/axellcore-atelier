@@ -38,6 +38,11 @@ final class Regulation_Pdf {
 	const HEIGHT = 841.92;
 
 	/**
+	 * The page width in CSS pixels (the cover's, pdf.css).
+	 */
+	const PAGE_WIDTH = 793.28;
+
+	/**
 	 * The PDF of an article, made when missing. Older PDFs of the same
 	 * language are removed.
 	 *
@@ -177,7 +182,7 @@ final class Regulation_Pdf {
 	 * @return string HTML document.
 	 */
 	public static function input( $article ) {
-		$book = Regulation_Paginator::with_bundled_layout( $article )->document();
+		$book = Regulation_Paginator::with_bundled_layout( Regulation_Markup::flat_contents( $article ) )->document();
 
 		$doc = new \DOMDocument();
 		$old = libxml_use_internal_errors( true );
@@ -195,11 +200,15 @@ final class Regulation_Pdf {
 
 		// The look of the cover and the callouts set as block attributes
 		// (inline styles) is pdf.css's here: dompdf paints no gradient.
-		foreach ( self::nodes( $xpath, '//*[' . self::cls( 'cover' ) . ' or ' . self::cls( 'callout' ) . '][@style]' ) as $node ) {
+		foreach ( self::nodes( $xpath, '//*[' . self::cls( 'cover' ) . ' or ' . self::cls( 'callout' ) . ' or ' . self::cls( 'toc__list' ) . '][@style]' ) as $node ) {
 			$node->removeAttribute( 'style' );
 		}
-		foreach ( self::nodes( $xpath, '//span[' . self::cls( 'lb' ) . ']' ) as $node ) {
-			$node->parentNode->replaceChild( $doc->createElement( 'br' ), $node );
+		// A cover line with a width (style.dimensions.width) wraps in it,
+		// centered on the page (pdf.css places the lines at left: 0).
+		foreach ( self::nodes( $xpath, '//*[' . self::cls( 'cover' ) . ']/*[@style]' ) as $node ) {
+			if ( preg_match( '/(?:^|;)\s*width:\s*([\d.]+)px/', $node->getAttribute( 'style' ), $m ) ) {
+				$node->setAttribute( 'style', sprintf( 'left:%1$spx;width:%2$spx', round( ( self::PAGE_WIDTH - (float) $m[1] ) / 2, 2 ), (float) $m[1] ) );
+			}
 		}
 		foreach ( self::nodes( $xpath, '//span[' . self::cls( 'pb' ) . ']' ) as $node ) {
 			$node->parentNode->removeChild( $node );

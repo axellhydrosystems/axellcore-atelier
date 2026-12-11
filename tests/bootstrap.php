@@ -33,6 +33,7 @@ define( 'AXELLCORE_ATELIER_URL', 'http://example.com/wp-content/plugins/axellcor
 // ── Load plugin includes directly (skip the entry-point file's ->boot() call) ─
 
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-plugin.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-content-files.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-template-loader.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-assets.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-classic-template.php';

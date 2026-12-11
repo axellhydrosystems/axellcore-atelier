@@ -7,7 +7,6 @@ import './style.scss';
 import icon from '../form-control/icon';
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	icon,
 	edit: Edit,
 	save,

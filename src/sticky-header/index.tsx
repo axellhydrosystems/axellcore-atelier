@@ -10,8 +10,7 @@ import './style.scss';
  * render.php on every request.
  */
 registerBlockType( metadata.name, {
-	...metadata,
 	icon: 'sticky',
 	edit: Edit,
 	save: () => <InnerBlocks.Content />,
-} as Parameters< typeof registerBlockType >[ 1 ] );
+} as unknown as Parameters< typeof registerBlockType >[ 1 ] );

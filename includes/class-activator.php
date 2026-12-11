@@ -61,26 +61,14 @@ final class Activator {
 			AXELLCORE_ATELIER_PATH . 'content/footer-part.html'
 		);
 
+		self::create_regulation_parts();
+
 		self::create_page();
 
 		// The regulation page under the Atelier page, its /pdf/ endpoint and
 		// the landing's consent link (also on updates: Regulation::maybe_upgrade on init).
 		Regulation::register_endpoint();
 		Regulation::maybe_upgrade();
-
-		/**
-		 * Whether activation also creates the pages under /atelier from
-		 * content/pages.json (the pure and per-section pages of the rebuild).
-		 * Off by default: a live site gets only the landing. Their content
-		 * stays in content/pages/ for a development site that turns this on.
-		 *
-		 * @param bool $create Default false.
-		 */
-		if ( apply_filters( 'axellcore_atelier_create_child_pages', false ) ) {
-			foreach ( self::descendants() as $page ) {
-				self::create_descendant( $page );
-			}
-		}
 
 		// Revendas from content/revendas.csv, once, without JetEngine.
 		Resellers_Import::maybe_run();
@@ -92,81 +80,17 @@ final class Activator {
 	}
 
 	/**
-	 * Pages under the Atelier page, from content/pages.json: each entry has the
-	 * page path below /atelier (e.g. "pure/adesao"), its title and its page
-	 * template. Content lives in content/pages/{path}.html. Parents come
-	 * before their children (bin/export-content.sh writes them that way).
-	 *
-	 * @return array<int,array{path:string,title:string,template:string}>
+	 * Option holding the hash of the menu content files last synced (named
+	 * pages_hash since the pages were synced too).
 	 */
-	private static function descendants() {
-		$file = AXELLCORE_ATELIER_PATH . 'content/pages.json';
-		if ( ! file_exists( $file ) ) {
-			return array();
-		}
-		$pages = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		if ( ! is_array( $pages ) ) {
-			return array();
-		}
-		$valid = array();
-		foreach ( $pages as $page ) {
-			if ( is_array( $page ) && ! empty( $page['path'] ) ) {
-				$valid[] = array(
-					'path'     => trim( (string) $page['path'], '/' ),
-					'title'    => (string) ( $page['title'] ?? '' ),
-					'template' => (string) ( $page['template'] ?? '' ),
-				);
-			}
-		}
-		return $valid;
-	}
-
-	/**
-	 * Create one page under the Atelier page if it doesn't already exist. Its parent
-	 * (the path without the last segment) must exist already.
-	 *
-	 * @param array{path:string,title:string,template:string} $page Page entry.
-	 */
-	private static function create_descendant( array $page ) {
-		$base = self::landing_path();
-		if ( '' === $base ) {
-			return;
-		}
-		$full = $base . '/' . $page['path'];
-		if ( get_page_by_path( $full, OBJECT, 'page' ) instanceof \WP_Post ) {
-			return;
-		}
-		$parent = get_page_by_path( dirname( $full ), OBJECT, 'page' );
-		if ( ! $parent instanceof \WP_Post ) {
-			return;
-		}
-
-		$page_id = self::insert_trusted_content(
-			array(
-				'post_type'    => 'page',
-				'post_title'   => '' !== $page['title'] ? $page['title'] : basename( $full ),
-				'post_name'    => basename( $full ),
-				'post_status'  => 'publish',
-				'post_parent'  => $parent->ID,
-				'post_content' => self::read_content_file( self::page_file( $page['path'] ), '' ),
-			)
-		);
-		if ( ! is_wp_error( $page_id ) && $page_id && '' !== $page['template'] ) {
-			update_post_meta( $page_id, '_wp_page_template', $page['template'] );
-		}
-	}
-
-	/**
-	 * Option holding the hash of the page content files last synced.
-	 */
-	const PAGES_SYNC_OPTION = 'axellcore_atelier_pages_hash';
+	const NAVIGATION_SYNC_OPTION = 'axellcore_atelier_pages_hash';
 
 	/**
 	 * Hook the content sync. Runs on every request, but only writes when a
 	 * content file changed (same approach as Template_Parts::maybe_sync).
 	 */
 	public static function register_hooks() {
-		add_action( 'init', array( __CLASS__, 'maybe_sync_pages' ), 25 );
+		add_action( 'init', array( __CLASS__, 'maybe_sync_navigation' ), 25 );
 		add_filter( 'block_core_navigation_render_fallback', array( __CLASS__, 'skip_own_navigation_fallback' ) );
 	}
 
@@ -196,17 +120,12 @@ final class Activator {
 	}
 
 	/**
-	 * Update the pages under /atelier that already exist when their content
-	 * file changed. Pages are never created here (activate() does that), and
-	 * the landing itself is never touched: its content is edited in the database.
+	 * Update the menus this plugin created when their content file changed
+	 * (the site language included). The landing and the template parts are
+	 * never touched here: their content is edited in the database.
 	 */
-	public static function maybe_sync_pages() {
-		$contents = array();
-		$parts    = array();
-		foreach ( self::descendants() as $page ) {
-			$contents[ $page['path'] ] = self::read_raw_file( self::page_file( $page['path'] ) );
-			$parts[]                   = $page['path'] . ':' . md5( $contents[ $page['path'] ] );
-		}
+	public static function maybe_sync_navigation() {
+		$parts      = array();
 		$navigation = array();
 		foreach ( self::navigation_entries() as $entry ) {
 			$navigation[ $entry['file'] ] = self::read_raw_file( self::navigation_file( $entry['file'] ) );
@@ -214,12 +133,8 @@ final class Activator {
 		}
 		$hash = md5( implode( '|', $parts ) );
 
-		if ( get_option( self::PAGES_SYNC_OPTION ) === $hash ) {
+		if ( get_option( self::NAVIGATION_SYNC_OPTION ) === $hash ) {
 			return;
-		}
-
-		foreach ( $contents as $path => $content ) {
-			self::sync_page( $path, '' === $content ? '' : self::localize( $content ) );
 		}
 
 		foreach ( $navigation as $file => $content ) {
@@ -241,53 +156,7 @@ final class Activator {
 			}
 		}
 
-		update_option( self::PAGES_SYNC_OPTION, $hash, false );
-	}
-
-	/**
-	 * Write one page's content when it differs from its file.
-	 *
-	 * @param string $path    Page path below the Atelier page.
-	 * @param string $content Block markup from content/pages/{path}.html.
-	 */
-	private static function sync_page( $path, $content ) {
-		$base = self::landing_path();
-		$page = '' === $base ? null : get_page_by_path( $base . '/' . $path, OBJECT, 'page' );
-		if ( ! $page instanceof \WP_Post || '' === $content || $content === $page->post_content ) {
-			return;
-		}
-
-		self::write_trusted(
-			function () use ( $page, $content ) {
-				return wp_update_post(
-					array(
-						'ID'           => $page->ID,
-						'post_content' => wp_slash( $content ),
-					)
-				);
-			}
-		);
-	}
-
-	/**
-	 * Content file of a page below the Atelier page.
-	 *
-	 * @param string $path Page path (e.g. "pure/adesao").
-	 * @return string
-	 */
-	private static function page_file( $path ) {
-		return AXELLCORE_ATELIER_PATH . 'content/pages/' . $path . '.html';
-	}
-
-	/**
-	 * Path of the Atelier page (its slug can change, see Settings::page()),
-	 * which the pages under it are looked up by; '' without one.
-	 *
-	 * @return string
-	 */
-	private static function landing_path() {
-		$page = Settings::page();
-		return $page ? (string) get_page_uri( $page ) : '';
+		update_option( self::NAVIGATION_SYNC_OPTION, $hash, false );
 	}
 
 	/**
@@ -330,6 +199,82 @@ final class Activator {
 		// Plugin::TEMPLATE_SLUG for why.
 		update_post_meta( $page_id, '_wp_page_template', Plugin::TEMPLATE_SLUG );
 		return (int) $page_id;
+	}
+
+	/**
+	 * The regulation page's header and footer as template parts, so the Site
+	 * Editor lists and edits them (also on a classic theme). Idempotent.
+	 */
+	public static function create_regulation_parts() {
+		self::create_template_part(
+			'axellcore-regulation-header',
+			__( 'Atelier — Regulation header', 'axellcore-atelier' ),
+			'header',
+			AXELLCORE_ATELIER_PATH . 'content/regulation-header-part.html'
+		);
+		self::create_template_part(
+			'axellcore-regulation-footer',
+			__( 'Atelier — Regulation footer', 'axellcore-atelier' ),
+			'footer',
+			AXELLCORE_ATELIER_PATH . 'content/regulation-footer-part.html'
+		);
+	}
+
+	/**
+	 * The four header and footer template parts (the Atelier page's and the
+	 * regulation's) written again from the bundled content, replacing what is
+	 * in the database. The "Recreate header and footer" button of the
+	 * settings: a part edited in the Site Editor goes back to the plugin's
+	 * (its earlier content stays in the part's revisions). Missing parts are
+	 * created, and so are the images and menus they use.
+	 *
+	 * @return int How many parts were written.
+	 */
+	public static function recreate_template_parts() {
+		self::import_media();
+		self::import_navigation();
+		self::create_regulation_parts();
+		$parts = array(
+			self::HEADER_SLUG => array( __( 'Atelier — Header', 'axellcore-atelier' ), 'header', 'content/header-part.html' ),
+			self::FOOTER_SLUG => array( __( 'Atelier — Footer', 'axellcore-atelier' ), 'footer', 'content/footer-part.html' ),
+		);
+		foreach ( $parts as $slug => $part ) {
+			self::create_template_part( $slug, $part[0], $part[1], AXELLCORE_ATELIER_PATH . $part[2] );
+		}
+		$written = 0;
+		foreach ( array( self::HEADER_SLUG, self::FOOTER_SLUG, 'axellcore-regulation-header', 'axellcore-regulation-footer' ) as $slug ) {
+			$posts = get_posts(
+				array(
+					'post_type'      => 'wp_template_part',
+					'name'           => $slug,
+					'post_status'    => array( 'publish', 'auto-draft', 'draft' ),
+					'posts_per_page' => 1,
+					'no_found_rows'  => true,
+				)
+			);
+			if ( empty( $posts ) ) {
+				continue;
+			}
+			$content = Template_Parts::instance()->content( $slug );
+			$result  = self::write_trusted(
+				function () use ( $posts, $content ) {
+					return wp_update_post(
+						wp_slash(
+							array(
+								'ID'           => $posts[0]->ID,
+								'post_status'  => 'publish',
+								'post_content' => $content,
+							)
+						),
+						true
+					);
+				}
+			);
+			if ( ! is_wp_error( $result ) && $result ) {
+				++$written;
+			}
+		}
+		return $written;
 	}
 
 	/**
@@ -445,19 +390,15 @@ final class Activator {
 	}
 
 	/**
-	 * A bundled content file as it is on disk, or '' if missing/empty.
+	 * A bundled content file (the .php sibling of an .html path first, in the
+	 * site language), or '' if missing/empty.
 	 *
 	 * @param string $path Absolute file path.
 	 * @return string
 	 */
 	private static function read_raw_file( string $path ): string {
-		if ( file_exists( $path ) ) {
-			$content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			if ( false !== $content && '' !== trim( $content ) ) {
-				return $content;
-			}
-		}
-		return '';
+		$content = Content_Files::read( $path );
+		return '' !== trim( $content ) ? $content : '';
 	}
 
 	/**

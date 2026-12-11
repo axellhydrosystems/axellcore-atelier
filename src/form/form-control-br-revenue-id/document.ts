@@ -7,10 +7,18 @@ export type DocType = 'cpf' | 'cnpj' | '';
 
 const digitsOnly = ( v: string ) => v.replace( /\D/g, '' );
 
-/** Upper-case letters and digits (the first 12 CNPJ characters may be letters). */
+/**
+ * Upper-case letters and digits (the first 12 CNPJ characters may be letters).
+ *
+ * @param v Typed value.
+ */
 const alnumUpper = ( v: string ) => v.toUpperCase().replace( /[^0-9A-Z]/g, '' );
 
-/** Type of a typed value when no type is chosen: more than 11 characters is a CNPJ. */
+/**
+ * Type of a typed value when no type is chosen: more than 11 characters is a CNPJ.
+ *
+ * @param v Typed value.
+ */
 export const guessType = ( v: string ): DocType => ( alnumUpper( v ).length > 11 ? 'cnpj' : 'cpf' );
 
 export function mask( value: string, type: DocType ): string {
@@ -29,7 +37,12 @@ export function mask( value: string, type: DocType ): string {
 		.replace( /(\d{3})(\d{1,2})$/, '$1-$2' );
 }
 
-/** Mod-11 check digit shared by CPF and CNPJ. */
+/**
+ * Mod-11 check digit shared by CPF and CNPJ.
+ *
+ * @param values  Digits to weigh.
+ * @param weights Weight of each digit.
+ */
 function checkDigit( values: number[], weights: number[] ): number {
 	const sum = values.reduce( ( total, v, i ) => total + v * weights[ i ], 0 );
 	const mod = sum % 11;

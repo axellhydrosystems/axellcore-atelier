@@ -7,8 +7,8 @@
  *
  * - no block classes (wp-block-group, wp-block-heading, layout classes),
  *   no group inner container;
- * - <!--lb--> and <!--pb--> markers and the page-break blocks become the
- *   spans of regulation.css, the page breaks numbered from 2;
+ * - <!--pb--> markers and the page-break blocks become the spans of
+ *   regulation.css, the page breaks numbered from 2;
  * - the contents group becomes the nav with its list, and the cover and
  *   the contents end a page (their breaks are added, not written);
  * - each chapter gets its hidden label paragraph and aria-labelledby, the
@@ -127,6 +127,22 @@ final class Regulation_Markup {
 	}
 
 	/**
+	 * The contents without its collapse (the PDF and the Markdown): the
+	 * title and the list straight in the nav, as printed.
+	 *
+	 * @param string $article Article markup.
+	 * @return string
+	 */
+	public static function flat_contents( $article ) {
+		return (string) preg_replace(
+			'#<details class="toc__details"[^>]*>\s*<summary class="toc__summary">(<h2 class="toc__title"[^>]*>.*?</h2>)</summary>(\s*<ol class="toc__list"[^>]*>.*?</ol>)\s*</details>#s',
+			'$1$2',
+			$article,
+			1
+		);
+	}
+
+	/**
 	 * A string for a CSS content value (quotes and backslashes escaped).
 	 *
 	 * @param string $value Text.
@@ -166,7 +182,7 @@ final class Regulation_Markup {
 		// Markers.
 		foreach ( iterator_to_array( $xpath->query( './/comment()', $root ) ) as $comment ) {
 			$kind = trim( $comment->nodeValue );
-			if ( 'lb' === $kind || 'pb' === $kind ) {
+			if ( 'pb' === $kind ) {
 				$span = $doc->createElement( 'span' );
 				$span->setAttribute( 'class', $kind );
 				$comment->parentNode->replaceChild( $span, $comment );
@@ -197,11 +213,23 @@ final class Regulation_Markup {
 
 		// The contents: a section group (core/group has no nav tag in its
 		// panel) becomes the nav, labelled by its title, with the list the
-		// entries fill below.
+		// entries fill below. The title is the summary of a core/details
+		// (the collapse): its text becomes the heading inside the summary.
 		foreach ( iterator_to_array( $xpath->query( './section[contains(concat(" ", @class, " "), " toc ")]', $root ) ) as $section ) {
 			$nav = $doc->createElement( 'nav' );
 			$nav->setAttribute( 'class', $section->getAttribute( 'class' ) );
-			$title = $xpath->query( './h2', $section )->item( 0 );
+			$summary = $xpath->query( './details/summary', $section )->item( 0 );
+			if ( $summary instanceof \DOMElement && ! $xpath->query( './h2', $summary )->length ) {
+				$heading = $doc->createElement( 'h2' );
+				$heading->setAttribute( 'class', 'toc__title' );
+				$heading->setAttribute( 'id', 'toc-title' );
+				while ( $summary->firstChild ) {
+					$heading->appendChild( $summary->firstChild );
+				}
+				$summary->appendChild( $heading );
+				$summary->setAttribute( 'class', 'toc__summary' );
+			}
+			$title = $xpath->query( './h2 | ./details/summary/h2', $section )->item( 0 );
 			if ( $title instanceof \DOMElement && '' !== $title->getAttribute( 'id' ) ) {
 				$nav->setAttribute( 'aria-labelledby', $title->getAttribute( 'id' ) );
 			}
@@ -216,7 +244,7 @@ final class Regulation_Markup {
 				$nav->appendChild( $child );
 			}
 			$section->parentNode->replaceChild( $nav, $section );
-			if ( ! $xpath->query( './ol', $nav )->length ) {
+			if ( ! $xpath->query( './ol | ./details/ol', $nav )->length ) {
 				$list = $doc->createElement( 'ol' );
 				$list->setAttribute( 'class', 'toc__list' );
 				$after = $title instanceof \DOMElement ? $title->nextSibling : $nav->firstChild;
@@ -278,7 +306,7 @@ final class Regulation_Markup {
 		}
 
 		// The contents list.
-		$list = $xpath->query( './/nav[contains(concat(" ", @class, " "), " toc ")]/ol', $root )->item( 0 );
+		$list = $xpath->query( './/nav[contains(concat(" ", @class, " "), " toc ")]//ol[contains(concat(" ", @class, " "), " toc__list ")]', $root )->item( 0 );
 		if ( $list ) {
 			foreach ( $entries as $entry ) {
 				$li = $doc->createElement( 'li' );

@@ -38,6 +38,7 @@ add_action(
 );
 
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-plugin.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-content-files.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-label-template.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-options-rest.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-kses.php';

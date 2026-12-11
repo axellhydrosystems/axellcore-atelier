@@ -50,7 +50,12 @@ interface AddressState {
 
 const MAX_CITIES = 20;
 
-/** Key of a field: its form (data-form-id) and its name. */
+/**
+ * Key of a field: its form (data-form-id) and its name.
+ *
+ * @param el   Any element of the form.
+ * @param name Field name.
+ */
 const keyOf = ( el: Element | null, name: string ) => {
 	const form = el?.closest( 'form' );
 	return `${ form?.getAttribute( 'data-form-id' ) || '' }|${ name }`;
@@ -59,7 +64,11 @@ const keyOf = ( el: Element | null, name: string ) => {
 /** Element of the directive being evaluated. */
 const here = () => getElement().ref as HTMLElement | null;
 
-/** Lower case, no accents, for matching typed city names. */
+/**
+ * Lower case, no accents, for matching typed city names.
+ *
+ * @param text Text to fold.
+ */
 const fold = ( text: string ) =>
 	text.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).toLowerCase();
 
@@ -74,7 +83,11 @@ const slug = ( text: string ) =>
 		.replace( /[^a-z0-9]+/g, '-' )
 		.replace( /^-+|-+$/g, '' );
 
-/** Country of a control: chosen in its settings, or the value of its country field. */
+/**
+ * Country of a control: chosen in its settings, or the value of its country field.
+ *
+ * @param context Context of the control.
+ */
 function countryOf( context: ControlContext ): string {
 	// Codes in upper case, whatever the field or the block stored (br = BR).
 	if ( context.fixedCountry !== undefined ) {
@@ -107,7 +120,11 @@ const { state } = store( 'axell/address', {
 		},
 	},
 	actions: {
-		/** Keep the value of a linked field (country, free-text state or city). */
+		/**
+		 * Keep the value of a linked field (country, free-text state or city).
+		 *
+		 * @param event Input or change event of the field.
+		 */
 		onField( event: Event ) {
 			const field = event.target as HTMLInputElement | HTMLSelectElement;
 			( state as unknown as AddressState ).values[ keyOf( field, field.name ) ] = field.value;
@@ -241,7 +258,13 @@ const { state } = store( 'axell/address', {
 			context.active = -1;
 		},
 
-		/** Phone mask by country: (11) 90000-0000, (555) 555-5555, or as typed. */
+		// The phone mask reads best as chained ternaries.
+		/* eslint-disable no-nested-ternary */
+		/**
+		 * Phone mask by country: (11) 90000-0000, (555) 555-5555, or as typed.
+		 *
+		 * @param event Input event of the phone field.
+		 */
 		onPhoneInput( event: Event ) {
 			const context = getContext< ControlContext >();
 			const country = countryOf( context );
@@ -285,6 +308,7 @@ const { state } = store( 'axell/address', {
 					: v.replace( /^(\d*)/, v ? '($1' : '' );
 			}
 		},
+		/* eslint-enable no-nested-ternary */
 
 		onPostalInput( event: Event ) {
 			const context = getContext< ControlContext >();

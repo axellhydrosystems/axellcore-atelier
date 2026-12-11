@@ -42,6 +42,8 @@ const FIELD = 'wp-block-axell-form-control';
 /**
  * The chosen country as a code: upper case, and Brazil when the block has none
  * stored (blocks saved before the country was written out).
+ *
+ * @param country Country code stored in the block, if any.
  */
 export function chosenCountry( country?: string ): string {
 	return ( country ?? 'BR' ).toUpperCase();
@@ -60,6 +62,8 @@ function region( a: AddressArgs ): Record< string, unknown > {
 /**
  * A single-field control saves the field itself as the block root (no wrapper):
  * the block props go on it, with the field look class.
+ *
+ * @param a Markup arguments of the control.
  */
 function fieldProps( a: AddressArgs ): Record< string, unknown > {
 	const className = [ a.blockProps.className as string | undefined, FIELD ].filter( Boolean ).join( ' ' );

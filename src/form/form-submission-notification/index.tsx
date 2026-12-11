@@ -81,7 +81,6 @@ const variations = [
 ] as unknown as BlockVariation< FormSubmissionNotificationAttributes >[];
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	variations,
 	edit: Edit,
 	save,

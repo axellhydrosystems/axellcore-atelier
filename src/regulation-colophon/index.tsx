@@ -16,7 +16,6 @@ function Edit() {
 }
 
 registerBlockType( metadata.name, {
-	...metadata,
 	edit: Edit,
 	save: () => null,
 } as unknown as Parameters< typeof registerBlockType >[ 1 ] );

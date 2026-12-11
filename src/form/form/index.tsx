@@ -16,7 +16,6 @@ const deprecated = [
 ];
 
 registerBlockType( metadata.name, {
-	...( metadata as unknown as Record< string, unknown > ),
 	icon,
 	edit: Edit,
 	save,

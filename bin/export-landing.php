@@ -1,9 +1,10 @@
 <?php
 /**
- * Exports only the Atelier page (the landing) into content/atelier-page.html,
- * the file Activator creates the landing from on a new install, and adds the
+ * Exports only the Atelier page (the landing) into bin/content-i18n/source/atelier-page.html;
+ * bin/content-to-php.py then builds content/atelier-page.php, the file Activator
+ * creates the landing from on a new install. It also adds the
  * images it uses to content/media.json. Nothing else is touched: unlike
- * bin/export-content.sh it does not rewrite content/pages/, the template
+ * bin/export-content.sh it does not rewrite the template
  * parts, navigation, media files or src/form/form-atelier/template.ts, so it
  * is safe on a site without the development pages (e.g. a copy of production).
  *
@@ -24,8 +25,8 @@ if ( ! $landing ) {
 }
 $dir     = AXELLCORE_ATELIER_PATH . 'content/';
 $content = $landing->post_content;
-file_put_contents( $dir . 'atelier-page.html', $content );
-WP_CLI::log( sprintf( 'atelier-page.html: post %d, %d bytes, %d block custom CSS', $landing->ID, strlen( $content ), substr_count( $content, '"css":' ) ) );
+file_put_contents( AXELLCORE_ATELIER_PATH . 'bin/content-i18n/source/atelier-page.html', $content );
+WP_CLI::log( sprintf( 'source/atelier-page.html: post %d, %d bytes, %d block custom CSS', $landing->ID, strlen( $content ), substr_count( $content, '"css":' ) ) );
 
 $media = json_decode( (string) file_get_contents( $dir . 'media.json' ), true );
 $media = is_array( $media ) ? $media : array();

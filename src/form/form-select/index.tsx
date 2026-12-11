@@ -7,8 +7,9 @@ import type { FormSelectAttributes } from './types';
 import './style.scss';
 
 registerBlockType< FormSelectAttributes >( metadata.name, {
-	...metadata,
 	icon,
 	edit: Edit,
 	save,
-} );
+} as unknown as Parameters<
+	typeof registerBlockType< FormSelectAttributes >
+>[ 1 ] );

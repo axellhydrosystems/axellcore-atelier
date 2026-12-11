@@ -126,6 +126,15 @@ final class Regulation {
 		add_action( 'load-post.php', array( __CLASS__, 'start_editor' ) );
 		Regulation_Markup::register_hooks();
 		add_action( 'template_redirect', array( $this, 'render' ), 0 );
+		// The page itself: WordPress's template flow (Regulation::is_view()).
+		add_filter( 'page_template_hierarchy', array( __CLASS__, 'template_hierarchy' ) );
+		add_filter( 'template_include', array( __CLASS__, 'classic_template' ), 100 );
+		add_filter( 'pre_render_block', array( __CLASS__, 'post_content' ), 10, 2 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_view' ) );
+		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
+		add_filter( 'wp_preload_resources', array( __CLASS__, 'preload_fonts' ) );
+		add_action( 'wp_head', array( __CLASS__, 'markdown_link' ) );
+		add_action( 'wp', array( __CLASS__, 'clean_head' ) );
 		add_filter( 'redirect_canonical', array( __CLASS__, 'keep_markdown_url' ) );
 		add_action( 'rest_api_init', array( $this, 'register_route' ) );
 		add_action( 'update_option_' . Settings::OPTION, array( __CLASS__, 'reparent' ), 20, 0 );
@@ -197,7 +206,7 @@ final class Regulation {
 	 */
 	private static function send_markdown( \WP_Post $page ) {
 		$url      = (string) get_permalink( $page );
-		$markdown = Regulation_Markdown::from_article( self::article( $page ), $url );
+		$markdown = Regulation_Markdown::from_article( Regulation_Markup::flat_contents( self::article( $page ) ), $url );
 		// Never into the page cache: the same address serves HTML too, and
 		// the cache ignores Vary: Accept.
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
@@ -329,6 +338,94 @@ final class Regulation {
 	 * Icons of the regulation's actions: SVG paths of @wordpress/icons
 	 * (WordPress/gutenberg packages/icons/src/library/*.svg), 24 × 24, stroke.
 	 */
+	/**
+	 * Whether the regulation actions render in the dialog's header (its close
+	 * is a button of the dialog's store, not a link of the page's).
+	 *
+	 * @var bool
+	 */
+	public static $in_dialog = false;
+
+	/**
+	 * The dialog header's buttons, as blocks.
+	 *
+	 * @return string
+	 */
+	public static function dialog_actions() {
+		self::$in_dialog = true;
+		$buttons         = array(
+			array( 'page', 'tertiary', 'external', __( 'Open in a new tab', 'axellcore-atelier' ) ),
+			array( 'pdf', 'secondary', 'file', __( 'Open PDF', 'axellcore-atelier' ) ),
+			array( 'close', 'primary', 'close', __( 'Close', 'axellcore-atelier' ) ),
+		);
+		// The hover look is `style[':hover']`, the native shape (a workaround: see
+		// src/regulation-action/button-style.ts).
+		$looks = array(
+			'secondary' => array(
+				'style' => array(
+					'color'  => array( 'text' => '#7f6339' ),
+					'border' => array( 'color' => '#7f6339' ),
+					':hover' => array(
+						'color'  => array(
+							'text'       => '#ffffff',
+							'background' => '#7f6339',
+						),
+						'border' => array( 'color' => '#7f6339' ),
+					),
+				),
+			),
+			'primary'   => array(
+				'style' => array(
+					'color'  => array(
+						'background' => '#7f6339',
+						'text'       => '#ffffff',
+					),
+					'border' => array( 'color' => '#7f6339' ),
+					':hover' => array(
+						'color'  => array(
+							'text'       => '#ffffff',
+							'background' => '#634d2c',
+						),
+						'border' => array( 'color' => '#634d2c' ),
+					),
+				),
+			),
+			'tertiary'  => array(
+				'style' => array(
+					'color'  => array( 'text' => '#7f6339' ),
+					'border' => array( 'color' => 'transparent' ),
+					':hover' => array(
+						'color'  => array(
+							'text'       => '#634d2c',
+							'background' => 'transparent',
+						),
+						'border' => array( 'color' => 'transparent' ),
+					),
+				),
+			),
+		);
+
+		$markup = '<!-- wp:axell/regulation-actions -->';
+		foreach ( $buttons as $button ) {
+			$markup .= sprintf(
+				'<!-- wp:axell/regulation-action %1$s --><!-- wp:icon {"icon":"axellcore/%2$s"} /--><!-- /wp:axell/regulation-action -->',
+				wp_json_encode(
+					array_merge(
+						array(
+							'action' => $button[0],
+							'label'  => $button[3],
+						),
+						$looks[ $button[1] ]
+					)
+				),
+				$button[2]
+			);
+		}
+		$html            = do_blocks( $markup . '<!-- /wp:axell/regulation-actions -->' );
+		self::$in_dialog = false;
+		return $html;
+	}
+
 	const ICONS = array(
 		'external' => '<path d="M9.5 6.25H6.5C5.80964 6.25 5.25 6.80964 5.25 7.5V17.5C5.25 18.1904 5.80964 18.75 6.5 18.75H16.5C17.1904 18.75 17.75 18.1904 17.75 17.5V14.5M11.5 12.5L18.75 5.25M12.5 5.25H18.75V11.5"/>',
 		'file'     => '<path d="M14 4.75V7.75C14 8.44036 14.5596 9 15.25 9H18.25"/><path d="M5.75 18L5.75 6C5.75 5.30964 6.30964 4.75 7 4.75H14L18.25 9V18C18.25 18.6904 17.6904 19.25 17 19.25H7C6.30964 19.25 5.75 18.6904 5.75 18Z" stroke-linejoin="round"/>',
@@ -372,17 +469,17 @@ final class Regulation {
 	}
 
 	/**
-	 * The article as a web document (page and dialog): the index's title and
-	 * list in a <details>, closed, so the text starts right away. The rest is
-	 * unchanged; linear.css does the layout.
+	 * The article as a web document (page and dialog): the contents' collapse
+	 * (core/details, closed, so the text starts right away) gets its icons
+	 * around the title. The rest is unchanged; linear.css does the layout.
 	 *
 	 * @param string $article Article markup.
 	 * @return string
 	 */
 	public static function linear_article( $article ) {
 		return (string) preg_replace(
-			'#(<nav class="toc"[^>]*>\s*)(<h2 class="toc__title"[^>]*>.*?</h2>)(\s*)(<ol class="toc__list">.*?</ol>)#s',
-			'$1<details class="toc__details"><summary class="toc__summary">' . self::icon( 'toc' ) . '$2' . self::icon( 'chevron' ) . '</summary>$3$4</details>',
+			'#(<summary class="toc__summary">)(<h2 class="toc__title"[^>]*>.*?</h2>)(</summary>)#s',
+			'$1' . self::icon( 'toc' ) . '$2' . self::icon( 'chevron' ) . '$3',
 			$article,
 			1
 		);
@@ -398,22 +495,20 @@ final class Regulation {
 	}
 
 	/**
-	 * The page's body: the block template with its template parts (the
-	 * site's edited parts, else the bundled ones; Template_Parts) and the
-	 * article in place of the post content, which is not run through
-	 * the_content again.
+	 * The page's body under a classic theme: the block template with its
+	 * template parts (the site's edited parts, else the bundled ones;
+	 * Template_Parts); its Post Content is the article (post_content()).
+	 * Rendered before wp_head(), as a block theme does, so the styles the
+	 * blocks need are printed in the head.
 	 *
-	 * @param string $article Article for the page view.
 	 * @return string
 	 */
-	public static function template_body( $article ) {
+	public static function template_body() {
 		// No group inner containers (a classic theme gets them): the bar's
 		// logo and buttons are the header's own children.
 		// The colophon first: rendering the regulation block restores the filter.
 		self::colophon();
 		$restore = remove_filter( 'render_block_core/group', 'wp_restore_group_inner_container' );
-		$marker  = '<!--axellcore-atelier-regulation-article-->';
-		$markup  = (string) preg_replace( '#<!-- wp:post-content (\{.*?\} )?/-->#', $marker, self::template_markup() );
 		$markup  = (string) preg_replace_callback(
 			'#<!-- wp:template-part (\{.*?\}) /-->#',
 			static function ( $m ) {
@@ -421,13 +516,13 @@ final class Regulation {
 				$slug  = is_array( $attrs ) ? (string) ( $attrs['slug'] ?? '' ) : '';
 				return '<!-- wp:html --><div class="wp-block-template-part">' . Template_Parts::instance()->render( $slug ) . '</div><!-- /wp:html -->';
 			},
-			$markup
+			self::template_markup()
 		);
 		$body    = do_blocks( $markup );
 		if ( $restore ) {
 			add_filter( 'render_block_core/group', 'wp_restore_group_inner_container', 10, 2 );
 		}
-		return str_replace( $marker, $article, $body );
+		return $body;
 	}
 
 	/**
@@ -457,7 +552,7 @@ final class Regulation {
 
 	/**
 	 * Counts of the markup that must survive storage (kses, editors): page
-	 * markers, line breaks, the clause offset, hidden labels, non-breaking spaces.
+	 * markers, the clause offset, hidden labels, non-breaking spaces.
 	 *
 	 * @param string $html Markup.
 	 * @return array<string,int>
@@ -465,7 +560,6 @@ final class Regulation {
 	public static function fingerprint( $html ) {
 		return array(
 			'pb'          => substr_count( $html, 'class="pb"' ),
-			'lb'          => substr_count( $html, 'class="lb"' ),
 			'clause-from' => substr_count( $html, '--clause-from' ),
 			'aria-hidden' => substr_count( $html, 'aria-hidden' ),
 			'nbsp'        => substr_count( $html, "\xC2\xA0" ) + substr_count( $html, '&#160;' ) + substr_count( $html, '&nbsp;' ),
@@ -482,6 +576,12 @@ final class Regulation {
 		$landing = Settings::page();
 		if ( ! $landing ) {
 			return;
+		}
+		// Its header and footer parts in the Site Editor, once per theme.
+		$parts = get_stylesheet() . '|parts1';
+		if ( get_option( 'axellcore_atelier_regulation_parts' ) !== $parts ) {
+			Activator::create_regulation_parts();
+			update_option( 'axellcore_atelier_regulation_parts', $parts, false );
 		}
 		$content = self::default_content();
 		// The rewrite rules are flushed when this changes (the .md rule
@@ -694,7 +794,8 @@ final class Regulation {
 	}
 
 	/**
-	 * Render the page (standalone) or send the PDF.
+	 * Send the PDF or the Markdown of the regulation page; the page itself
+	 * goes on through WordPress's templates (is_view()).
 	 */
 	public function render() {
 		$page = self::page();
@@ -708,19 +809,166 @@ final class Regulation {
 			self::send_markdown( $page );
 		}
 		header( 'Vary: Accept' );
-		$view = array(
-			'page'    => $page,
-			'body'    => self::template_body( self::linear_article( self::without_colophon( self::article( $page ) ) ) ),
-			'landing' => Settings::page(),
-			'pdf_url' => self::pdf_url(),
-			'md_url'  => self::markdown_url(),
-			// Inline: one round trip less before the first paint (about 35 KB).
-			'styles'  => self::font_faces_css() . self::block_supports_css() . self::styles( array( 'regulation.css', 'linear.css', 'page.css' ) ) . self::print_header_css(),
+	}
+
+	/**
+	 * Whether this request is for the regulation page in any form: the page,
+	 * its PDF or its Markdown.
+	 *
+	 * @return bool
+	 */
+	public static function is_document() {
+		$page = self::page();
+		return $page && is_page( $page->ID );
+	}
+
+	/**
+	 * Whether this request shows the regulation page (not its PDF or
+	 * Markdown).
+	 *
+	 * @return bool
+	 */
+	public static function is_view() {
+		$page = self::page();
+		return $page && is_page( $page->ID ) && null === get_query_var( self::ENDPOINT, null ) && ! self::wants_markdown();
+	}
+
+	/**
+	 * A block theme renders the page with the plugin's block template
+	 * (Template_Loader registers it) and its template parts.
+	 *
+	 * @param string[] $templates Template slugs, most specific first.
+	 * @return string[]
+	 */
+	public static function template_hierarchy( $templates ) {
+		if ( wp_is_block_theme() && self::is_view() ) {
+			array_unshift( $templates, self::TEMPLATE_SLUG );
+		}
+		return $templates;
+	}
+
+	/**
+	 * A classic theme renders it with the plugin's page template: the same
+	 * block template, its parts from Template_Parts (templates/regulation/page.php).
+	 *
+	 * @param string $template Template file.
+	 * @return string
+	 */
+	public static function classic_template( $template ) {
+		return ! wp_is_block_theme() && self::is_view() ? AXELLCORE_ATELIER_PATH . 'templates/regulation/page.php' : $template;
+	}
+
+	/**
+	 * The template's Post Content is the web document: the article without
+	 * its colophon (the footer part shows it), its contents with icons.
+	 *
+	 * @param string|null         $pre   Rendered block, or null.
+	 * @param array<string,mixed> $block Parsed block.
+	 * @return string|null
+	 */
+	public static function post_content( $pre, $block ) {
+		if ( null !== $pre || 'core/post-content' !== $block['blockName'] || ! self::is_view() ) {
+			return $pre;
+		}
+		$page = self::page();
+		return $page ? self::linear_article( self::without_colophon( self::article( $page ) ) ) : $pre;
+	}
+
+	/**
+	 * The page's stylesheets (the document, the web document, the frame),
+	 * inlined by WordPress, the fonts and the printed page's header, and the
+	 * script module (close the tab).
+	 */
+	public static function enqueue_view() {
+		if ( ! self::is_view() ) {
+			return;
+		}
+		wp_register_style( 'axellcore-atelier-regulation-fonts', false, array(), AXELLCORE_ATELIER_VERSION );
+		wp_add_inline_style( 'axellcore-atelier-regulation-fonts', self::font_faces_css() );
+		$deps = array( 'axellcore-atelier-regulation-fonts' );
+		foreach ( array( 'regulation', 'linear', 'page' ) as $name ) {
+			$handle = 'axellcore-atelier-regulation-' . $name;
+			wp_register_style( $handle, AXELLCORE_ATELIER_URL . 'assets/regulation/' . $name . '.css', $deps, AXELLCORE_ATELIER_VERSION );
+			wp_style_add_data( $handle, 'path', AXELLCORE_ATELIER_PATH . 'assets/regulation/' . $name . '.css' );
+			// Enqueued each (not only as dependencies): WordPress inlines
+			// only queued handles.
+			wp_enqueue_style( $handle );
+			$deps = array( $handle );
+		}
+		wp_add_inline_style( 'axellcore-atelier-regulation-page', self::print_header_css() );
+		// Inline (about 35 KB): one round trip less before the first paint.
+		add_filter(
+			'styles_inline_size_limit',
+			static function ( $limit ) {
+				return max( (int) $limit, 200000 );
+			}
 		);
 		wp_enqueue_script_module( self::PAGE_MODULE );
-		status_header( 200 );
-		include AXELLCORE_ATELIER_PATH . 'templates/regulation/page.php';
-		exit;
+	}
+
+	/**
+	 * The document's classes: the stylesheets style .doc (the regulation),
+	 * .linear (as a web document) and .hicontrast (its colors).
+	 *
+	 * @param string[] $classes Body classes.
+	 * @return string[]
+	 */
+	public static function body_class( $classes ) {
+		return self::is_view() ? array_merge( $classes, array( 'doc', 'linear', 'hicontrast' ) ) : $classes;
+	}
+
+	/**
+	 * The fonts of the first screen, preloaded.
+	 *
+	 * @param array<int,array<string,string>> $resources Resources.
+	 * @return array<int,array<string,string>>
+	 */
+	public static function preload_fonts( $resources ) {
+		if ( ! self::is_view() ) {
+			return $resources;
+		}
+		foreach ( array( 'cormorant-garamond-normal-300-latin.woff2', 'cormorant-garamond-italic-300-latin.woff2', 'inter-normal-300-latin.woff2' ) as $font ) {
+			$resources[] = array(
+				'href'        => AXELLCORE_ATELIER_URL . 'assets/fonts/' . $font,
+				'as'          => 'font',
+				'type'        => 'font/woff2',
+				'crossorigin' => '',
+			);
+		}
+		return $resources;
+	}
+
+	/**
+	 * What WordPress prints in the head that a document page has no use
+	 * for: feed, oEmbed, RSD, REST and short links, the generator, the
+	 * emoji script and styles (the page has no emoji to replace). The SEO
+	 * plugin's tags, the canonical and the site icon stay.
+	 */
+	public static function clean_head() {
+		if ( ! self::is_view() ) {
+			return;
+		}
+		remove_action( 'wp_head', 'feed_links', 2 );
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+		remove_action( 'wp_head', 'rsd_link' );
+		remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+		remove_action( 'wp_head', 'wp_generator' );
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		add_filter( 'emoji_svg_url', '__return_false' );
+	}
+
+	/**
+	 * The Markdown version of the page, for agents.
+	 */
+	public static function markdown_link() {
+		$url = self::is_view() ? self::markdown_url() : '';
+		if ( '' !== $url ) {
+			printf( '<link rel="alternate" type="text/markdown" href="%s">' . "\n", esc_url( $url ) );
+		}
 	}
 
 	/**
@@ -760,28 +1008,6 @@ final class Regulation {
 	}
 
 	/**
-	 * The CSS of the block supports the body used (the frame's flex layout
-	 * and sticky position, set as attributes in the template and its parts)
-	 * with WordPress's base layout rules, in the first layer, the weakest:
-	 * the page has no wp_head to print them. Call after rendering the body.
-	 *
-	 * @return string
-	 */
-	private static function block_supports_css() {
-		// A classic theme gets the base layout rules (.is-layout-flex…) with
-		// 'styles' (WordPress 7 deprecated 'base-layout-styles').
-		$css  = (string) wp_get_global_stylesheet( array( 'styles' ) );
-		$css .= (string) wp_style_engine_get_stylesheet_from_context(
-			'block-supports',
-			array(
-				'optimize' => true,
-				'prettify' => false,
-			)
-		);
-		return '' === trim( $css ) ? '' : '@layer blocks { ' . str_replace( '</style', '<\\/style', $css ) . ' }' . "\n";
-	}
-
-	/**
 	 * The running header of the printed page, in the site language (the
 	 * PDF's, upper case).
 	 *
@@ -808,20 +1034,6 @@ final class Regulation {
 	}
 
 	/**
-	 * Print the enqueued script modules, their import map and data (the page
-	 * has no wp_head/wp_footer).
-	 */
-	public static function print_modules() {
-		$modules = wp_script_modules();
-		$modules->print_import_map();
-		$modules->print_enqueued_script_modules();
-		$modules->print_script_module_preloads();
-		if ( method_exists( $modules, 'print_script_module_data' ) ) {
-			$modules->print_script_module_data();
-		}
-	}
-
-	/**
 	 * The editor of the regulation page shows the page as the page does: no
 	 * classic layout styles (840px blocks, 28px margins).
 	 */
@@ -836,11 +1048,15 @@ final class Regulation {
 		add_filter( 'block_editor_settings_all', array( __CLASS__, 'editor_settings' ), 20, 2 );
 		add_filter( 'wp_theme_json_data_theme', array( __CLASS__, 'editor_style_controls' ) );
 		\WP_Theme_JSON_Resolver::clean_cached_data();
+		// The width of headings and paragraphs (the cover's lines), only in
+		// this editor: src/regulation/index.tsx adds the support.
+		wp_add_inline_script( 'wp-blocks', 'window.axellRegulationEditor = true;' );
 	}
 
 	/**
 	 * The style controls of the blocks' attributes the regulation uses (the
-	 * callout's bar, background and italic; the cover's gradient), which
+	 * callout's bar, background and italic; the cover's gradient and the
+	 * width of its lines), which
 	 * the classic theme leaves off: only in the regulation's editor.
 	 *
 	 * @param \WP_Theme_JSON_Data $theme_json Theme data.
@@ -864,6 +1080,9 @@ final class Regulation {
 					),
 					'typography' => array(
 						'fontStyle' => true,
+					),
+					'dimensions' => array(
+						'width' => true,
 					),
 				),
 			)
