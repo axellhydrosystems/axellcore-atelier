@@ -6,7 +6,9 @@
 # footer-part.html, media/ + media.json (images the content uses) and
 # navigation/ + navigation.json (menus its navigation blocks reference). Also
 # regenerates the axell/form-atelier template.ts. Run from anywhere while the Studio site is running. The database is the source of
-# truth; this only copies it into the repository.
+# truth; this only copies it into the repository. On a site without the
+# development pages under /atelier it stops before writing anything: there,
+# bin/export-landing.php exports the landing alone.
 set -euo pipefail
 
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,6 +21,16 @@ if ( ! $landing ) { echo "landing not found\n"; return; }
 file_put_contents( $dir . 'atelier-page.html', $landing->post_content );
 echo "atelier-page.html\n";
 // Every page under /atelier, parents first, by its path below /atelier.
+// The regulation page is not one of them (its content is
+// content/regulation/regulamento.html). A site without the development
+// pages (e.g. a copy of production) would wipe content/pages/: stop, and
+// use bin/export-landing.php there.
+$listed   = json_decode( (string) file_get_contents( $dir . 'pages.json' ), true );
+$children = get_posts( array( 'post_type' => 'page', 'post_parent' => $landing->ID, 'post_status' => array( 'publish', 'private', 'draft' ), 'numberposts' => -1, 'meta_key' => '_axellcore_atelier_regulation', 'meta_compare' => 'NOT EXISTS', 'fields' => 'ids' ) );
+if ( ! empty( $listed ) && ! $children ) {
+	echo "This site has no pages under the Atelier page, but content/pages.json lists " . count( $listed ) . ". Stopped after atelier-page.html (bin/export-landing.php also adds its images to media.json).\n";
+	return;
+}
 $pages_dir = $dir . 'pages/';
 foreach ( glob( $pages_dir . '{*.html,*/*.html,*/*/*.html}', GLOB_BRACE ) as $stale ) {
 	unlink( $stale );
@@ -27,6 +39,9 @@ $manifest = array();
 $walk     = function ( $parent_id, $prefix ) use ( &$walk, &$manifest, $pages_dir ) {
 	$children = get_posts( array( 'post_type' => 'page', 'post_parent' => $parent_id, 'post_status' => array( 'publish', 'private', 'draft' ), 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 	foreach ( $children as $child ) {
+		if ( get_post_meta( $child->ID, '_axellcore_atelier_regulation', true ) ) {
+			continue;
+		}
 		$path = $prefix . $child->post_name;
 		$file = $pages_dir . $path . '.html';
 		if ( ! is_dir( dirname( $file ) ) ) {

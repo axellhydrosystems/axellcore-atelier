@@ -3,7 +3,7 @@
  * Plugin Name:       Atelier Axell
  * Plugin URI:        https://github.com/axellhydrosystems/axellcore-atelier
  * Description:       Landing page and membership applications for Atelier Axell.
- * Version:           0.7.0
+ * Version:           0.8.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Axell
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AXELLCORE_ATELIER_VERSION', '0.7.0' );
+define( 'AXELLCORE_ATELIER_VERSION', '0.8.0' );
 define( 'AXELLCORE_ATELIER_FILE', __FILE__ );
 define( 'AXELLCORE_ATELIER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AXELLCORE_ATELIER_URL', plugin_dir_url( __FILE__ ) );
@@ -78,12 +78,25 @@ require_once AXELLCORE_ATELIER_PATH . 'includes/class-classic-styles.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-reveal.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-weglot.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-admin-notices.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation-paginator.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation-fields.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation-markup.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation-markdown.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation-pdf.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-regulation.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-activator.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-rename.php';
 
 register_activation_hook( AXELLCORE_ATELIER_FILE, array( 'Axellcore_Atelier\\Activator', 'activate' ) );
-// Pages change back without the plugin: page caches must not keep its HTML.
-register_deactivation_hook( AXELLCORE_ATELIER_FILE, array( 'Axellcore_Atelier\\Cache', 'purge' ) );
+// Pages change back without the plugin: page caches must not keep its HTML,
+// and the regulation's /pdf/ endpoint leaves the rewrite rules.
+register_deactivation_hook(
+	AXELLCORE_ATELIER_FILE,
+	static function () {
+		Axellcore_Atelier\Regulation::deactivate();
+		Axellcore_Atelier\Cache::purge();
+	}
+);
 
 // SelfDirectory: updates from the GitHub releases of the Plugin URI repository,
 // in the Plugins screen, and their pt_BR language packs. A git submodule,

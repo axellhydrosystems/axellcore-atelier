@@ -100,5 +100,6 @@ final class Plugin {
 		Weglot::instance()->register_hooks();
 		Admin_Notices::instance()->register_hooks();
 		Cache::register_hooks();
+		Regulation::instance()->register_hooks();
 	}
 }

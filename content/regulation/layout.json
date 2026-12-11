@@ -1,0 +1,199 @@
+{
+  "first_page": 1,
+  "default": {},
+  "pages": {
+    "06": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.60px",
+        "--clause-gap": "23.04px",
+        "--clause-after": "9.46px"
+      }
+    },
+    "08": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.71px",
+        "--clause-gap": "22.32px",
+        "--clause-after": "9.35px",
+        "--para-gap": "5.44px"
+      }
+    },
+    "09": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.70px",
+        "--clause-gap": "21.87px",
+        "--clause-after": "9.99px",
+        "--para-gap": "5.50px"
+      }
+    },
+    "10": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.63px",
+        "--clause-gap": "23.01px",
+        "--clause-after": "9.43px",
+        "--para-gap": "5.66px"
+      }
+    },
+    "11": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.60px",
+        "--clause-gap": "23.24px",
+        "--clause-after": "9.52px",
+        "--para-gap": "5.20px"
+      }
+    },
+    "12": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.62px",
+        "--clause-gap": "22.75px",
+        "--clause-after": "9.45px"
+      }
+    },
+    "13": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.73px",
+        "--clause-gap": "21.97px",
+        "--clause-after": "9.63px"
+      }
+    },
+    "14": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.67px",
+        "--clause-gap": "22.27px",
+        "--clause-after": "9.90px"
+      }
+    },
+    "15": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.73px",
+        "--clause-gap": "22.29px",
+        "--clause-after": "9.34px",
+        "--para-gap": "5.47px"
+      }
+    },
+    "16": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.59px",
+        "--clause-gap": "22.47px",
+        "--clause-after": "10.12px"
+      }
+    },
+    "17": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.67px",
+        "--clause-gap": "22.30px",
+        "--clause-after": "9.86px"
+      }
+    },
+    "18": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.65px",
+        "--clause-gap": "22.45px",
+        "--clause-after": "9.60px"
+      }
+    },
+    "19": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.60px"
+      }
+    },
+    "20": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.64px",
+        "--clause-gap": "22.59px",
+        "--clause-after": "9.73px"
+      }
+    },
+    "21": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--lh-body": "21.60px"
+      }
+    },
+    "22": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.65px",
+        "--clause-gap": "22.65px",
+        "--clause-after": "9.55px"
+      }
+    },
+    "23": {
+      "vars": {
+        "--c-ink": "#161616",
+        "--c-accent": "#a7895e",
+        "--c-rule": "#a7895e",
+        "--lh-body": "21.66px",
+        "--clause-gap": "22.28px",
+        "--clause-after": "9.81px"
+      }
+    },
+    "03": {},
+    "07": {
+      "vars": {
+        "--lh-body": "21.67px",
+        "--clause-gap": "23.23px",
+        "--clause-after": "9.06px"
+      }
+    },
+    "04": {
+      "vars": {
+        "--lh-body": "21.60px",
+        "--clause-gap": "23.03px",
+        "--clause-after": "9.93px"
+      }
+    },
+    "05": {
+      "vars": {
+        "--lh-body": "21.58px",
+        "--clause-gap": "22.95px",
+        "--clause-after": "9.72px",
+        "--para-gap": "5.22px"
+      }
+    },
+    "01": {
+      "template": "cover",
+      "no_running": true,
+      "no_band": true,
+      "no_number": true
+    },
+    "02": {
+      "template": "toc"
+    },
+    "24": {
+      "template": "terms",
+      "no_band": true
+    }
+  }
+}

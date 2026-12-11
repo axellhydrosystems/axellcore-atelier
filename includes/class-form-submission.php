@@ -276,6 +276,11 @@ final class Form_Submission {
 			preg_match_all( '#<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>#s', $label[1], $anchors, PREG_SET_ORDER );
 			foreach ( $anchors as $anchor ) {
 				$url = html_entity_decode( $anchor[1], ENT_QUOTES, 'UTF-8' );
+				// The regulation link: its page's current address (the stored
+				// href is relative and the slug can change).
+				if ( false !== strpos( $anchor[0], Regulation::LINK_CLASS ) && '' !== Regulation::url() ) {
+					$url = Regulation::url();
+				}
 				if ( '' !== $url ) {
 					$links[] = array(
 						'label' => $plain( $anchor[2] ),

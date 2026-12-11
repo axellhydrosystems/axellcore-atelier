@@ -1,0 +1,68 @@
+/*
+ * The regulation as dompdf prints it (Regulation_Pdf): the A4 sheets of the
+ * approved PDF. dompdf has no counters on pages, no var() and no flex, so
+ * labels and numbers are written as text by Regulation_Pdf::input(), and
+ * the cover is placed absolutely. The running header, the page number and
+ * the bottom band are drawn on the canvas (Regulation_Pdf::decorate()).
+ * Fonts: Liberation Serif and Sans (assets/regulation/pdf/fonts, OFL),
+ * metric-compatible with Times New Roman and Arial of the original.
+ */
+@page { size: 594.96pt 841.92pt; margin: 90.4px 75.64px 72px 75.64px; }
+
+body, body * { margin: 0; padding: 0; }
+body { font-family: "Liberation Serif", serif; font-size: 14.08px; line-height: 21.6px; color: #151515; }
+.sheet { page-break-before: always; }
+.sheet--cover { page-break-before: auto; }
+.nowrap { white-space: nowrap; }
+
+/* Cover */
+.cover { margin: -90.4px 0 0 -75.64px; position: relative; width: 793.28px; height: 1050px; text-align: center; color: #fff; }
+.cover__bg { position: absolute; top: 0; left: 0; width: 793.28px; height: 1122px; }
+.cover p, .cover h1 { position: absolute; left: 0; width: 793.28px; }
+.cover__brand { top: 114.72px; font: 12.16px/1 "Liberation Sans", sans-serif; letter-spacing: 6.48px; text-transform: uppercase; color: #c8b18b; }
+.cover__program { top: 135.09px; font: 17.28px/1 "Liberation Sans", sans-serif; letter-spacing: 13.13px; text-transform: uppercase; color: #cfc6b4; }
+.cover__title { top: 377.84px; font-weight: normal; font-size: 58.56px; line-height: 66.13px; }
+.cover__rule { position: absolute; top: 615px; left: 348px; width: 98px; height: 2px; background: #a8885e; }
+.cover__lead { top: 653.77px; font-style: italic; font-size: 16.64px; line-height: 24.93px; color: #d7d0be; }
+.cover__edition, .cover__version, .cover__company, .cover__address, .cover__city { font: 11.2px/1 "Liberation Sans", sans-serif; text-transform: uppercase; color: #a89f8b; }
+.cover__edition { top: 917.73px; letter-spacing: 1.9px; text-transform: uppercase; }
+.cover__version { top: 941.73px; }
+.cover__company { top: 954.93px; }
+.cover__address { top: 980.13px; }
+.cover__city { top: 1013.73px; }
+.cover__tracked { letter-spacing: 1.9px; }
+.cover__cnpj { font-size: 10.56px; color: #948a54; }
+
+/* Chapter */
+.chapter__label { padding-top: 3.52px; font: 10.56px/1 "Liberation Sans", sans-serif; letter-spacing: 4.7px; text-transform: uppercase; color: #a8885e; }
+.chapter__title { margin-top: 16.25px; padding-bottom: 18.47px; border-bottom: 1px solid #a8885e; font-weight: bold; font-size: 25.28px; line-height: 29px; }
+.clause { margin-top: 23px; }
+.cont { margin-top: 0; }
+.chapter__title + .clause, .callout + .clause { margin-top: 24.1px; }
+.clause__title { font-weight: bold; font-size: 14.72px; line-height: 21.6px; margin-bottom: 9.6px; page-break-after: avoid; }
+.clause p + p { margin-top: 5.2px; }
+.defs { margin-top: 12px; list-style: none; }
+.defs li { padding-left: 38.26px; position: relative; }
+.defs li + li { margin-top: 5.5px; }
+.defs__dot { position: absolute; left: 15.53px; color: #a8885e; }
+.callout { margin-top: 15px; padding: 8.3px 16px 7.3px 13.16px; border-left: 4px solid #c8b18b; background: #f4f1e9; font-style: italic; font-size: 12.8px; line-height: 19.8px; color: #5e5e5e; }
+.email { color: #00f; }
+
+/* Contents */
+.toc__title { padding-top: 13.45px; font: 26.56px/1 "Liberation Sans", sans-serif; letter-spacing: 5.3px; text-transform: uppercase; font-weight: normal; }
+.toc__list { margin-top: 45.2px; list-style: none; }
+.toc__list li { position: relative; padding: 2.56px 0 0 1.25px; border-bottom: 1px dotted #c9c4ba; line-height: 32.4px; }
+.toc__list li.toc__item--terms { border-bottom: 1px solid #dad7d1; }
+.toc__num { font: 12.16px "Liberation Sans", sans-serif; letter-spacing: 0.97px; text-transform: uppercase; color: #a8885e; }
+.toc__page { position: absolute; top: 1.5px; right: -2.4px; font: 12.8px/32.4px "Liberation Sans", sans-serif; color: #5e5e5e; }
+.toc__list a { color: #151515; text-decoration: none; }
+.toc .callout { margin-top: 9.27px; line-height: 19.33px; }
+
+/* Terms */
+.terms__label { padding-top: 3.52px; padding-bottom: 19px; border-bottom: 1px solid #a8885e; font: 10.56px/1 "Liberation Sans", sans-serif; letter-spacing: 4.7px; text-transform: uppercase; color: #a8885e; }
+.terms__title { margin-top: 8px; font-weight: bold; font-size: 14.72px; line-height: 21.6px; color: #000; }
+.terms__p, .terms__items { margin: 18px -4px 0 -9.4px; font-size: 16px; line-height: 18.7px; color: #000; list-style: none; }
+.terms__items li + li { margin-top: 18px; }
+.terms__stray { margin-top: 15.62px; }
+.closing { margin-top: 200px; font-size: 13.44px; text-align: center; color: #000; }
+.colophon { margin-top: 71.5px; font-style: italic; font-size: 12.16px; line-height: 19.2px; text-align: center; color: #6a6a6a; }

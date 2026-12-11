@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axell/page-break",
+	"title": "Page break",
+	"category": "text",
+	"icon": "editor-insertmore",
+	"description": "A page break of the regulation's PDF. The web page ignores it.",
+	"keywords": [ "page", "break", "pdf" ],
+	"textdomain": "axellcore-atelier",
+	"ancestor": [ "axell/regulation" ],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

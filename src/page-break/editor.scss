@@ -1,0 +1,18 @@
+// A dashed rule with its name, as the "More" block.
+.wp-block-axell-page-break.aa-page-break {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-block: 1rem;
+	color: #7f6339;
+	font: 0.6875rem / 1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 1;
+		border-top: 1px dashed currentColor;
+	}
+}

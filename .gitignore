@@ -11,3 +11,6 @@ design/.serve/certs/
 
 # Source maps from the dev watch (wp-scripts start); the committed build is production.
 *.map
+
+# Made by bin/install.sh (bin/deps.php): the third-party PHP libraries under the plugin's namespace.
+/includes/third-party/

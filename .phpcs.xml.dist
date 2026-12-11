@@ -19,6 +19,7 @@
 	     fervidum/f9brcities), not hand-authored logic — same treatment as
 	     content/*.html (build output, not style-enforced source). -->
 	<exclude-pattern>includes/data/</exclude-pattern>
+	<exclude-pattern>includes/third-party/</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

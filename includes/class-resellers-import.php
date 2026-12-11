@@ -77,16 +77,13 @@ final class Resellers_Import {
 	 * @return bool
 	 */
 	private static function has_resellers() {
-		$found = get_posts(
-			array(
-				'post_type'        => Resellers::POST_TYPE,
-				'post_status'      => array( 'publish', 'pending', 'draft', 'private', 'future', 'trash' ),
-				'posts_per_page'   => 1,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
-			)
-		);
-		return ! empty( $found );
+		$counts = (array) wp_count_posts( Resellers::POST_TYPE );
+		foreach ( array( 'publish', 'pending', 'draft', 'private', 'future', 'trash' ) as $status ) {
+			if ( ! empty( $counts[ $status ] ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

@@ -2,9 +2,9 @@
 Contributors: axell
 Tags: axell, atelier, landing-page, blocks
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,13 @@ Landing page and membership applications for Atelier Axell.
 The Atelier Axell landing (`/atelier`) built from native WordPress blocks: every section is core blocks styled with block attributes, presets, the plugin's block styles and per-block custom CSS, matched pixel for pixel to the approved mockup. The header and footer are template parts. The application form is a family of `axell/form*` blocks (labels, controls, address with state and city, CPF/CNPJ, partner stores) with Interactivity API behaviour; each submission creates a pending member (a user), reviewed in Atelier > Members. Without JetEngine the plugin also registers the `revendas` post type with production's signature and imports the bundled revendas on activation.
 
 == Changelog ==
+
+= 0.8.0 =
+* Regulation page /atelier/regulamento/ (child of the Atelier page), created and kept up to date on update from content/regulation/regulamento.html: the regulation as a web document (one column, in the landing's container), with a header of the logo, "Open PDF" and "Close" (closes the tab opened from the landing; otherwise goes back to /atelier/).
+* /atelier/regulamento/pdf/ sends the regulation's PDF: its 24 pages, paginated from the HTML and printed by Chrome when the regulation is synced (bin/sync-regulation.sh), pixel for pixel as the approved pages.
+* Atelier page: the regulation link in the consent checkbox opens the regulation in a dialog (Interactivity API), with "Open in a new tab" and "Open PDF". Without JavaScript the link opens the page in a new tab.
+* The consent record stores the regulation page's address.
+* The landing's consent link is updated once on the first request (only when it is still the original "#" link).
 
 = 0.7.0 =
 * Renamed to axellcore-atelier (folder, text domain, REST namespace axellcore-atelier/v1 and repository), shown as "Atelier Axell". What was saved under the former name (its options, the media and menu meta, and the pages on the "atelier-club" template, now "atelier") moves over once, on the first request.

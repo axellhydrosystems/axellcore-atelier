@@ -63,6 +63,11 @@ final class Activator {
 
 		self::create_page();
 
+		// The regulation page under the Atelier page, its /pdf/ endpoint and
+		// the landing's consent link (also on updates: Regulation::maybe_upgrade on init).
+		Regulation::register_endpoint();
+		Regulation::maybe_upgrade();
+
 		/**
 		 * Whether activation also creates the pages under /atelier from
 		 * content/pages.json (the pure and per-section pages of the rebuild).

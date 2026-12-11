@@ -331,3 +331,14 @@ scouting exercise, not a permanent second page. The next step is to:
 Until that work happens, `/atelier-noclass` remains live for reference but
 should not be extended further (no form section, no fixes beyond what's
 already there) — it's disposable scaffolding for the real task.
+
+## 0.8.0 — regulation page, PDF view and dialog (2026-12-10)
+
+Done and verified on the Studio site (see CLAUDE.md "Regulation" for how it works):
+- `/atelier/regulamento/` (page 7567, child of the landing): the regulation as a linear web document. `/atelier/regulamento/pdf/` sends `content/regulation/regulamento.pdf` (bytes identical through WP Super Cache): 24 pages of 594.96 × 841.92 pt, fonts embedded; its source HTML (`Regulation::book_html()`) matches the 24 approved bases at 0.00% (strict); against the original PDF (poppler, 96 dpi) 0.7–12.8% tolerant, text antialiasing. The cover's white hairline (Chrome paints backgrounds on whole pixels: 793px of 793.28) is fixed in the source's print layer.
+- Landing dialog: e2e at 1440 and 390 (opens on the consent link, focus on Fechar, index links scroll inside, Escape closes and returns focus, no console errors); "Fechar" closes a tab opened from the dialog and goes back to /atelier/ on a direct visit.
+- Lighthouse with gzip (as production): 100 in every category, mobile and desktop, on the page. The Studio server does not compress: mobile Performance 99 there. /atelier unchanged (mobile Performance ~74–77, GTM).
+- Dialog bar contrast: ink on paper 16.2:1, bronze hover/focus 4.97:1.
+- PHPUnit 196 OK, PHPStan OK, PHPCS OK (no fix), tsc OK; landing and adesão content 360/108 blocks valid.
+
+Pending: the 7 production images of the landing (2026/11/*.jpg) are not in content/media/ (export-landing.php keeps their absolute URLs).

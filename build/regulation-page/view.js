@@ -1,0 +1,1 @@
+import{getElement as e,store as t}from"@wordpress/interactivity";t("axell/regulation-page",{actions:{close(t){if(t.defaultPrevented||0!==t.button||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey)return;const{ref:o}=e(),n=o instanceof HTMLAnchorElement?o.href:"";t.preventDefault(),window.close(),window.setTimeout(()=>{!window.closed&&n&&window.location.assign(n)},100)}}});

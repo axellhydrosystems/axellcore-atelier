@@ -4,7 +4,13 @@
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
-		"php": ">=7.4"
+		"php": ">=7.4",
+		"dompdf/dompdf": "3.1.6",
+		"dompdf/php-font-lib": "1.0.2",
+		"dompdf/php-svg-lib": "1.0.2",
+		"masterminds/html5": "2.12.0",
+		"sabberworm/php-css-parser": "9.5.0",
+		"cweagans/composer-patches": "^1.7.3"
 	},
 	"require-dev": {
 		"phpunit/phpunit": "^10.0",
@@ -23,7 +29,8 @@
 	},
 	"config": {
 		"allow-plugins": {
-			"dealerdirect/phpcodesniffer-composer-installer": true
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"cweagans/composer-patches": true
 		}
 	},
 	"scripts": {
@@ -31,5 +38,25 @@
 		"analyse": "phpstan analyse --memory-limit=2G",
 		"lint": "phpcs",
 		"lint:fix": "phpcbf"
+	},
+	"extra": {
+		"composer-exit-on-patch-failure": true,
+		"patches": {
+			"dompdf/dompdf": {
+				"Escapes exception messages and debug output, guards the files that run code when loaded, and says why the PDF stream and dompdf's own globals stay as they are (Plugin Check)": "patches/composer/dompdf-dompdf.patch"
+			},
+			"dompdf/php-font-lib": {
+				"Finds the font type wherever the namespace starts (it broke under the plugin's prefix), and escapes exception messages and debug output (Plugin Check)": "patches/composer/dompdf-php-font-lib.patch"
+			},
+			"dompdf/php-svg-lib": {
+				"Escapes exception messages and debug output, and says why the PDF stream stays as it is (Plugin Check)": "patches/composer/dompdf-php-svg-lib.patch"
+			},
+			"sabberworm/php-css-parser": {
+				"Escapes exception messages (line numbers as integers), guards the two alias files and drops their unprefixed global (Plugin Check)": "patches/composer/sabberworm-php-css-parser.patch"
+			},
+			"masterminds/html5": {
+				"Says why the stream functions and two silenced deprecations stay as they are (Plugin Check)": "patches/composer/masterminds-html5.patch"
+			}
+		}
 	}
 }

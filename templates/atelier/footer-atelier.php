@@ -5,4 +5,8 @@
  * @package Axellcore_Atelier
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 echo \Axellcore_Atelier\Template_Parts::instance()->render( 'axellcore-footer' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -6,10 +6,14 @@ parameters:
     paths:
         - axellcore-atelier.php
         - includes/
+    scanDirectories:
+        - includes/third-party/
     excludePaths:
-        - vendor/
-        - tests/
-        - node_modules/
+        analyse:
+            - includes/third-party/*
+            - vendor/*
+            - tests/*
+            - node_modules/*
     bootstrapFiles:
         - phpstan-bootstrap.php
     parallel:

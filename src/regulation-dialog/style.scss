@@ -1,0 +1,194 @@
+// Regulation dialog: a light sheet over the dark landing (paper bar, bronze
+// edge, dense backdrop), almost the whole screen; full screen on phones. The
+// bar holds only the actions, icons with a tooltip, on the right (the title
+// is the document's own cover, inside). The
+// article inside is styled by the regulation's own stylesheets
+// (linear.css), in a shadow root.
+$aa-ink: #151515;
+$aa-paper: #f4f1e9;
+$aa-bronze: #a8885e;
+$aa-bronze-text: #7f6339; // 4.97:1 on the paper bar
+
+.aa-regulation__dialog {
+	box-sizing: border-box;
+	width: min(100% - 3rem, 80rem);
+	max-width: none;
+	height: calc(100% - 3rem);
+	max-height: none;
+	padding: 0;
+	border: 1px solid $aa-bronze;
+	background: #fff;
+	color: $aa-ink;
+	box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.6);
+	overflow: hidden;
+
+	&:focus {
+		outline: none;
+	}
+
+	&[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&::backdrop {
+		background: rgb(4 4 4 / 0.88);
+		backdrop-filter: blur(6px);
+	}
+
+	@media (width < 49.625rem) {
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+}
+
+html:has(.aa-regulation__dialog[open]) {
+	overflow: hidden;
+}
+
+.aa-regulation__bar {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	// Near the dialog's edge: a small fluid padding, not the text's container.
+	padding: 0.5rem clamp(0.375rem, 0.25rem + 0.75vw, 1rem);
+	border-bottom: 2px solid $aa-bronze;
+	background: $aa-paper;
+	color: $aa-ink;
+}
+
+.aa-regulation__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem; // as the page's bar (page.css)
+}
+
+// Icon buttons as the WordPress design system's (components Button: 40px,
+// 24px icon, 1px border, 2px radius, 1.5px focus ring): square, in three levels in the site's brown (the dark
+// bronze, 4.97:1 on the paper bar; white on it 6.2:1):
+// --primary   brown background, white icon; hover darker (color-mix);
+// --secondary brown outline and icon; hover filled, white icon;
+// --tertiary  the icon only, as a link; hover a darker icon.
+// The text is the tooltip (and the accessible name), shown on hover and
+// keyboard focus.
+.aa-regulation .aa-icon-btn {
+	--aa-btn: #{$aa-bronze-text};
+	--aa-btn-dark: color-mix(in srgb, var(--aa-btn) 78%, #000);
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	background: none;
+	color: var(--aa-btn);
+	cursor: pointer;
+	transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+
+	.aa-icon {
+		display: block;
+		width: 1.5rem; // 24px: the art is about 16px, @wordpress/icons keep a 4px inset
+		height: 1.5rem;
+	}
+
+	&--primary {
+		border-color: var(--aa-btn);
+		background: var(--aa-btn);
+		color: #fff;
+
+		&:hover {
+			border-color: var(--aa-btn-dark);
+			background: var(--aa-btn-dark);
+		}
+	}
+
+	&--secondary {
+		border-color: var(--aa-btn);
+
+		&:hover {
+			background: var(--aa-btn);
+			color: #fff;
+		}
+	}
+
+	&--tertiary:hover {
+		color: var(--aa-btn-dark);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 1.5px solid var(--aa-btn);
+		outline-offset: 1.5px;
+	}
+}
+
+.aa-regulation .aa-icon-btn__tip {
+	position: absolute;
+	top: calc(100% + 0.375rem);
+	right: 0;
+	z-index: 1;
+	padding: 0.375rem 0.625rem;
+	border-radius: 2px;
+	background: $aa-ink;
+	font-family: var(--wp--preset--font-family--inter, Inter, Arial, sans-serif);
+	font-size: 0.75rem;
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	color: #fff;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.12s;
+}
+
+.aa-regulation .aa-icon-btn:hover .aa-icon-btn__tip,
+.aa-regulation .aa-icon-btn:focus-visible .aa-icon-btn__tip {
+	opacity: 1;
+}
+
+.aa-regulation__body {
+	flex: 1;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 2.5rem clamp(1.25rem, 4vw, 4rem) 4rem;
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $aa-bronze-text;
+		outline-offset: -2px;
+	}
+
+	&[aria-busy="true"]::before {
+		content: "…";
+		display: block;
+		text-align: center;
+	}
+}
+
+.aa-regulation__error {
+	margin: 1rem 1.25rem;
+	font-family: Arial, sans-serif;
+	font-size: 0.875rem;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// Phones: less room above the document.
+@media (width < 49.625rem) {
+	.aa-regulation__body {
+		padding-top: 1.5rem;
+	}
+}

@@ -123,6 +123,18 @@ final class Template_Loader {
 				'post_types'  => array( 'page' ),
 			)
 		);
+
+		// The regulation page (/atelier/regulamento/): its bar (logo, PDF,
+		// close) and its colophon as template parts around the document.
+		register_block_template(
+			'axellcore-atelier//' . Regulation::TEMPLATE_SLUG,
+			array(
+				'title'       => __( 'Atelier — Regulation', 'axellcore-atelier' ),
+				'description' => __( 'The Atelier regulation as a web document: the regulation header and footer template parts around the page content.', 'axellcore-atelier' ),
+				'content'     => Regulation::template_markup(),
+				'post_types'  => array( 'page' ),
+			)
+		);
 	}
 
 	/**

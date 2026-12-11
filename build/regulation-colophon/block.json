@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "axell/regulation-colophon",
+  "title": "Regulation colophon",
+  "category": "widgets",
+  "icon": "info-outline",
+  "description": "The colophon of the regulation (edition, company, version), as written in the regulation page's content. The page shows it here instead of at the end of the document.",
+  "keywords": [
+    "regulation",
+    "colophon",
+    "footer"
+  ],
+  "textdomain": "axellcore-atelier",
+  "attributes": {},
+  "supports": {
+    "html": false,
+    "className": false,
+    "customClassName": false,
+    "reusable": false
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

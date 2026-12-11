@@ -1,0 +1,70 @@
+// The regulation in the editor: the page's stylesheets (regulation.css and
+// linear.css, loaded on this page only, Regulation_Editor) style the
+// blocks as on the page. Here: the cover or the content, the chapter label
+// the server adds on render, and the markers of the printed layout.
+.wp-block-axell-regulation {
+	&.is-view-content .regulation > .cover {
+		display: none;
+	}
+
+	&.is-view-cover .regulation > :not(.cover) {
+		display: none;
+	}
+
+	// The printed cover places its lines (regulation.css); the editor makes
+	// every block position: relative.
+	&.is-view-cover .regulation > .cover > * {
+		position: absolute;
+		margin: 0;
+	}
+
+	// The hidden label paragraph of each chapter, added on render.
+	.regulation > .chapter::before {
+		content: var(--label-chapter, "Chapter ") counter(chapter, upper-roman);
+		display: block;
+		font: var(--fs-label) / 1 var(--f-sans);
+		letter-spacing: var(--label-tracking);
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+
+	// <!--lb--> and <!--pb--> in the text: shown as small marks.
+	[data-rich-text-comment] {
+		display: inline-block;
+		margin: 0 0.15em;
+		padding: 0 0.3em;
+		border-radius: 2px;
+		background: rgb(168 136 94 / 0.16);
+		color: #7f6339;
+		font: 0.625rem / 1.5 var(--f-sans, sans-serif);
+		letter-spacing: 0.04em;
+		vertical-align: middle;
+	}
+
+	[data-rich-text-comment="lb"]::before {
+		content: "↵";
+	}
+
+	[data-rich-text-comment="lb"] > span {
+		display: none;
+	}
+
+	// The cover as printed: the mark is the line break (hidden, the
+	// caret still steps over it).
+	&.is-view-cover [data-rich-text-comment="lb"] {
+		display: block;
+		height: 0;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+	}
+}
+
+// The editor's own list styles would number the contents and the terms.
+.editor-styles-wrapper .wp-block-axell-regulation {
+	.terms__items,
+	.defs {
+		list-style: none;
+		padding-left: 0;
+	}
+}

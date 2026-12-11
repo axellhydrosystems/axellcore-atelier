@@ -6,6 +6,10 @@
  * @package Axellcore_Atelier
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Axellcore_Atelier\Classic_Template;
 
 the_post();

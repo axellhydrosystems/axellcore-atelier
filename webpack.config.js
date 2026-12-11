@@ -30,6 +30,7 @@ const extraEntriesByConfig = [
 	},
 	{
 		'reveal/view': src( 'reveal/view.ts' ),
+		'regulation-page/view': src( 'regulation-page/view.ts' ),
 		'admin/member-profile/view': src( 'admin/member-profile/view.ts' ),
 		'places/view': src( 'places/view.ts' ),
 		'select/view': src( 'select/view.ts' ),

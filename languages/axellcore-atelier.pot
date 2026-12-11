@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Atelier Axell 0.7.0\n"
+"Project-Id-Version: Atelier Axell 0.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axellcore-atelier\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-09T03:14:52+00:00\n"
+"POT-Creation-Date: 2026-12-11T13:40:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: axellcore-atelier\n"
 
 #. Plugin Name of the plugin
 #: axellcore-atelier.php
-#: includes/class-activator.php:313
+#: includes/class-activator.php:318
 #: includes/class-classic-template.php:64
 #: includes/class-icons.php:73
 msgid "Atelier Axell"
@@ -35,6 +35,996 @@ msgstr ""
 #. Author of the plugin
 #: axellcore-atelier.php
 msgid "Axell"
+msgstr ""
+
+#: build/regulation-actions/render.php:23
+#: build/regulation-dialog/render.php:46
+#: src/regulation-actions/render.php:23
+#: src/regulation-dialog/render.php:46
+msgid "Regulation"
+msgstr ""
+
+#: build/regulation-actions/render.php:26
+#: build/regulation-dialog/render.php:48
+#: src/regulation-actions/render.php:26
+#: src/regulation-dialog/render.php:48
+msgid "Open PDF"
+msgstr ""
+
+#: build/regulation-actions/render.php:29
+#: build/regulation-dialog/render.php:49
+#: src/regulation-actions/render.php:29
+#: src/regulation-dialog/render.php:49
+msgid "Close"
+msgstr ""
+
+#: build/regulation-dialog/render.php:44
+#: build/regulation-dialog/render.php:52
+#: includes/class-regulation.php:557
+#: src/regulation-dialog/render.php:44
+#: src/regulation-dialog/render.php:52
+msgid "Atelier Axell regulation"
+msgstr ""
+
+#: build/regulation-dialog/render.php:47
+#: src/regulation-dialog/render.php:47
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/regulation-dialog/render.php:54
+#: includes/class-regulation.php:926
+#: src/regulation-dialog/render.php:54
+msgid "The regulation could not be loaded."
+msgstr ""
+
+#: build/regulation-dialog/render.php:55
+#: src/regulation-dialog/render.php:55
+msgid "Open the regulation"
+msgstr ""
+
+#: content/regulation.php:25
+msgctxt "regulation cover brand"
+msgid "The Axell World"
+msgstr ""
+
+#: content/regulation.php:26
+msgctxt "regulation cover program"
+msgid "Atelier · Axell"
+msgstr ""
+
+#: content/regulation.php:27
+msgctxt "regulation cover title"
+msgid "Atelier Axell Regulation"
+msgstr ""
+
+#: content/regulation.php:28
+msgctxt "regulation cover lead"
+msgid "General terms of membership, participation, benefits, use of content, intellectual property and image rights of the relationship program for architects and designers."
+msgstr ""
+
+#: content/regulation.php:29
+msgctxt "regulation cover edition"
+msgid "{edition} Edition · {year}"
+msgstr ""
+
+#: content/regulation.php:30
+msgctxt "regulation cover version"
+msgid "<span class=\"cover__tracked\">VERSION {version} —</span> {date_long}"
+msgstr ""
+
+#: content/regulation.php:31
+msgctxt "regulation cover company"
+msgid "{company} <span class=\"cover__tracked\">· CNPJ NO.</span> <span class=\"cover__cnpj\">{document}</span>"
+msgstr ""
+
+#: content/regulation.php:32
+msgctxt "regulation cover address"
+msgid "{address}"
+msgstr ""
+
+#: content/regulation.php:33
+msgctxt "regulation cover city"
+msgid "{city} {state}"
+msgstr ""
+
+#: content/regulation.php:36
+msgctxt "regulation contents title"
+msgid "Contents"
+msgstr ""
+
+#: content/regulation.php:38
+msgctxt "regulation contents callout"
+msgid "This Regulation is a mandatory membership document of the Atelier Axell Club. The membership application, with the express agreement given in the registration form, means full and unrestricted acceptance of all the clauses below, as set out in {clause:express_acceptance}."
+msgstr ""
+
+#: content/regulation.php:42
+msgctxt "regulation chapter-1 title"
+msgid "Preliminary Provisions, Purpose and Nature of the Program"
+msgstr ""
+
+#: content/regulation.php:44
+msgctxt "regulation clause-1-1 title"
+msgid "Purpose"
+msgstr ""
+
+#: content/regulation.php:45
+msgctxt "regulation clause-1-1 p1"
+msgid "This Regulation governs the relationship program called <strong><em>Atelier Axell</em></strong> (the PROGRAM), established by <strong><em>{company}</em></strong>, a legal entity registered with the CNPJ under no. {document}, headquartered at {address}, {city}, postal code {postal}, intended for architects, interior designers and other qualified specifiers, and sets out the general terms of membership, continued membership, benefits, rights, duties and responsibilities of the members."
+msgstr ""
+
+#: content/regulation.php:48
+msgctxt "regulation clause-1-2 title"
+msgid "Scope and acceptance"
+msgstr ""
+
+#: content/regulation.php:49
+msgctxt "regulation clause-1-2 p1"
+msgid "This Regulation applies to every professional who applies to join the PROGRAM and to every admitted member, and is supplemented by: (i) AXELL's Privacy Policy; (ii) the specific rules of each campaign, award or trip published in the PROGRAM's official channels; and (iii) any policies and materials made available in the PROGRAM's exclusive area. Where this Regulation and the specific rules differ, the following prevail, in this order: the campaign's specific rules, the terms of this Regulation and, lastly, the Privacy Policy."
+msgstr ""
+
+#: content/regulation.php:52
+msgctxt "regulation clause-1-3 title"
+msgid "Definitions"
+msgstr ""
+
+#: content/regulation.php:54
+msgctxt "regulation clause-1-3 item 1"
+msgid "<strong><em>Program / Club:</em></strong> AXELL's relationship ecosystem with architects and designers, including the exclusive area, the exclusive Instagram, events, training, trips, awards, bonuses and editorial publications."
+msgstr ""
+
+#: content/regulation.php:55
+msgctxt "regulation clause-1-3 item 2"
+msgid "<strong><em>Platform / Exclusive Area:</em></strong> the restricted digital environment available once membership is approved, where content, technical materials, the member dashboard and project registration are provided."
+msgstr ""
+
+#: content/regulation.php:56
+msgctxt "regulation clause-1-3 item 3"
+msgid "<strong><em>AXELL Curators:</em></strong> the body responsible for the discretionary assessment of applications, categorizations and editorial publications, and for running the PROGRAM."
+msgstr ""
+
+#: content/regulation.php:57
+msgctxt "regulation clause-1-3 item 4"
+msgid "<strong><em>Specification:</em></strong> the indication, recommendation or detailing of AXELL products by the MEMBER in clients' projects and works."
+msgstr ""
+
+#: content/regulation.php:58
+msgctxt "regulation clause-1-3 item 5"
+msgid "<strong><em>Completed Sale:</em></strong> a sale of an AXELL product actually made, confirmed, delivered and not cancelled, whose specification can be attributed to the MEMBER under the traceability criteria adopted by AXELL."
+msgstr ""
+
+#: content/regulation.php:59
+msgctxt "regulation clause-1-3 item 6"
+msgid "<strong><em>Member Content:</em></strong> any project, sketch, render, drawing, image, photograph, video, audio, text, design statement, technical sheet, testimonial or material that the MEMBER publishes, registers, sends or shares through the PROGRAM or its activities, as set out in {clause:member_content}."
+msgstr ""
+
+#: content/regulation.php:60
+msgctxt "regulation clause-1-3 item 7"
+msgid "<strong><em>Official Channels:</em></strong> the AXELL and Atelier websites, the exclusive Instagram, the newsletter, the PROGRAM's e-mails and the other channels AXELL indicates."
+msgstr ""
+
+#: content/regulation.php:65
+msgctxt "regulation clause-1-4 title"
+msgid "Nature of the Program. No employment or other relationship"
+msgstr ""
+
+#: content/regulation.php:66
+msgctxt "regulation clause-1-4 p1"
+msgid "The PROGRAM is merely a tool for commercial relationship, recognition, benefits and loyalty, and creates no employment, corporate, associative, partnership, agency, commercial representation, service or mandate relationship between AXELL and the MEMBER, under articles 3 and 442 of the Consolidation of Labor Laws and the applicable civil law. Joining the CLUB, receiving benefits, bonuses or awards, or attending events creates no relationship of any kind under any circumstances, nor any right to salary, commission, profit sharing, notice or any labor or social security payment. The MEMBER carries out an autonomous and independent professional activity, under their sole responsibility and direction, and bears the taxes on their activity."
+msgstr ""
+
+#: content/regulation.php:69
+msgctxt "regulation clause-1-5 title"
+msgid "Importance of authorial work"
+msgstr ""
+
+#: content/regulation.php:70
+msgctxt "regulation clause-1-5 p1"
+msgid "The PROGRAM recognizes and values the authorship of the professionals linked to it. Nothing in this Regulation disregards the authorship of the projects and works created by the MEMBER; it only governs the use, publication and remuneration arising from participation in the PROGRAM, as set out in {chapter:intellectual_property}."
+msgstr ""
+
+#: content/regulation.php:75
+msgctxt "regulation chapter-2 title"
+msgid "Eligibility, Registration and Membership"
+msgstr ""
+
+#: content/regulation.php:77
+msgctxt "regulation clause-2-1 title"
+msgid "Eligibility"
+msgstr ""
+
+#: content/regulation.php:78
+msgctxt "regulation clause-2-1 p1"
+msgid "The following may apply to join the CLUB, subject to the requirements of this Regulation: (i) a legally capable adult who is an architect or interior designer with an active and regular professional registration (CAU, CREA, ABD or equivalent), or (ii) a duly incorporated legal entity whose purpose is architecture, design or related activities, represented by its legal representative(s). Membership is individual and non-transferable, even when applied for by a legal entity, in which case the benefits and obligations bind the legal entity and the professional(s) it names, jointly."
+msgstr ""
+
+#: content/regulation.php:81
+msgctxt "regulation clause-2-2 title"
+msgid "Ineligibility"
+msgstr ""
+
+#: content/regulation.php:82
+msgctxt "regulation clause-2-2 p1"
+msgid "The following are not eligible and will be refused, or excluded immediately if identified later: (i) AXELL's direct competitors and their staff; (ii) minors under eighteen or legally incapable persons; (iii) professionals whose professional registration is suspended, revoked or expired at the time of membership; (iv) persons on national or international sanctions, restrictions or compliance lists; (v) persons excluded from the CLUB in the last 24 months; and (vi) persons in judicial or extrajudicial litigation against AXELL, its affiliates, subsidiaries and parent companies."
+msgstr ""
+
+#: content/regulation.php:85
+msgctxt "regulation clause-2-3 title"
+msgid "Application and registration"
+msgstr ""
+
+#: content/regulation.php:86
+msgctxt "regulation clause-2-3 p1"
+msgid "The membership application is made exclusively through the OFFICIAL CHANNELS, by filling in the registration form with complete, current and true information, including: personal and professional data (name, office/studio, professional e-mail, phone, professional registration), CPF or CNPJ (used to issue bonuses and invoices), office address, portfolio and partner stores, as well as express agreement with this Regulation and the Privacy Policy. AXELL may request supporting documents, titles and certificates at any time."
+msgstr ""
+
+#: content/regulation.php:87
+msgctxt "regulation clause-2-3 p2"
+msgid "Sole paragraph. The MEMBER declares, under the penalties of law, that all the information provided is true, complete and current, and undertakes to keep it up to date throughout their membership of the CLUB, being solely responsible for the consequences of incorrect, incomplete or outdated information, including the loss of bonuses, awards and communications ({clause:official_notices})."
+msgstr ""
+
+#: content/regulation.php:90
+msgctxt "regulation clause-2-4 title"
+msgid "Approval by the Curators"
+msgstr ""
+
+#: content/regulation.php:91
+msgctxt "regulation clause-2-4 p1"
+msgid "Membership depends on the prior and exclusive approval of the AXELL CURATORS, who will assess, at their discretion and without review, the applicant's profile, portfolio and fit with the CLUB's positioning. AXELL may refuse any membership application without giving reasons or paying any compensation, and may approve it with conditions or limit or restrict access to certain features. Approval creates no vested right to continued membership or future benefits."
+msgstr ""
+
+#: content/regulation.php:94
+msgctxt "regulation clause-2-5 title"
+msgid "Access and credentials"
+msgstr ""
+
+#: content/regulation.php:96
+msgctxt "regulation clause-2-5 p1"
+msgid "Once approved, the MEMBER will receive a welcome e-mail with instructions to access the PLATFORM. Access credentials are personal, confidential and non-transferable, and may not be shared with third parties, including partners, staff and interns, without AXELL's prior express written authorization. The MEMBER is fully responsible for any use of their account and answers for unauthorized access resulting from their fault."
+msgstr ""
+
+#: content/regulation.php:99
+msgctxt "regulation clause-2-6 title"
+msgid "The MEMBER's rights on joining"
+msgstr ""
+
+#: content/regulation.php:100
+msgctxt "regulation clause-2-6 p1"
+msgid "Membership gives the MEMBER the rights set out in this Regulation and in the PROGRAM's official communications, according to the categorization level reached, including: access to the exclusive area, project registration, materials and technical library, invitations to training, the editorial newsletter, the financial bonus under {chapter:benefits}, participation in experiences and, depending on the categorization, the MEMBER PLAQUE ({chapter:member_plaque})."
+msgstr ""
+
+#: content/regulation.php:104
+msgctxt "regulation chapter-3 contents label"
+msgid "Levels, Categorization and Member Plaque"
+msgstr ""
+
+#: content/regulation.php:105
+msgctxt "regulation chapter-3 title"
+msgid "Member Plaque"
+msgstr ""
+
+#: content/regulation.php:107
+msgctxt "regulation clause-3-3 title"
+msgid "Member Plaque"
+msgstr ""
+
+#: content/regulation.php:108
+msgctxt "regulation clause-3-3 p1"
+msgid "The MEMBER PLAQUE is an institutional benefit granted under the criteria published in the program's official channels, as set out on the CLUB's page and subject to AXELL's availability. The plaque: (i) is a unique piece, engraved with the professional's name and the ATELIER AXELL seal, with an exclusive abstract design created by the AXELL CURATORS, which is why the design, the die and the plaque's project are entirely AXELL's intellectual property; (ii) is not commercially manufactured and may not be resold, donated, assigned, rented, copied, reproduced or transferred to third parties; (iii) may not be used by the MEMBER in a way that suggests a relationship other than the one set out in this Regulation. On leaving, exclusion or the end of the PROGRAM, nothing is owed to the MEMBER for the plaque, and AXELL is not obliged to issue a new copy or a replacement."
+msgstr ""
+
+#: content/regulation.php:111
+msgctxt "regulation clause-3-4 title"
+msgid "Benefits are non-transferable"
+msgstr ""
+
+#: content/regulation.php:112
+msgctxt "regulation clause-3-4 p1"
+msgid "The benefits, achievements, bonuses, awards and rights arising from the CLUB are personal and non-transferable, and may not be assigned, mortgaged, pledged or traded, except under mandatory legal provisions. Bonuses owed to legal entities are paid exclusively to the legal entity holding the registration, against an invoice it issues."
+msgstr ""
+
+#: content/regulation.php:117
+msgctxt "regulation chapter-4 title"
+msgid "Benefits, Financial Bonus, Awards and Trips"
+msgstr ""
+
+#: content/regulation.php:119
+msgctxt "regulation clause-4-1 title"
+msgid "List of benefits"
+msgstr ""
+
+#: content/regulation.php:120
+msgctxt "regulation clause-4-1 p1"
+msgid "The CLUB's benefits include, according to the level and the rules in force: the exclusive area and member dashboard; premium materials (catalogs, CAD blocks, technical manuals and a specification library); priority support and product consulting; early launches with pre-sales and samples; exclusive training and workshops; a highlight in the partner directory; a member plaque; awards (vouchers, gift cards, AXELL products, dining experiences, stays, trips and upgrades, fairs and events); and a financial bonus for specifications that become sales. AXELL may at any time add, replace, suspend or remove benefits, individually or collectively, without this giving rise to any right to compensation ({clause:term_and_changes})."
+msgstr ""
+
+#: content/regulation.php:123
+msgctxt "regulation clause-4-2 title"
+msgid "Financial bonus: eligibility conditions"
+msgstr ""
+
+#: content/regulation.php:124
+msgctxt "regulation clause-4-2 p1"
+msgid "The financial bonus is paid to the MEMBER only when all of the following are met: (i) the SPECIFICATION of an AXELL product by the MEMBER in a client's project; (ii) the COMPLETED SALE of the specified product, under the traceability and attribution rules adopted by AXELL (website, system integrations, partner stores, representatives and sales team); (iii) no cancellation, return or chargeback of the sale; and (iv) the MEMBER's full compliance with this Regulation and the rules of the applicable incentive campaign, including the regularity of their registration and tax status."
+msgstr ""
+
+#: content/regulation.php:125
+msgctxt "regulation clause-4-2 p2"
+msgid "First paragraph. The bonus amount is the percentage or amount in force published by AXELL in the OFFICIAL CHANNELS (base rate: [PERCENTAGE/AMOUNT TO BE DEFINED, under the commercial policy in force]), and may be changed at any time for future transactions, with no retroactive application."
+msgstr ""
+
+#: content/regulation.php:126
+msgctxt "regulation clause-4-2 p3"
+msgid "Second paragraph. No bonus is due for sales between related parties, by AXELL staff, by stores or representatives, demonstration sales, sales with an exceptional discount not provided for in the policy, sales for resale, or sales whose specification cannot be attributed to the MEMBER by objective traceability criteria."
+msgstr ""
+
+#: content/regulation.php:129
+msgctxt "regulation clause-4-3 title"
+msgid "Payment, taxes and invoices"
+msgstr ""
+
+#: content/regulation.php:130
+msgctxt "regulation clause-4-3 p1"
+msgid "The bonus is paid by deposit into an account or by another means defined by AXELL, after the MEMBER issues an invoice, within 30 DAYS of the confirmation of eligibility. AXELL will make the tax, social security and other withholdings and payments required by law, and may require tax documents and information from the MEMBER. Under no circumstances does the bonus payment constitute remuneration, salary or payment for a service, as set out in {clause:nature_of_the_program}."
+msgstr ""
+
+#: content/regulation.php:131
+msgctxt "regulation clause-4-3 p2"
+msgid "Sole paragraph. AXELL may at any time audit the eligibility, traceability and regularity of the transactions that generate bonuses, suspending payments until the review is complete. If an irregularity is found, the bonus will be disallowed and, if already paid, may be claimed back from the MEMBER with the legal charges, without prejudice to the other sanctions of this Regulation."
+msgstr ""
+
+#: content/regulation.php:135
+msgctxt "regulation clause-4-4 title"
+msgid "Awards, draws and campaigns"
+msgstr ""
+
+#: content/regulation.php:136
+msgctxt "regulation clause-4-4 p1"
+msgid "Awards, draws, challenges and incentive campaigns are governed by their own rules published in the OFFICIAL CHANNELS, which form part of this Regulation. In particular: (i) awards and vouchers cannot be converted into cash or transferred, unless expressly stated; (ii) AXELL may replace awards with others of equivalent value, at its discretion, without compensation; (iii) cash or in-kind awards are subject to the applicable tax law, and AXELL may withhold and pay the taxes at source (including income tax, where applicable); (iv) delivery of the award depends on the regularity of the registration and on meeting the conditions of the campaign concerned."
+msgstr ""
+
+#: content/regulation.php:139
+msgctxt "regulation clause-4-5 title"
+msgid "Trips and experiences"
+msgstr ""
+
+#: content/regulation.php:140
+msgctxt "regulation clause-4-5 p1"
+msgid "The PROGRAM's trips, fairs and experiences are benefits granted by selection and under the criteria of the AXELL CURATORS (including, where applicable, their own rules). Participation is personal and non-transferable, unless expressly authorized. The selected MEMBER undertakes to: (i) follow the rules of conduct and the guidance of AXELL and its operators; (ii) bear the cost of documents, visas, vaccines, personal insurance or any legal travel requirements, as well as other expenses not expressly covered; (iii) produce, during the experience, content (stories, videos, records and impressions) that will be assigned to AXELL as set out in {clause:member_content}, this counterpart being an essential condition of the benefit. Failure to produce the content or to follow the rules may result in the reimbursement of the amounts AXELL spent and in the MEMBER's exclusion."
+msgstr ""
+
+#: content/regulation.php:141
+msgctxt "regulation clause-4-5 p2"
+msgid "Sole paragraph. AXELL is not a provider of tourism services and is not responsible for acts of third parties (airlines, hotels, operators), force majeure events or acts of the MEMBER during the experiences, as set out in {clauses:limitation,events_trips}."
+msgstr ""
+
+#: content/regulation.php:144
+msgctxt "regulation clause-4-6 title"
+msgid "Benefits granted as a courtesy"
+msgstr ""
+
+#: content/regulation.php:145
+msgctxt "regulation clause-4-6 p1"
+msgid "All the PROGRAM's benefits, experiences and awards are granted free of charge and as a courtesy, as recognition, creating no acquired rights, future obligations or expectation of continuity. AXELL may change, suspend or end any benefit, or the PROGRAM itself, at any time ({clause:term_and_changes}), honoring only the bonuses already due and payable under {clause:payment}."
+msgstr ""
+
+#: content/regulation.php:150
+msgctxt "regulation chapter-5 title"
+msgid "Intellectual Property and Image Rights"
+msgstr ""
+
+#: content/regulation.php:152
+msgctxt "regulation chapter-5 callout"
+msgid "This Chapter is an essential condition of the PROGRAM. Participation in the CLUB, including the receipt of bonuses and benefits, requires full acceptance of the clauses below, which govern AXELL's use of any content, project and image related to the PROGRAM."
+msgstr ""
+
+#: content/regulation.php:155
+msgctxt "regulation clause-5-1 title"
+msgid "Authorization to use image, voice, name and biographical data"
+msgstr ""
+
+#: content/regulation.php:156
+msgctxt "regulation clause-5-1 p1"
+msgid "The MEMBER authorizes AXELL, its assignees and licensees, free of charge, broadly, definitively and irrevocably, for the longest period allowed by the applicable law and throughout Brazil and abroad, to capture, record, register, reproduce, display, publish and use their image, voice, name, professional name, signature, testimonials, biographical data and works in any Media, formats and channels, current or future — including websites, social networks, printed and digital catalogs, newsletters, the press, institutional materials, audiovisual and advertising — exclusively in connection with the PROGRAM, the AXELL brand and the editorial and institutional purposes described in this Regulation. This authorization is given under article 20 of the Civil Code and article 5, V and X, of the Federal Constitution, and involves no remuneration, payment or additional consideration."
+msgstr ""
+
+#: content/regulation.php:157
+msgctxt "regulation clause-5-1 p2"
+msgid "Sole paragraph. AXELL is not obliged to use, publish or show any image, testimonial or content of the MEMBER, and not using it creates no obligation or compensation."
+msgstr ""
+
+#: content/regulation.php:160
+msgctxt "regulation clause-5-2 title"
+msgid "Member Content: assignment of authors' economic rights"
+msgstr ""
+
+#: content/regulation.php:161
+msgctxt "regulation clause-5-2 p1"
+msgid "All MEMBER CONTENT — that is, every project, sketch, render, drawing, technical sheet, design statement, image, photograph, video, audio, text, technical material, editorial case, testimonial or record that the MEMBER publishes, registers, sends, makes available or shares through the CLUB, the PLATFORM, the exclusive Instagram, events, training, trips, fairs, partner press or any activity linked to the PROGRAM — becomes part of AXELL's editorial collection for the purposes of the PROGRAM from the moment it is made available."
+msgstr ""
+
+#: content/regulation.php:162
+msgctxt "regulation clause-5-2 p2"
+msgid "To that end, the MEMBER assigns and transfers to AXELL, free of charge and without any charge, exclusivity, remuneration, royalty, share or consideration of any kind — expressly waiving the receipt of copyright or royalties for any use — the authors' economic rights and related rights in the MEMBER CONTENT, exclusively, totally, definitively, irrevocably, irreversibly and unretractably, for the whole term of legal protection in force (including any extensions) and throughout Brazil and abroad, under articles 28 to 33 and 49 of Law no. 9,610/1998."
+msgstr ""
+
+#: content/regulation.php:163
+msgctxt "regulation clause-5-2 p3"
+msgid "The assignment includes, for example: the reproduction, publication, editing, adaptation, updating, translation, distribution, communication to the public, display, archiving and use of the MEMBER CONTENT, in whole or in part, in any media, formats, processes and Media, current or future, including, without limitation: the websites and social networks of AXELL and of Atelier Axell, printed and digital catalogs, newsletters, training material, partner press, institutional campaigns, advertising and co-branding actions, always in connection with the PROGRAM and the AXELL brand."
+msgstr ""
+
+#: content/regulation.php:165
+msgctxt "regulation clause-5-2 p4"
+msgid "First paragraph. The assignment above also covers material produced by the MEMBER during the PROGRAM's experiences, trips, fairs and events (including stories, videos and records of impressions), under {clause:trips_and_experiences}, as well as any content produced together with AXELL or with third parties hired by AXELL."
+msgstr ""
+
+#: content/regulation.php:166
+msgctxt "regulation clause-5-2 p5"
+msgid "Second paragraph. Not publishing, editing, cutting, adapting or partly using the MEMBER CONTENT is at AXELL's sole discretion, and AXELL is not obliged to use, keep published or return any materials, except under a mandatory legal obligation."
+msgstr ""
+
+#: content/regulation.php:169
+msgctxt "regulation clause-5-3 title"
+msgid "No royalties or remuneration"
+msgstr ""
+
+#: content/regulation.php:170
+msgctxt "regulation clause-5-3 p1"
+msgid "It is expressly agreed that the use of the MEMBER CONTENT and of the image, voice and name provided for in this Chapter are part of the counterparts and benefits of the PROGRAM, and AXELL is released from any payment, remuneration, copyright, royalty, profit share, separate advertising credit or compensation of any kind, present or future, to the MEMBER, their partners, staff, assignees or successors, except the author credit provided for in {clause:moral_rights}."
+msgstr ""
+
+#: content/regulation.php:173
+msgctxt "regulation clause-5-4 title"
+msgid "Moral rights and credit of authorship"
+msgstr ""
+
+#: content/regulation.php:174
+msgctxt "regulation clause-5-4 p1"
+msgid "In accordance with article 27 of Law no. 9,610/1998, the MEMBER's moral rights as author — notably the right of paternity and the right to have their name linked to the work — remain by law with the author and are inalienable and cannot be waived. Nevertheless: (i) AXELL will make reasonable efforts, whenever technically and commercially appropriate, to credit authorship in publications of the MEMBER CONTENT, and the absence of a credit gives rise to no compensation; and (ii) the MEMBER expressly undertakes not to invoke or assert any moral rights in a way that prevents, limits, restricts, harms or burdens the uses authorized by this Regulation, and authorizes from now on the reasonable editorial adaptations, edits and changes needed to publish and show the MEMBER CONTENT."
+msgstr ""
+
+#: content/regulation.php:175
+msgctxt "regulation clause-5-4 p2"
+msgid "Sole paragraph. The MEMBER acknowledges that crediting authorship in the editorial market comes from good practice and the PROGRAM's institutional recognition, and is not an obligation tied to any consideration."
+msgstr ""
+
+#: content/regulation.php:178
+msgctxt "regulation clause-5-5 title"
+msgid "The MEMBER's representations and warranties about the MEMBER CONTENT"
+msgstr ""
+
+#: content/regulation.php:179
+msgctxt "regulation clause-5-5 p1"
+msgid "By making any MEMBER CONTENT available, the MEMBER represents and warrants that: (i) they are the author, owner or licensee of all the rights needed over the content and over every work, space and project shown in it; (ii) they have the express written authorization of the clients and other right holders to disclose, publish and editorially exploit the projects and works, including the use of images of the spaces and any identifiable data; (iii) the content does not infringe third-party rights, including image rights, intellectual property, trade secrets, confidentiality clauses or the clients' contractual provisions; (iv) the content is not illegal, defamatory, offensive or contrary to professional ethics, ABNT standards or the code of ethics of their profession (CAU/CREA); and (v) they have obtained the necessary authorizations from photographers, videographers and other creators whose works are part of the content."
+msgstr ""
+
+#: content/regulation.php:182
+msgctxt "regulation clause-5-6 title"
+msgid "Warranty regarding third parties and indemnity"
+msgstr ""
+
+#: content/regulation.php:184
+msgctxt "regulation clause-5-6 p1"
+msgid "The MEMBER is solely responsible for the MEMBER CONTENT they make available, and will hold AXELL, its subsidiaries, parent companies, affiliates, directors, officers, staff, assignees and licensees harmless from any claims, lawsuits, proceedings, losses, damages, judgments, fines, costs and fees arising from: (i) any infringement of third-party rights by the MEMBER CONTENT or by their conduct, including copyright, image and industrial property rights; (ii) a breach of confidentiality towards clients; (iii) a breach of the rules of their profession; and (iv) any breach of this Regulation. AXELL may suspend the publication of any content under dispute until the dispute is resolved."
+msgstr ""
+
+#: content/regulation.php:187
+msgctxt "regulation clause-5-7 title"
+msgid "Materials and records produced by AXELL"
+msgstr ""
+
+#: content/regulation.php:188
+msgctxt "regulation clause-5-7 p1"
+msgid "Photographs, videos, footage, recordings and other materials produced by AXELL or by third parties it hires (including the staged photography and the editorial journey described on the CLUB's page, as well as records of events, training and trips) belong exclusively to AXELL, which may use them freely. Where such materials show the MEMBER, the authorization in {clause:authorization_to_use_image} applies. The MEMBER may not reproduce, assign or use such materials outside the authorized purposes, nor claim rights over them."
+msgstr ""
+
+#: content/regulation.php:191
+msgctxt "regulation clause-5-8 title"
+msgid "Survival after leaving"
+msgstr ""
+
+#: content/regulation.php:192
+msgctxt "regulation clause-5-8 p1"
+msgid "The authorizations and assignments of this Chapter are irrevocable and irreversible and survive the end, termination, suspension, leaving or exclusion of the MEMBER, as well as the end of the PROGRAM, for the term of legal protection of the rights assigned. After leaving, the MEMBER: (i) may not demand the removal, withdrawal of or compensation for content already published by AXELL, except under a court order or mandatory legal provision; and (ii) is not entitled to any remuneration, royalty or share for future uses, including uses made after leaving."
+msgstr ""
+
+#: content/regulation.php:197
+msgctxt "regulation chapter-6 title"
+msgid "Use of the Brand, Member Seal and Directory"
+msgstr ""
+
+#: content/regulation.php:199
+msgctxt "regulation clause-6-1 title"
+msgid "Ownership of the trademarks"
+msgstr ""
+
+#: content/regulation.php:200
+msgctxt "regulation clause-6-1 p1"
+msgid "The trademarks, names, logos, slogans, seals, distinctive signs, domains, layouts, visual identity and other industrial and intellectual property assets of AXELL (together, the \"AXELL TRADEMARKS\"), including the \"Atelier Axell\" seal and identity, belong exclusively to AXELL. Nothing in this Regulation grants the MEMBER any right, license or authorization to use the AXELL TRADEMARKS beyond the limits expressly set out in this Chapter, nor any registration with the INPI, assignment or expectation of ownership."
+msgstr ""
+
+#: content/regulation.php:203
+msgctxt "regulation clause-6-2 title"
+msgid "Digital member seal"
+msgstr ""
+
+#: content/regulation.php:204
+msgctxt "regulation clause-6-2 p1"
+msgid "The MEMBER may use the digital member seal (the \"Atelier Axell Seal\") only: (i) in the form and official files provided by AXELL, without changes, adaptations or combinations; (ii) to show their membership of the CLUB on their website, social networks and office materials; (iii) while their membership is active and in good standing; and (iv) without any suggestion that AXELL endorses, sponsors, owns or is responsible for the MEMBER, their services or their work, or that there is a relationship other than the one set out in this Regulation. The use of any seal, mention or element suggesting levels not reached is prohibited. AXELL may revoke the authorization to use the seal at any time, immediately and without compensation."
+msgstr ""
+
+#: content/regulation.php:207
+msgctxt "regulation clause-6-3 title"
+msgid "Specific prohibitions"
+msgstr ""
+
+#: content/regulation.php:208
+msgctxt "regulation clause-6-3 p1"
+msgid "The MEMBER may not, without AXELL's prior express written authorization: (i) use the AXELL TRADEMARKS on products, packaging, façades, vehicles, uniforms, or advertising or commercial materials; (ii) register, with the INPI or other bodies, trademarks, domain names or profiles containing AXELL TRADEMARKS or confusing elements; (iii) create profiles, pages, groups or communities in the name of, or imitating, AXELL or the CLUB; (iv) claim to be AXELL's representative, partner, employee, franchisee, distributor or official spokesperson; (v) give interviews, issue statements or sign contracts on AXELL's behalf; and (vi) use their CLUB membership status in communications with clients in a way that misleads them about AXELL's products, warranties, lead times, prices or commercial policies."
+msgstr ""
+
+#: content/regulation.php:211
+msgctxt "regulation clause-6-4 title"
+msgid "Partner directory"
+msgstr ""
+
+#: content/regulation.php:212
+msgctxt "regulation clause-6-4 p1"
+msgid "The MEMBER's highlight in the public partner directory is a PROGRAM benefit granted by the curators: (i) the MEMBER is responsible for the accuracy and updating of the information and portfolio shown; (ii) AXELL may edit, moderate or remove the highlight, in whole or in part, at any time, including in case of irregular conduct; (iii) the personal data shown will be processed under Clause 9; and (iv) publishing a link to the MEMBER's portfolio does not mean AXELL endorses the MEMBER's work."
+msgstr ""
+
+#: content/regulation.php:217
+msgctxt "regulation chapter-7 title"
+msgid "Member Conduct and Relationship"
+msgstr ""
+
+#: content/regulation.php:219
+msgctxt "regulation clause-7-1 title"
+msgid "General duty of conduct"
+msgstr ""
+
+#: content/regulation.php:220
+msgctxt "regulation clause-7-1 p1"
+msgid "The MEMBER undertakes to behave ethically, professionally and with integrity, consistently with the image of the CLUB and the AXELL brand, both in the PROGRAM's spaces and in their professional and public relationships, including: (i) truthfulness and good faith in all communications; (ii) not spreading false, unfounded or harmful information about AXELL, its products, competitors or CLUB members; (iii) not engaging in unfair competition, disparagement or negative campaigns; and (iv) respecting the laws, regulations and code of ethics of their profession (CAU/CREA)."
+msgstr ""
+
+#: content/regulation.php:223
+msgctxt "regulation clause-7-2 title"
+msgid "Use of the PLATFORM and channels"
+msgstr ""
+
+#: content/regulation.php:224
+msgctxt "regulation clause-7-2 p1"
+msgid "The MEMBER will use the PLATFORM, the exclusive Instagram and the PROGRAM's other channels only for the CLUB's purposes, and is prohibited from: (i) using them for unlawful purposes, parallel business or promoting third parties; (ii) obtaining, collecting or using other members' data, information or contacts without authorization; (iii) attempting unauthorized access to systems, accounts or data; (iv) publishing offensive, discriminatory, defamatory, threatening or illegal content; and (v) any activity that compromises the security, availability or integrity of AXELL's systems. AXELL may moderate, remove or block content and access that breach this Regulation, without prejudice to other sanctions."
+msgstr ""
+
+#: content/regulation.php:227
+msgctxt "regulation clause-7-3 title"
+msgid "Responsible specification"
+msgstr ""
+
+#: content/regulation.php:228
+msgctxt "regulation clause-7-3 p1"
+msgid "The MEMBER will recommend and specify AXELL products with professional responsibility, giving clients correct, complete and technically appropriate information, in line with the official materials and training, and explaining the limits of AXELL's warranties and commercial terms in force. The MEMBER acts as an independent professional and answers to their clients for the conduct of their activity, under {clause:nature_of_the_program}, and AXELL is not responsible for acts, conduct or commitments the MEMBER makes towards third parties."
+msgstr ""
+
+#: content/regulation.php:231
+msgctxt "regulation clause-7-4 title"
+msgid "The MEMBER's communications and content"
+msgstr ""
+
+#: content/regulation.php:232
+msgctxt "regulation clause-7-4 p1"
+msgid "The opinions, content and statements the MEMBER publishes in their own or public spaces do not represent AXELL, and when mentioning the CLUB the MEMBER undertakes to make clear that they are a member of a relationship program, not an AXELL representative, employee or business partner."
+msgstr ""
+
+#: content/regulation.php:235
+msgctxt "regulation clause-7-5 title"
+msgid "Community"
+msgstr ""
+
+#: content/regulation.php:236
+msgctxt "regulation clause-7-5 p1"
+msgid "Constructive participation in the CLUB community is valued, and sharing good practices, experiences and knowledge is encouraged, subject to the confidentiality duties of {chapter:confidentiality} and the provisions of {clause:use_of_the_platform}."
+msgstr ""
+
+#: content/regulation.php:241
+msgctxt "regulation chapter-8 title"
+msgid "Confidentiality"
+msgstr ""
+
+#: content/regulation.php:243
+msgctxt "regulation clause-8-1 title"
+msgid "Confidential information"
+msgstr ""
+
+#: content/regulation.php:244
+msgctxt "regulation clause-8-1 p1"
+msgid "Confidential information includes, without limitation: the PROGRAM's strategies and data; commercial policies and criteria; price lists, prices, terms, discounts and margins; information about launches before their official release date; technical materials and prototypes; data and information of other MEMBERS; sales, specification and traceability data; and any information received within the CLUB that, by its nature or context, is treated as restricted, whether disclosed orally, in writing, digitally or visually."
+msgstr ""
+
+#: content/regulation.php:247
+msgctxt "regulation clause-8-2 title"
+msgid "The MEMBER's obligations"
+msgstr ""
+
+#: content/regulation.php:248
+msgctxt "regulation clause-8-2 p1"
+msgid "The MEMBER undertakes to: (i) keep the CONFIDENTIAL INFORMATION strictly confidential; (ii) use it only for the purposes of the PROGRAM; (iii) not disclose, assign, share or make it available to third parties, including on social networks, in the press or in forums, without AXELL's prior written authorization; (iv) restrict access to the CONFIDENTIAL INFORMATION to the staff who strictly need it, who must be informed of the confidentiality obligations; and (v) safeguard the information in their possession."
+msgstr ""
+
+#: content/regulation.php:249
+msgctxt "regulation clause-8-2 p2"
+msgid "Sole paragraph. In particular, information about EARLY LAUNCHES and pre-sales must remain confidential until the official release date to the market, under penalty of immediate exclusion and liability for losses and damages."
+msgstr ""
+
+#: content/regulation.php:252
+msgctxt "regulation clause-8-3 title"
+msgid "Exceptions"
+msgstr ""
+
+#: content/regulation.php:253
+msgctxt "regulation clause-8-3 p1"
+msgid "The following are not confidential information: (i) information in the public domain, provided it does not result from a breach of confidentiality; (ii) information shown to have been developed independently; (iii) information received from a third party with a legitimate right, without a breach of confidentiality; and (iv) information whose disclosure is required by law, a competent authority or a court order, in which case the MEMBER must inform AXELL in advance, whenever legally possible."
+msgstr ""
+
+#: content/regulation.php:256
+msgctxt "regulation clause-8-4 title"
+msgid "Duration of confidentiality"
+msgstr ""
+
+#: content/regulation.php:257
+msgctxt "regulation clause-8-4 p1"
+msgid "The confidentiality obligations remain in force for as long as the information remains confidential and, in any case, for no less than 5 years from the end of the relationship or, for industrial and trade secrets, for as long as they last, under articles 195 et seq. of Law no. 9,279/1996. On leaving, the MEMBER must return or destroy, as AXELL directs, all materials and copies containing CONFIDENTIAL INFORMATION in their possession."
+msgstr ""
+
+#: content/regulation.php:262
+msgctxt "regulation chapter-9 title"
+msgid "Personal Data Protection (LGPD)"
+msgstr ""
+
+#: content/regulation.php:264
+msgctxt "regulation clause-9-1 title"
+msgid "Controller"
+msgstr ""
+
+#: content/regulation.php:265
+msgctxt "regulation clause-9-1 p1"
+msgid "Under Law no. 13,709/2018 (LGPD), AXELL — {company}, CNPJ no. {document} — acts as the CONTROLLER of the personal data processed within the PROGRAM, and can be contacted through its Operations Department – Diego Faganello – e-mail: diego@axell.com.br, to exercise data subjects' rights and for communications about data processing."
+msgstr ""
+
+#: content/regulation.php:268
+msgctxt "regulation clause-9-2 title"
+msgid "Data processed and purposes"
+msgstr ""
+
+#: content/regulation.php:269
+msgctxt "regulation clause-9-2 p1"
+msgid "AXELL will process the personal data given in the registration and the data generated during the relationship (including professional and contact data, CPF/CNPJ, bank and tax data, participation records, specifications, indicators and content sent) for the following purposes: (i) managing the PROGRAM, the registration, the categorization and the benefits; (ii) tracking and attributing specifications and sales and paying bonuses; (iii) sending institutional, editorial and marketing communications about the PROGRAM and AXELL; (iv) running events, training, trips and awards; (v) organizing, curating and editorially publishing content, as set out in {chapter:intellectual_property}; (vi) complying with legal, regulatory and tax obligations; and (vii) analyses, statistics and improving the PROGRAM."
+msgstr ""
+
+#: content/regulation.php:272
+msgctxt "regulation clause-9-3 title"
+msgid "Legal bases"
+msgstr ""
+
+#: content/regulation.php:273
+msgctxt "regulation clause-9-3 p1"
+msgid "Data will be processed on the grounds, as the case may be, set out in articles 7 and 11 of the LGPD, in particular: (i) compliance with a legal obligation; (ii) performance of a contract or preliminary procedures (membership and the PROGRAM); (iii) the regular exercise of rights in proceedings; and (iv) AXELL's legitimate interest (art. 7, IX, LGPD), for relationship and marketing communications and commercial analyses, subject to the balancing test and the data subjects' legitimate expectations, with the possibility of objecting (opt-out) at any time. Consent will be used for purposes that require it, as set out in the Privacy Policy, and may be freely withdrawn, without affecting the lawfulness of earlier processing."
+msgstr ""
+
+#: content/regulation.php:276
+msgctxt "regulation clause-9-4 title"
+msgid "Data subjects' rights"
+msgstr ""
+
+#: content/regulation.php:277
+msgctxt "regulation clause-9-4 p1"
+msgid "The MEMBER may, at any time and on request: confirm that processing exists; access, correct, update, anonymize, block or delete data; obtain portability; withdraw consent; object to processing; and request information about sharing. Rights are exercised free of charge and answered within the legal deadlines, except where processing is needed to comply with a legal obligation or for the regular exercise of AXELL's rights, including keeping records of past transactions as required by law."
+msgstr ""
+
+#: content/regulation.php:280
+msgctxt "regulation clause-9-5 title"
+msgid "Sharing"
+msgstr ""
+
+#: content/regulation.php:281
+msgctxt "regulation clause-9-5 p1"
+msgid "AXELL may share personal data with: partner stores and representatives (local activation and relationship); system and integration operators (including, for example, the internal databases used for sales traceability); event, travel, technology, audit and accounting service providers; the press and editorial channels, only to the extent and with the authorization set out in {chapter:intellectual_property}; and authorities, when required by law. AXELL does not sell, rent or trade personal data. Sharing will follow compatible purposes and, where needed, contractual data protection instruments."
+msgstr ""
+
+#: content/regulation.php:284
+msgctxt "regulation clause-9-6 title"
+msgid "Security and incidents"
+msgstr ""
+
+#: content/regulation.php:285
+msgctxt "regulation clause-9-6 p1"
+msgid "AXELL adopts appropriate technical and organizational measures to protect personal data against unauthorized access, destruction, loss, alteration and any form of improper processing. In the event of a security incident that may cause relevant risk or harm, AXELL will notify the data subject and the National Data Protection Authority (ANPD), as required by law."
+msgstr ""
+
+#: content/regulation.php:288
+msgctxt "regulation clause-9-7 title"
+msgid "Retention"
+msgstr ""
+
+#: content/regulation.php:289
+msgctxt "regulation clause-9-7 p1"
+msgid "Personal data will be kept for the time needed for the PROGRAM's purposes and for the applicable legal, regulatory and tax periods, including for collection, defense in proceedings and compliance with obligations, and will then be deleted or anonymized, unless keeping it is allowed by law. The processing is described in detail in the Privacy Policy, which forms part of this Regulation."
+msgstr ""
+
+#: content/regulation.php:294
+msgctxt "regulation chapter-10 title"
+msgid "Warranties, Indemnities and Liability"
+msgstr ""
+
+#: content/regulation.php:296
+msgctxt "regulation clause-10-1 title"
+msgid "The MEMBER's representations and warranties"
+msgstr ""
+
+#: content/regulation.php:297
+msgctxt "regulation clause-10-1 p1"
+msgid "The MEMBER represents and warrants that: (i) they have full legal capacity and, if a legal entity, that its representatives have the powers to join and comply with this Regulation; (ii) all the information provided is true and current; (iii) they own, or are duly authorized for, all the MEMBER CONTENT they make available; (iv) their participation does not breach contracts, professional regulations or obligations they have towards third parties, including clients; and (v) they comply with the law applicable to their activity, including the tax and social security regularity of their professional practice."
+msgstr ""
+
+#: content/regulation.php:300
+msgctxt "regulation clause-10-2 title"
+msgid "Indemnity by the MEMBER"
+msgstr ""
+
+#: content/regulation.php:301
+msgctxt "regulation clause-10-2 p1"
+msgid "In addition to {clause:warranty_regarding_third_parties}, the MEMBER will indemnify AXELL, its subsidiaries, parent companies, affiliates, directors, officers, staff, assignees and licensees for any losses, damages, harm, judgments, fines, costs and attorney's fees arising from: (i) a breach of this Regulation; (ii) an infringement of third-party rights; (iii) misuse of the AXELL TRADEMARKS; (iv) disclosure of CONFIDENTIAL INFORMATION; (v) false information provided; and (vi) the MEMBER's conduct towards clients and third parties."
+msgstr ""
+
+#: content/regulation.php:304
+msgctxt "regulation clause-10-3 title"
+msgid "Limitation of AXELL's liability"
+msgstr ""
+
+#: content/regulation.php:305
+msgctxt "regulation clause-10-3 p1"
+msgid "AXELL's liability, in any event, is limited at most to the amount of the bonuses actually due and paid to the MEMBER in the 12 months before the event that caused the damage, and excludes, in any case: (i) lost profits, loss of opportunity, and indirect, consequential or punitive damages; (ii) damages resulting from acts of third parties (stores, representatives, operators, carriers, event and travel providers); (iii) damages resulting from acts of God, force majeure, acts of authority or events beyond its reasonable control; and (iv) damages resulting from unavailability, interruption or temporary failures of the PLATFORM and the digital channels, which AXELL will make efforts to minimize, without this creating an obligation to indemnify."
+msgstr ""
+
+#: content/regulation.php:308
+msgctxt "regulation clause-10-4 title"
+msgid "Third-party content"
+msgstr ""
+
+#: content/regulation.php:309
+msgctxt "regulation clause-10-4 p1"
+msgid "AXELL does not endorse, check or take responsibility for content, opinions, products or services of third parties mentioned in the PROGRAM's channels, and the MEMBER answers, under {clauses:the_member_s_representations_and_warranties_about,warranty_regarding_third_parties,indemnity_by_the_member}, for the content they make available."
+msgstr ""
+
+#: content/regulation.php:312
+msgctxt "regulation clause-10-5 title"
+msgid "Events, trips and experiences"
+msgstr ""
+
+#: content/regulation.php:313
+msgctxt "regulation clause-10-5 p1"
+msgid "The PROGRAM's experiences, events and trips are run with independent providers and operators. AXELL is not responsible for accidents, damages, losses, cancellations or delays caused by third parties or by the MEMBER, nor for force majeure events, and the MEMBER is advised to take out travel and personal insurance. Taking part in physical or leisure activities is the MEMBER's own free choice, and the MEMBER assumes the inherent risks; AXELL is not responsible for damages arising from them, except for intent or direct and proven fault in the organization."
+msgstr ""
+
+#: content/regulation.php:318
+msgctxt "regulation chapter-11 title"
+msgid "Suspension, Exclusion and Leaving"
+msgstr ""
+
+#: content/regulation.php:320
+msgctxt "regulation clause-11-1 title"
+msgid "Grounds for suspension"
+msgstr ""
+
+#: content/regulation.php:321
+msgctxt "regulation clause-11-1 p1"
+msgid "AXELL may suspend, as a precaution, the MEMBER's access to the PLATFORM, the channels and the benefits, for a period to be defined, when: (i) there is evidence of a breach of this Regulation or the law; (ii) a review of the eligibility of bonuses, sales or the registration is under way; (iii) the MEMBER is in default of obligations towards AXELL; (iv) there is a reputational or legal risk for AXELL; or (v) at the MEMBER's own request. The MEMBER will be informed of the suspension, except where prior notice would defeat the review."
+msgstr ""
+
+#: content/regulation.php:324
+msgctxt "regulation clause-11-2 title"
+msgid "Grounds for exclusion"
+msgstr ""
+
+#: content/regulation.php:325
+msgctxt "regulation clause-11-2 p1"
+msgid "The following are grounds for the MEMBER's immediate exclusion, without prejudice to other sanctions and indemnities: (i) providing false or fraudulent information in the registration or in documents; (ii) a breach of Chapters V (intellectual property and image), VI (brand) or VIII (confidentiality); (iii) misuse, sending or publishing content that is unlawful, offensive, discriminatory or infringes third-party rights; (iv) conduct that degrades, disparages or harms the image, reputation or interests of AXELL or the CLUB; (v) unfair competition, improper commercial use of the PROGRAM or irregular recruitment of members and data; (vi) repeated breach of any clause of this Regulation; (vii) a final conviction for a crime against property, honor, public faith or consumer relations; (viii) inclusion in sanctions or compliance restriction lists; (ix) attempted unauthorized access to AXELL's systems; and (x) any other conduct that, in AXELL's reasoned judgment, makes the MEMBER's continued membership of the CLUB incompatible."
+msgstr ""
+
+#: content/regulation.php:328
+msgctxt "regulation clause-11-3 title"
+msgid "Procedure"
+msgstr ""
+
+#: content/regulation.php:329
+msgctxt "regulation clause-11-3 p1"
+msgid "In cases of exclusion, AXELL will inform the MEMBER and give them 10 business days to respond and defend themselves, with the right to be heard, except where the seriousness, the risk or a legal obligation calls for immediate exclusion, and AXELL will assess in good faith whether to keep or reverse the measure. Exclusion does not release the MEMBER from obligations already due and gives rise to no right to compensation or indemnity."
+msgstr ""
+
+#: content/regulation.php:332
+msgctxt "regulation clause-11-4 title"
+msgid "Voluntary leaving"
+msgstr ""
+
+#: content/regulation.php:333
+msgctxt "regulation clause-11-4 p1"
+msgid "The MEMBER may leave the CLUB at any time by written notice to the PROGRAM's contact channel. Leaving: (i) ends the membership and the enjoyment of benefits from the date of leaving; (ii) does not cancel bonuses already due and payable under {clause:payment}, if eligible; and (iii) does not release the MEMBER from the surviving obligations of this Regulation, notably {chapters:intellectual_property,use_of_the_brand,confidentiality,personal_data_protection,warranties}."
+msgstr ""
+
+#: content/regulation.php:336
+msgctxt "regulation clause-11-5 title"
+msgid "Common effects"
+msgstr ""
+
+#: content/regulation.php:338
+msgctxt "regulation clause-11-5 p1"
+msgid "In any case of suspension, exclusion or leaving: (i) access and credentials will be revoked; (ii) the MEMBER will immediately stop using the seal, the AXELL TRADEMARKS and the PROGRAM's materials and will return or destroy the CONFIDENTIAL INFORMATION, as set out in {clause:duration_of_confidentiality}; (iii) the rights to use content, image and intellectual property will remain in force as set out in {chapters:intellectual_property,use_of_the_brand}; and (iv) AXELL will owe nothing beyond payable bonuses already acknowledged in writing."
+msgstr ""
+
+#: content/regulation.php:343
+msgctxt "regulation chapter-12 title"
+msgid "Term, Changes and Notices"
+msgstr ""
+
+#: content/regulation.php:345
+msgctxt "regulation clause-12-1 title"
+msgid "Term and changes"
+msgstr ""
+
+#: content/regulation.php:346
+msgctxt "regulation clause-12-1 p1"
+msgid "Membership of the CLUB is for an indefinite term, while the MEMBER is in good standing, except in cases of suspension, exclusion or leaving. AXELL may change, suspend or end the PROGRAM and this Regulation, in whole or in part, at any time and without the MEMBER's consent, with prior notice through the OFFICIAL CHANNELS, without this giving rise to any right to indemnity, compensation or the keeping of benefits beyond the bonuses already due and payable on the date of the change or end, as set out in {clause:benefits_granted}."
+msgstr ""
+
+#: content/regulation.php:349
+msgctxt "regulation clause-12-2 title"
+msgid "Publication of changes"
+msgstr ""
+
+#: content/regulation.php:350
+msgctxt "regulation clause-12-2 p1"
+msgid "Changes to this Regulation will be published on the CLUB's page and, when relevant, sent by e-mail to the registered address. Continuing to use the CLUB after publication means full acceptance of the version in force. A MEMBER who does not agree with the changes may leave under {clause:voluntary_leaving}, at no cost. Earlier versions of the Regulation cease to have effect on the date the new version is published, except for the effects of surviving clauses already fulfilled under the earlier version."
+msgstr ""
+
+#: content/regulation.php:353
+msgctxt "regulation clause-12-3 title"
+msgid "Official notices and form of notification"
+msgstr ""
+
+#: content/regulation.php:354
+msgctxt "regulation clause-12-3 p1"
+msgid "All of AXELL's official communications to the MEMBER will be made by e-mail to the registered address or through the OFFICIAL CHANNELS, and are deemed received 2 business days after sending. The MEMBER must keep their contact details up to date ({clause:application_and_registration}). The MEMBER's communications to AXELL will be made through the PROGRAM's support channel provided in the OFFICIAL CHANNELS or through the Platform, and are deemed received when confirmed by AXELL. It is expressly recorded that not receiving notices because of outdated details gives rise to no right to any indemnity or extension of deadlines."
+msgstr ""
+
+#: content/regulation.php:359
+msgctxt "regulation chapter-13 title"
+msgid "Final Provisions"
+msgstr ""
+
+#: content/regulation.php:361
+msgctxt "regulation clause-13-1 title"
+msgid "Entire document and precedence"
+msgstr ""
+
+#: content/regulation.php:362
+msgctxt "regulation clause-13-1 p1"
+msgid "This Regulation, together with the Privacy Policy and the specific rules of campaigns and benefits published in the OFFICIAL CHANNELS, is the entire understanding between the parties about the PROGRAM and prevails over any earlier communications, understandings or materials, unless expressly stated otherwise."
+msgstr ""
+
+#: content/regulation.php:365
+msgctxt "regulation clause-13-2 title"
+msgid "Partial invalidity and no waiver"
+msgstr ""
+
+#: content/regulation.php:366
+msgctxt "regulation clause-13-2 p1"
+msgid "If any clause of this Regulation is held void, invalid or unenforceable, it will be deemed reduced to the minimum needed for it to be valid and enforceable, and all the others remain in force, without prejudice to its purpose. AXELL's tolerance, inaction or failure to exercise rights in a given case does not mean a waiver, novation or precedent, and AXELL may exercise those rights at any time."
+msgstr ""
+
+#: content/regulation.php:369
+msgctxt "regulation clause-13-3 title"
+msgid "Taxes and charges"
+msgstr ""
+
+#: content/regulation.php:370
+msgctxt "regulation clause-13-3 p1"
+msgid "The taxes, fees and charges on the PROGRAM, bonuses, awards and benefits will be borne as set out in the applicable law, with AXELL responsible for withholding and paying them as required by law ({clause:payment}) and the MEMBER for the tax regularity of their activity ({clause:the_member_s_representations_and_warranties})."
+msgstr ""
+
+#: content/regulation.php:373
+msgctxt "regulation clause-13-4 title"
+msgid "Express acceptance"
+msgstr ""
+
+#: content/regulation.php:374
+msgctxt "regulation clause-13-4 p1"
+msgid "The membership application and the agreement given in the registration form, under {clause:application_and_registration}, as well as the use of the CLUB, mean full, express and unrestricted acceptance of all the clauses of this Regulation, its Privacy Policy and, where applicable, the specific rules of the campaigns, with no physical signature needed, under articles 107 and 401 to 405 of the Civil Code and the law on electronic signatures. This Regulation has the force of an adhesion contract between the parties. The MEMBER declares that they have read, understood and accepted all the terms freely and knowingly, in particular {chapters:benefits,intellectual_property,confidentiality,personal_data_protection,warranties,suspension}."
+msgstr ""
+
+#: content/regulation.php:377
+msgctxt "regulation clause-13-5 title"
+msgid "Jurisdiction"
+msgstr ""
+
+#: content/regulation.php:378
+msgctxt "regulation clause-13-5 p1"
+msgid "The courts of the District of {city} {state} are chosen to settle any disputes arising from this Regulation, to the exclusion of any other, however privileged it is or may be."
+msgstr ""
+
+#: content/regulation.php:381
+msgctxt "regulation clause-13-6 title"
+msgid "Contact"
+msgstr ""
+
+#: content/regulation.php:382
+msgctxt "regulation clause-13-6 p1"
+msgid "Questions about this Regulation, data processing or the PROGRAM may be sent through the OFFICIAL CHANNELS (<a class=\"email\" href=\"mailto:marketing@axell.com.br\">marketing@axell.com.br</a> · phone: (54) 3242-0100 · Mon. to Fri., 9 a.m. to 5 p.m.) or through the channel indicated in the Privacy Policy."
+msgstr ""
+
+#: content/regulation.php:386
+msgctxt "regulation terms contents label"
+msgid "Terms of Acknowledgment and Agreement"
+msgstr ""
+
+#: content/regulation.php:387
+msgctxt "regulation terms label"
+msgid "Terms"
+msgstr ""
+
+#: content/regulation.php:388
+msgctxt "regulation terms title"
+msgid "TERMS OF ACKNOWLEDGMENT, ACCEPTANCE AND ELECTRONIC MEMBERSHIP"
+msgstr ""
+
+#: content/regulation.php:389
+msgctxt "regulation terms p1"
+msgid "By completing the Club registration form and selecting the option “I have read and accept the terms of the Regulation”, the participant declares, freely, expressly and unequivocally, that:"
+msgstr ""
+
+#: content/regulation.php:391
+msgctxt "regulation terms item 1"
+msgid "The information and data provided in the registration are true, complete and their sole responsibility;"
+msgstr ""
+
+#: content/regulation.php:392
+msgctxt "regulation terms item 2"
+msgid "They had prior access to this Regulation, read it in full, understood its content and expressly agree with all its terms, conditions, rights and obligations;"
+msgstr ""
+
+#: content/regulation.php:393
+msgctxt "regulation terms item 3"
+msgid "They acknowledge that acceptance given electronically, linked to the data provided in their registration, is an express statement of their will and is equivalent, for the applicable legal purposes, to signing this Regulation, with no physical signature needed;"
+msgstr ""
+
+#: content/regulation.php:394
+msgctxt "regulation terms item 4"
+msgid "They acknowledge the legal validity of electronic acceptance, under article 10, § 2, of Provisional Measure no. 2,200-2 of August 24, 2001;"
+msgstr ""
+
+#: content/regulation.php:395
+msgctxt "regulation terms item 5"
+msgid "They undertake to comply in full with the provisions of this Regulation throughout their participation in the Club."
+msgstr ""
+
+#: content/regulation.php:397
+msgctxt "regulation terms p2"
+msgid "Accordingly, completing the registration, together with the electronic confirmation of acceptance, formalizes the participant's agreement with this Regulation, making its provisions binding between the parties, subject to the admission conditions and the law in force."
+msgstr ""
+
+#: content/regulation.php:398
+msgctxt "regulation terms stray"
+msgid "."
+msgstr ""
+
+#: content/regulation.php:399
+msgctxt "regulation terms closing"
+msgid "END"
+msgstr ""
+
+#: content/regulation.php:401
+msgctxt "regulation colophon p1"
+msgid "Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. <span class=\"colophon__end\">Version {version} — {date}</span>"
 msgstr ""
 
 #: includes/class-activator.php:52
@@ -71,7 +1061,7 @@ msgstr ""
 msgid "Member not found."
 msgstr ""
 
-#: includes/class-blocks.php:121
+#: includes/class-blocks.php:126
 #: includes/class-design-tokens.php:243
 #: build/chapters/chapter/index.js:1
 #: includes/blocks/chapters/chapter/index.js:69
@@ -222,12 +1212,12 @@ msgid "Form not found."
 msgstr ""
 
 #. translators: %s: date and time of the submission.
-#: includes/class-form-submission.php:356
+#: includes/class-form-submission.php:361
 #, php-format
 msgid "Form submission %s"
 msgstr ""
 
-#: includes/class-form-submission.php:403
+#: includes/class-form-submission.php:408
 msgid "New form submission"
 msgstr ""
 
@@ -494,7 +1484,7 @@ msgstr[1] ""
 
 #: includes/class-member.php:363
 #: includes/class-member.php:376
-#: includes/class-settings.php:928
+#: includes/class-settings.php:987
 msgid "Member"
 msgstr ""
 
@@ -506,13 +1496,13 @@ msgstr ""
 #: includes/class-member.php:413
 #: includes/class-member.php:414
 #: includes/class-member.php:425
-#: includes/class-settings.php:246
-#: includes/class-settings.php:731
+#: includes/class-settings.php:261
+#: includes/class-settings.php:782
 msgid "Members"
 msgstr ""
 
 #: includes/class-member.php:404
-#: includes/class-settings.php:215
+#: includes/class-settings.php:221
 msgid "Atelier"
 msgstr ""
 
@@ -522,7 +1512,7 @@ msgid "Export"
 msgstr ""
 
 #: includes/class-members-export.php:75
-#: includes/class-settings.php:922
+#: includes/class-settings.php:981
 #: build/admin/members/index.js:175
 #: build/admin/members/index.js:184
 #: build/admin/resellers/index.js:175
@@ -941,7 +1931,7 @@ msgid "First name"
 msgstr ""
 
 #: includes/class-notifications.php:342
-#: includes/class-settings.php:920
+#: includes/class-settings.php:979
 msgid "E-mail"
 msgstr ""
 
@@ -962,7 +1952,7 @@ msgid "The member on Atelier > Members (team e-mail)"
 msgstr ""
 
 #: includes/class-notifications.php:361
-#: includes/class-settings.php:219
+#: includes/class-settings.php:225
 msgid "Atelier name"
 msgstr ""
 
@@ -984,7 +1974,8 @@ msgstr ""
 
 #: includes/class-notifications.php:578
 #: includes/class-places.php:323
-#: includes/class-settings.php:1027
+#: includes/class-settings.php:1086
+#: includes/class-settings.php:1107
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -1002,6 +1993,248 @@ msgstr ""
 
 #: includes/class-places.php:415
 msgid "Address not found."
+msgstr ""
+
+#. translators: name of a placeholder in the regulation text, written between braces: lower case, words joined by _.
+#: includes/class-regulation-fields.php:73
+msgctxt "regulation placeholder"
+msgid "company"
+msgstr ""
+
+#: includes/class-regulation-fields.php:74
+msgctxt "regulation placeholder"
+msgid "document"
+msgstr ""
+
+#: includes/class-regulation-fields.php:75
+msgctxt "regulation placeholder"
+msgid "address"
+msgstr ""
+
+#: includes/class-regulation-fields.php:76
+msgctxt "regulation placeholder"
+msgid "city"
+msgstr ""
+
+#: includes/class-regulation-fields.php:77
+msgctxt "regulation placeholder"
+msgid "state"
+msgstr ""
+
+#: includes/class-regulation-fields.php:78
+msgctxt "regulation placeholder"
+msgid "postal"
+msgstr ""
+
+#: includes/class-regulation-fields.php:79
+msgctxt "regulation placeholder"
+msgid "edition"
+msgstr ""
+
+#: includes/class-regulation-fields.php:80
+msgctxt "regulation placeholder"
+msgid "year"
+msgstr ""
+
+#: includes/class-regulation-fields.php:81
+msgctxt "regulation placeholder"
+msgid "version"
+msgstr ""
+
+#: includes/class-regulation-fields.php:82
+msgctxt "regulation placeholder"
+msgid "date"
+msgstr ""
+
+#: includes/class-regulation-fields.php:83
+msgctxt "regulation placeholder"
+msgid "date_long"
+msgstr ""
+
+#: includes/class-regulation-fields.php:96
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Company"
+msgstr ""
+
+#: includes/class-regulation-fields.php:97
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Document"
+msgstr ""
+
+#: includes/class-regulation-fields.php:98
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Address"
+msgstr ""
+
+#: includes/class-regulation-fields.php:99
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "City"
+msgstr ""
+
+#: includes/class-regulation-fields.php:100
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "State"
+msgstr ""
+
+#: includes/class-regulation-fields.php:101
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Postal code"
+msgstr ""
+
+#: includes/class-regulation-fields.php:102
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Edition"
+msgstr ""
+
+#: includes/class-regulation-fields.php:103
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Version"
+msgstr ""
+
+#: includes/class-regulation-fields.php:104
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Date"
+msgstr ""
+
+#: includes/class-regulation-fields.php:105
+#: build/regulation/index.js:1
+msgctxt "regulation field"
+msgid "Year"
+msgstr ""
+
+#: includes/class-regulation-fields.php:106
+msgctxt "regulation field"
+msgid "Long date"
+msgstr ""
+
+#. translators: date format of the regulation's cover, see https://www.php.net/manual/datetime.format.php
+#: includes/class-regulation-fields.php:189
+msgctxt "regulation long date"
+msgid "F j, Y"
+msgstr ""
+
+#. translators: short date format of the regulation, see https://www.php.net/manual/datetime.format.php
+#: includes/class-regulation-fields.php:192
+msgctxt "regulation short date"
+msgid "m/d/Y"
+msgstr ""
+
+#. translators: before the chapter number (roman) in the regulation, with its space.
+#: includes/class-regulation-markdown.php:47
+#: includes/class-regulation-markup.php:118
+#: includes/class-regulation-pdf.php:190
+#: build/regulation/index.js:1
+msgctxt "regulation label"
+msgid "Chapter "
+msgstr ""
+
+#. translators: before the clause number in the regulation, with its space.
+#: includes/class-regulation-markdown.php:48
+#: includes/class-regulation-markup.php:120
+#: includes/class-regulation-pdf.php:191
+#: build/regulation/index.js:1
+msgctxt "regulation label"
+msgid "Clause "
+msgstr ""
+
+#. translators: between the clause number and its title, with its spaces.
+#: includes/class-regulation-markdown.php:49
+#: includes/class-regulation-markup.php:122
+#: includes/class-regulation-pdf.php:192
+#: build/regulation/index.js:1
+msgctxt "regulation label"
+msgid " — "
+msgstr ""
+
+#. translators: label of the terms in the regulation's contents.
+#: includes/class-regulation-markdown.php:50
+#: includes/class-regulation-markup.php:124
+#: includes/class-regulation-pdf.php:193
+#: build/regulation/index.js:1
+msgctxt "regulation contents label"
+msgid "Terms"
+msgstr ""
+
+#. translators: a reference to a chapter of the regulation; %s: its number (roman).
+#: includes/class-regulation-markup.php:386
+#, php-format
+msgctxt "regulation reference"
+msgid "Chapter %s"
+msgstr ""
+
+#. translators: a reference to chapters of the regulation; %l: their numbers, as a list ("V, VI and VIII").
+#: includes/class-regulation-markup.php:389
+msgctxt "regulation reference"
+msgid "Chapters %l"
+msgstr ""
+
+#. translators: a reference to clauses of the regulation; %l: their numbers, as a list ("5.5, 5.6 and 10.2").
+#: includes/class-regulation-markup.php:392
+msgctxt "regulation reference"
+msgid "Clauses %l"
+msgstr ""
+
+#. translators: a reference to a clause of the regulation; %s: its number ("13.4").
+#: includes/class-regulation-markup.php:395
+#, php-format
+msgctxt "regulation reference"
+msgid "Clause %s"
+msgstr ""
+
+#. translators: name of a cross reference to a clause in the regulation text, as {clause:express_acceptance}; lower case, no spaces.
+#: includes/class-regulation-markup.php:409
+msgctxt "regulation reference kind"
+msgid "clause"
+msgstr ""
+
+#. translators: name of a cross reference to several clauses, as {clauses:a,b}; lower case, no spaces.
+#: includes/class-regulation-markup.php:411
+msgctxt "regulation reference kind"
+msgid "clauses"
+msgstr ""
+
+#. translators: name of a cross reference to a chapter, as {chapter:final_provisions}; lower case, no spaces.
+#: includes/class-regulation-markup.php:413
+msgctxt "regulation reference kind"
+msgid "chapter"
+msgstr ""
+
+#. translators: name of a cross reference to several chapters, as {chapters:a,b}; lower case, no spaces.
+#: includes/class-regulation-markup.php:415
+msgctxt "regulation reference kind"
+msgid "chapters"
+msgstr ""
+
+#: includes/class-regulation-pdf.php:169
+msgctxt "regulation PDF running header"
+msgid "Atelier Axell Club · Regulation"
+msgstr ""
+
+#: includes/class-regulation-pdf.php:298
+msgctxt "regulation PDF title"
+msgid "Atelier Axell regulation"
+msgstr ""
+
+#: includes/class-regulation.php:556
+msgctxt "page slug"
+msgid "regulation"
+msgstr ""
+
+#: includes/class-regulation.php:558
+msgid "Atelier Axell regulation, the relationship program of Axell with architects and designers: membership, levels, benefits, use of content, data protection and the membership terms."
+msgstr ""
+
+#: includes/class-regulation.php:740
+msgid "The regulation PDF could not be made."
 msgstr ""
 
 #: includes/class-resellers-admin.php:109
@@ -1073,388 +2306,419 @@ msgstr ""
 msgid "All countries"
 msgstr ""
 
-#: includes/class-settings.php:117
+#: includes/class-settings.php:123
 msgid "Atelier Page"
 msgstr ""
 
-#: includes/class-settings.php:193
-#: includes/class-settings.php:736
+#: includes/class-settings.php:199
+#: includes/class-settings.php:787
 msgid "Atelier settings"
 msgstr ""
 
-#: includes/class-settings.php:194
+#: includes/class-settings.php:200
 msgid "Settings"
 msgstr ""
 
-#: includes/class-settings.php:228
+#: includes/class-settings.php:234
 msgid "Description"
 msgstr ""
 
-#: includes/class-settings.php:235
+#: includes/class-settings.php:241
 msgid "Page"
 msgstr ""
 
-#: includes/class-settings.php:239
+#: includes/class-settings.php:245
 msgid "Atelier page"
 msgstr ""
 
-#: includes/class-settings.php:250
+#: includes/class-settings.php:254
+msgid "Regulation page"
+msgstr ""
+
+#: includes/class-settings.php:265
 msgid "New members"
 msgstr ""
 
-#: includes/class-settings.php:259
+#: includes/class-settings.php:274
 msgid "Dashboard access"
 msgstr ""
 
-#: includes/class-settings.php:279
+#: includes/class-settings.php:294
 msgid "Google Maps Platform"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:285
+#: includes/class-settings.php:300
 #, php-format
 msgid "Google Maps Platform suggests addresses while the street is typed (Places API New) and fills in the address fields. For more details, visit Google Maps' %1$sUsing API Keys%2$s page."
 msgstr ""
 
-#: includes/class-settings.php:293
+#: includes/class-settings.php:308
 msgid "Address autocomplete"
 msgstr ""
 
-#: includes/class-settings.php:294
+#: includes/class-settings.php:309
 msgid "API key"
 msgstr ""
 
-#: includes/class-settings.php:295
+#: includes/class-settings.php:310
 msgid "Cache"
 msgstr ""
 
-#: includes/class-settings.php:305
+#: includes/class-settings.php:320
 msgid "reCAPTCHA on the forms"
 msgstr ""
 
-#: includes/class-settings.php:306
+#: includes/class-settings.php:321
 msgid "Protection"
 msgstr ""
 
-#: includes/class-settings.php:307
+#: includes/class-settings.php:322
 msgid "Version"
 msgstr ""
 
-#: includes/class-settings.php:308
+#: includes/class-settings.php:323
 msgid "Local sites"
 msgstr ""
 
-#: includes/class-settings.php:326
+#: includes/class-settings.php:341
 msgid "reCAPTCHA v2"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:328
+#: includes/class-settings.php:343
 #, php-format
 msgid "%1$sreCAPTCHA v2%2$s is a free service by Google that protects your website from spam and abuse. It does this while letting your valid users pass through with ease."
 msgstr ""
 
-#: includes/class-settings.php:333
+#: includes/class-settings.php:348
 msgid "reCAPTCHA v3"
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:335
+#: includes/class-settings.php:350
 #, php-format
 msgid "%1$sreCAPTCHA v3%2$s is a free service by Google that protects your website from spam and abuse. It does this while letting your valid users pass through with ease."
 msgstr ""
 
-#: includes/class-settings.php:344
+#: includes/class-settings.php:359
 msgid "Site key"
 msgstr ""
 
-#: includes/class-settings.php:345
+#: includes/class-settings.php:360
 msgid "Secret key"
 msgstr ""
 
-#: includes/class-settings.php:347
+#: includes/class-settings.php:362
 msgid "Score threshold"
 msgstr ""
 
 #. translators: %s: the invalid e-mail addresses.
-#: includes/class-settings.php:461
+#: includes/class-settings.php:480
 #, php-format
 msgid "Left out, not valid e-mail addresses: %s"
 msgstr ""
 
-#: includes/class-settings.php:476
+#: includes/class-settings.php:495
+#: includes/class-settings.php:525
 msgid "— Select —"
 msgstr ""
 
-#: includes/class-settings.php:485
+#: includes/class-settings.php:504
+#: includes/class-settings.php:534
 #: build/admin/resellers/index.js:175
 msgid "Edit"
 msgstr ""
 
-#: includes/class-settings.php:487
+#: includes/class-settings.php:506
+#: includes/class-settings.php:536
 #: build/admin/members/index.js:175
 msgid "View"
 msgstr ""
 
-#: includes/class-settings.php:492
+#: includes/class-settings.php:511
 msgid "The page of the Atelier landing: its slug can change. With a block theme, use the Atelier Axell template on it. Empty, no page is the Atelier page."
 msgstr ""
 
+#: includes/class-settings.php:538
+msgid "PDF"
+msgstr ""
+
+#: includes/class-settings.php:543
+msgid "The page of the Atelier Axell regulation: its blocks are the text of the page, the dialog, the PDF and the Markdown. Empty, there is no regulation."
+msgstr ""
+
 #. translators: %s: the placeholder, {atelier_name}.
-#: includes/class-settings.php:506
+#: includes/class-settings.php:557
 #, php-format
 msgid "Used by the e-mails' %s placeholder and as their header's brand in text."
 msgstr ""
 
-#: includes/class-settings.php:519
+#: includes/class-settings.php:570
 msgid "Below the name in the e-mails' header, when it has no logo."
 msgstr ""
 
-#: includes/class-settings.php:531
+#: includes/class-settings.php:582
 msgid "Create new members as pending"
 msgstr ""
 
-#: includes/class-settings.php:532
+#: includes/class-settings.php:583
 msgid "When on, an application creates a pending member who waits for approval. When off, it creates the member already approved."
 msgstr ""
 
-#: includes/class-settings.php:544
+#: includes/class-settings.php:595
 msgid "Allow members to log in"
 msgstr ""
 
-#: includes/class-settings.php:545
+#: includes/class-settings.php:596
 msgid "Approved members can log in and reset their password. Pending members never can."
 msgstr ""
 
-#: includes/class-settings.php:557
+#: includes/class-settings.php:608
 msgid "Enable reCAPTCHA on the forms"
 msgstr ""
 
-#: includes/class-settings.php:558
+#: includes/class-settings.php:609
 msgid "A submission is only accepted after Google confirms it, with the keys of the version chosen below."
 msgstr ""
 
-#: includes/class-settings.php:568
+#: includes/class-settings.php:619
 msgid "reCAPTCHA v3 (invisible, a score)"
 msgstr ""
 
-#: includes/class-settings.php:569
+#: includes/class-settings.php:620
 msgid "reCAPTCHA v2 (\"I'm not a robot\" box)"
 msgstr ""
 
-#: includes/class-settings.php:586
+#: includes/class-settings.php:637
 msgid "Disable on local sites"
 msgstr ""
 
-#: includes/class-settings.php:587
+#: includes/class-settings.php:638
 msgid "Addresses on localhost, 127.0.0.1, .local and .test, and sites with the \"local\" environment type."
 msgstr ""
 
-#: includes/class-settings.php:599
+#: includes/class-settings.php:650
 msgid "Suggest Google addresses while the street is typed"
 msgstr ""
 
-#: includes/class-settings.php:600
+#: includes/class-settings.php:651
 msgid "On the application form and on the user profile. Choosing an address fills in street, number, neighborhood, state, city and CEP. Needs the API key below, with the Places API (New) enabled."
 msgstr ""
 
 #. translators: 1: Link opening tag, 2: Link closing tag.
-#: includes/class-settings.php:603
+#: includes/class-settings.php:654
 #, php-format
 msgid "Costs: the Google Cloud project needs a billing account with a payment method. Google charges for the suggestions and the addresses looked up beyond the free monthly limit, at the prices on %1$sPlaces API usage and billing%2$s. Set quotas and budget alerts in Google Cloud to cap the cost."
 msgstr ""
 
 #. translators: %d: number of cached answers deleted.
-#: includes/class-settings.php:622
+#: includes/class-settings.php:673
 #, php-format
 msgid "%d cached answer deleted."
 msgid_plural "%d cached answers deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:632
+#: includes/class-settings.php:683
 msgid "Clear address cache"
 msgstr ""
 
 #. translators: %d: number of cached answers.
-#: includes/class-settings.php:636
+#: includes/class-settings.php:687
 #, php-format
 msgid "%d answer cached."
 msgid_plural "%d answers cached."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:638
+#: includes/class-settings.php:689
 msgid "Suggestions and addresses already asked are kept for a day, so the same search is not charged again. They expire on their own."
 msgstr ""
 
-#: includes/class-settings.php:668
+#: includes/class-settings.php:719
 msgid "Score threshold should be a value between 0 and 1, default: 0.5"
 msgstr ""
 
-#: includes/class-settings.php:730
+#: includes/class-settings.php:781
 msgid "General"
 msgstr ""
 
-#: includes/class-settings.php:732
-#: includes/class-settings.php:961
+#: includes/class-settings.php:783
+#: includes/class-settings.php:1020
 msgid "E-mails"
 msgstr ""
 
-#: includes/class-settings.php:733
+#: includes/class-settings.php:784
 msgid "Integrations"
 msgstr ""
 
-#: includes/class-settings.php:737
+#: includes/class-settings.php:788
 msgid "Settings sections"
 msgstr ""
 
-#: includes/class-settings.php:780
+#: includes/class-settings.php:831
 msgid "Create Atelier page"
 msgstr ""
 
-#: includes/class-settings.php:781
+#: includes/class-settings.php:832
 msgid "Creates a page with the Atelier landing content and makes it the Atelier page."
 msgstr ""
 
-#: includes/class-settings.php:803
-msgid "This image is an SVG: Gmail and other e-mail clients do not show SVG. Prefer a PNG."
-msgstr ""
-
-#: includes/class-settings.php:807
-msgid "E-mail header"
-msgstr ""
-
-#: includes/class-settings.php:809
-#: includes/class-settings.php:810
-msgid "Logo"
-msgstr ""
-
-#: includes/class-settings.php:817
-msgid "None: the brand in text"
-msgstr ""
-
-#: includes/class-settings.php:826
-msgid "Use the site's logo"
-msgstr ""
-
-#: includes/class-settings.php:827
-msgid "The theme has no logo (Appearance > Customize > Site Identity)."
-msgstr ""
-
-#: includes/class-settings.php:835
-msgid "Image (by default, the Atelier logo)"
+#: includes/class-settings.php:839
+msgid "Create regulation page"
 msgstr ""
 
 #: includes/class-settings.php:840
+msgid "Creates a page with the Atelier Axell regulation content and makes it the regulation page."
+msgstr ""
+
+#: includes/class-settings.php:862
+msgid "This image is an SVG: Gmail and other e-mail clients do not show SVG. Prefer a PNG."
+msgstr ""
+
+#: includes/class-settings.php:866
+msgid "E-mail header"
+msgstr ""
+
+#: includes/class-settings.php:868
+#: includes/class-settings.php:869
+msgid "Logo"
+msgstr ""
+
+#: includes/class-settings.php:876
+msgid "None: the brand in text"
+msgstr ""
+
+#: includes/class-settings.php:885
+msgid "Use the site's logo"
+msgstr ""
+
+#: includes/class-settings.php:886
+msgid "The theme has no logo (Appearance > Customize > Site Identity)."
+msgstr ""
+
+#: includes/class-settings.php:894
+msgid "Image (by default, the Atelier logo)"
+msgstr ""
+
+#: includes/class-settings.php:899
 msgid "Choose image"
 msgstr ""
 
-#: includes/class-settings.php:842
+#: includes/class-settings.php:901
 msgid "Use the default"
 msgstr ""
 
-#: includes/class-settings.php:852
+#: includes/class-settings.php:911
 msgid "Logo width"
 msgstr ""
 
 #. translators: 1: the logo's width in px, 2: twice that width.
-#: includes/class-settings.php:861
+#: includes/class-settings.php:920
 #, php-format
 msgid "Shown at the top of every e-mail, %1$dpx wide. Use an image %2$dpx wide (twice the size) so it stays sharp on high-resolution screens. A PNG works in every e-mail client."
 msgstr ""
 
-#: includes/class-settings.php:916
+#: includes/class-settings.php:975
 msgid "E-mails sent by the Atelier. Each one is on until turned off; manage one to edit its subject, heading and text."
 msgstr ""
 
-#: includes/class-settings.php:921
+#: includes/class-settings.php:980
 msgid "Recipient"
 msgstr ""
 
-#: includes/class-settings.php:923
+#: includes/class-settings.php:982
 msgid "Actions"
 msgstr ""
 
-#: includes/class-settings.php:936
+#: includes/class-settings.php:995
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-settings.php:936
+#: includes/class-settings.php:995
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-settings.php:937
+#: includes/class-settings.php:996
 msgid "Manage"
 msgstr ""
 
-#: includes/class-settings.php:968
+#: includes/class-settings.php:1027
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/class-settings.php:972
+#: includes/class-settings.php:1031
 msgid "Enable this e-mail"
 msgstr ""
 
-#: includes/class-settings.php:978
+#: includes/class-settings.php:1037
 msgid "Recipients"
 msgstr ""
 
-#: includes/class-settings.php:982
+#: includes/class-settings.php:1041
 msgid "One or more e-mail addresses, separated by commas. Empty, the site's admin e-mail."
 msgstr ""
 
-#: includes/class-settings.php:986
+#: includes/class-settings.php:1045
 #: build/form/form-atelier/index.js:1
 #: build/form/form/index.js:1
 msgid "Subject"
 msgstr ""
 
-#: includes/class-settings.php:986
+#: includes/class-settings.php:1045
 msgid "The line shown in the inbox, before the e-mail is opened. Accepts placeholders."
 msgstr ""
 
-#: includes/class-settings.php:987
+#: includes/class-settings.php:1046
 msgid "E-mail heading"
 msgstr ""
 
-#: includes/class-settings.php:987
+#: includes/class-settings.php:1046
 msgid "The large title at the top of the opened e-mail, below the logo. Accepts placeholders."
 msgstr ""
 
-#: includes/class-settings.php:1001
+#: includes/class-settings.php:1060
 #: build/form/form-input/index.js:1
 #: includes/blocks/form/form-control/index.js:46
 #: includes/blocks/form/form-input/index.js:55
 msgid "Text"
 msgstr ""
 
-#: includes/class-settings.php:1004
+#: includes/class-settings.php:1063
 msgid "Plain text: a blank line starts a paragraph and addresses become links. Sent as an HTML e-mail in the Atelier's colors."
 msgstr ""
 
-#: includes/class-settings.php:1006
+#: includes/class-settings.php:1065
 msgid "Placeholders"
 msgstr ""
 
-#: includes/class-settings.php:1013
+#: includes/class-settings.php:1072
 msgid "Preview"
 msgstr ""
 
-#: includes/class-settings.php:1015
+#: includes/class-settings.php:1074
 msgid "Open the preview"
 msgstr ""
 
-#: includes/class-settings.php:1016
+#: includes/class-settings.php:1075
 msgid "The saved e-mail, with a sample member."
 msgstr ""
 
-#: includes/class-settings.php:1033
+#: includes/class-settings.php:1092
 msgid "Atelier page created."
 msgstr ""
 
-#: includes/class-settings.php:1035
+#: includes/class-settings.php:1094
 msgid "Could not create the Atelier page."
+msgstr ""
+
+#: includes/class-settings.php:1111
+msgid "Regulation page created."
+msgstr ""
+
+#: includes/class-settings.php:1113
+msgid "Could not create the regulation page."
 msgstr ""
 
 #: includes/class-template-loader.php:108
@@ -1471,6 +2735,14 @@ msgstr ""
 
 #: includes/class-template-loader.php:121
 msgid "One styled section of the Atelier landing page on its own: the page content on the design background, without header or footer."
+msgstr ""
+
+#: includes/class-template-loader.php:132
+msgid "Atelier — Regulation"
+msgstr ""
+
+#: includes/class-template-loader.php:133
+msgid "The Atelier regulation as a web document: the regulation header and footer template parts around the page content."
 msgstr ""
 
 #: includes/data/countries.php:15
@@ -3350,6 +4622,53 @@ msgstr ""
 msgid "Inline icon"
 msgstr ""
 
+#: build/page-break/index.js:1
+msgid "Page break"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "regulation view"
+msgid "Cover"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "regulation view"
+msgid "Content"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgid "Fields"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgid "Shown wherever the text uses them."
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "block variation"
+msgid "Regulation cover"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "block variation"
+msgid "Regulation chapter"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "block variation"
+msgid "Regulation clause"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "block variation"
+msgid "Regulation terms"
+msgstr ""
+
+#: build/regulation/index.js:1
+msgctxt "block variation"
+msgid "Regulation colophon"
+msgstr ""
+
 #: build/reveal/index.js:1
 msgid "Whole block"
 msgstr ""
@@ -3629,9 +4948,11 @@ msgstr ""
 #: build/form/form-control-br-revenue-id-legal/block.json
 #: build/form/form-control-br-revenue-id-person/block.json
 #: build/form/form-control-br-revenue-id/block.json
+#: build/regulation/block.json
 #: src/form/form-control-br-revenue-id-legal/block.json
 #: src/form/form-control-br-revenue-id-person/block.json
 #: src/form/form-control-br-revenue-id/block.json
+#: src/regulation/block.json
 msgctxt "block keyword"
 msgid "document"
 msgstr ""
@@ -4084,6 +5405,120 @@ msgstr ""
 #: src/form/form/block.json
 msgctxt "block keyword"
 msgid "contact"
+msgstr ""
+
+#: build/page-break/block.json
+#: src/page-break/block.json
+msgctxt "block title"
+msgid "Page break"
+msgstr ""
+
+#: build/page-break/block.json
+#: src/page-break/block.json
+msgctxt "block description"
+msgid "A page break of the regulation's PDF. The web page ignores it."
+msgstr ""
+
+#: build/page-break/block.json
+#: src/page-break/block.json
+msgctxt "block keyword"
+msgid "page"
+msgstr ""
+
+#: build/page-break/block.json
+#: src/page-break/block.json
+msgctxt "block keyword"
+msgid "break"
+msgstr ""
+
+#: build/page-break/block.json
+#: build/regulation-actions/block.json
+#: src/page-break/block.json
+#: src/regulation-actions/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block title"
+msgid "Regulation actions"
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block description"
+msgid "The regulation page's buttons: open the PDF and close (back to the Atelier page)."
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: build/regulation-colophon/block.json
+#: build/regulation/block.json
+#: src/regulation-actions/block.json
+#: src/regulation-colophon/block.json
+#: src/regulation/block.json
+msgctxt "block keyword"
+msgid "regulation"
+msgstr ""
+
+#: build/regulation-actions/block.json
+#: src/regulation-actions/block.json
+msgctxt "block keyword"
+msgid "close"
+msgstr ""
+
+#: build/regulation-colophon/block.json
+#: src/regulation-colophon/block.json
+msgctxt "block title"
+msgid "Regulation colophon"
+msgstr ""
+
+#: build/regulation-colophon/block.json
+#: src/regulation-colophon/block.json
+msgctxt "block description"
+msgid "The colophon of the regulation (edition, company, version), as written in the regulation page's content. The page shows it here instead of at the end of the document."
+msgstr ""
+
+#: build/regulation-colophon/block.json
+#: src/regulation-colophon/block.json
+msgctxt "block keyword"
+msgid "colophon"
+msgstr ""
+
+#: build/regulation-colophon/block.json
+#: src/regulation-colophon/block.json
+msgctxt "block keyword"
+msgid "footer"
+msgstr ""
+
+#: build/regulation-dialog/block.json
+#: src/regulation-dialog/block.json
+msgctxt "block title"
+msgid "Regulation dialog"
+msgstr ""
+
+#: build/regulation-dialog/block.json
+#: src/regulation-dialog/block.json
+msgctxt "block description"
+msgid "Dialog that shows the Atelier Axell regulation when a regulation link (class aa-regulation-link) is clicked, with links to open it in a new tab or as PDF. Added after the application form on render; not inserted by hand."
+msgstr ""
+
+#: build/regulation/block.json
+#: src/regulation/block.json
+msgctxt "block title"
+msgid "Regulation"
+msgstr ""
+
+#: build/regulation/block.json
+#: src/regulation/block.json
+msgctxt "block description"
+msgid "The Atelier Axell regulation: its cover, contents, chapters, clauses and terms as blocks. The data repeated in the text (company, CNPJ, address, dates, contacts) are fields of this block, written in the text as {name} placeholders."
+msgstr ""
+
+#: build/regulation/block.json
+#: src/regulation/block.json
+msgctxt "block keyword"
+msgid "terms"
 msgstr ""
 
 #: build/sticky-header/block.json

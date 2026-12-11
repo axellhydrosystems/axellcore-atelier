@@ -31,8 +31,10 @@ final class Template_Parts {
 	 * @var array<string,string>
 	 */
 	const PARTS = array(
-		'axellcore-header' => 'content/header-part.html',
-		'axellcore-footer' => 'content/footer-part.html',
+		'axellcore-header'            => 'content/header-part.html',
+		'axellcore-footer'            => 'content/footer-part.html',
+		'axellcore-regulation-header' => 'content/regulation-header-part.html',
+		'axellcore-regulation-footer' => 'content/regulation-footer-part.html',
 	);
 
 	/**

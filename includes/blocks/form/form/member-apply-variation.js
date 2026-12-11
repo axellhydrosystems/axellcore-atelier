@@ -136,7 +136,7 @@
 		] ),
 		[ 'core/group', { className: 'aa-consent' }, [
 			control( 'checkbox', 'regulamento', { required: true } ),
-			label( 'regulamento', 'Li e concordo com o <a href="#">regulamento do Atelier Axell</a> e com o tratamento dos meus dados conforme a Política de Privacidade e a LGPD.', false ),
+			label( 'regulamento', 'Li e concordo com o <a href="/atelier/regulamento/" target="_blank" rel="noopener" class="aa-regulation-link">regulamento do Atelier Axell</a> e com o tratamento dos meus dados conforme a Política de Privacidade e a LGPD.', false ),
 		] ],
 		[ 'axell/form-submission-notification', { type: 'success' }, [
 			[ 'core/paragraph', {}, 'Sua solicitação foi enviada.' ],

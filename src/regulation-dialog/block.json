@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axell/regulation-dialog",
+	"title": "Regulation dialog",
+	"category": "widgets",
+	"description": "Dialog that shows the Atelier Axell regulation when a regulation link (class aa-regulation-link) is clicked, with links to open it in a new tab or as PDF. Added after the application form on render; not inserted by hand.",
+	"textdomain": "axellcore-atelier",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"inserter": false,
+		"interactivity": true
+	},
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.ts",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

@@ -1,0 +1,424 @@
+/*
+ * The regulation as a web document (the page /atelier/regulamento/ and the
+ * landing's dialog): one continuous column as wide as the space it is given,
+ * a compact cover, no page breaks (on screen or printed) and none of the PDF's page
+ * measures. The index is a <details>, closed (Regulation::linear_article()). Loaded after regulation.css (html.doc), in a layer of
+ * its own, so it wins over the PDF's rules without !important.
+ *
+ * .linear            the document root (html on the page, a div in the dialog)
+ * .linear--embedded  in the dialog (the same document, a smaller opening)
+ *
+ * This file belongs to the plugin: bin/sync-regulation.sh does not touch it.
+ */
+@layer linear {
+	/* The landing's fonts: Cormorant Garamond for the text, Inter for labels
+	   (their @font-face come from the landing, or from the page's <style>). */
+	.linear {
+		--f-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+		--f-sans: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
+		--fs-body: 1.25rem;
+		--lh-body: 1.6;
+		--fs-clause: 1.3125rem;
+		--fs-title: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
+		--fs-label: 0.75rem;
+		--fs-callout: 1.1875rem;
+		--body-ls: 0;
+		--body-ws: 0;
+		--clause-ls: 0;
+		--label-tracking: 0.3em;
+		--clause-gap: 2.25rem;
+		--clause-after: 0.5rem;
+		--clause-end: 0;
+		--para-gap: 0.75rem;
+		--measure: none;
+		font-family: var(--f-serif);
+		font-weight: 500;
+	}
+
+	/* Lining figures: clause numbers, dates and CNPJ on the line (on every
+	   element: the font shorthand of regulation.css resets them). */
+	.linear,
+	.linear * {
+		font-variant-numeric: lining-nums;
+	}
+
+	.linear .chapter__title,
+	.linear .clause__title,
+	.linear .terms__title {
+		font-weight: 600;
+	}
+
+	.linear .cover__title {
+		font-weight: 500;
+	}
+
+	/* One column, the whole width available. */
+	.linear .regulation > * {
+		max-width: var(--measure);
+		margin-inline: 0;
+	}
+
+	.linear .pb {
+		display: none;
+	}
+
+	/* Cover: the PDF's cover as the document's opening, without its page (no
+	   full page height, no gradient, no absolute positions): centered, in three
+	   groups (brand, title and lead, edition and issuer) with a short rule
+	   between the last two, on the page's own background. */
+	.linear .regulation > .cover {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.375rem;
+		max-width: var(--measure);
+		height: auto;
+		margin: 0;
+		padding: 1rem 0 3rem;
+		/* Over the block's gradient and white text (inline): those are the
+		   PDF's, shown in the editor's cover view. */
+		background: none !important;
+		text-align: center;
+		color: var(--c-ink) !important;
+	}
+
+	.linear .cover > p,
+	.linear .cover__title {
+		position: static;
+		width: auto;
+		max-width: 46rem;
+		margin: 0;
+		transform: none;
+	}
+
+	.linear .cover__brand,
+	.linear .cover__program,
+	.linear .cover__edition,
+	.linear .cover__version,
+	.linear .cover__company,
+	.linear .cover__address,
+	.linear .cover__city {
+		font: 0.75rem / 1.6 var(--f-sans);
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--c-running);
+	}
+
+	.linear .cover__program {
+		color: var(--c-accent);
+	}
+
+	.linear .cover__title {
+		margin-top: 1.5rem;
+		font: 400 clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem) / 1.1 var(--f-serif);
+		text-wrap: balance;
+	}
+
+	.linear .cover__title::after {
+		content: none;
+	}
+
+	.linear .cover > .cover__lead {
+		margin-top: 1rem;
+		font: italic 1.1875rem / 1.55 var(--f-serif);
+		text-wrap: balance;
+		color: var(--c-callout-ink);
+	}
+
+	/* The short rule between the lead and the edition. */
+	.linear .cover > .cover__edition {
+		margin-top: 1.5rem;
+	}
+
+	.linear .cover__edition::before {
+		content: "";
+		display: block;
+		width: 3rem;
+		height: 1px;
+		margin: 0 auto 1.5rem;
+		background: var(--c-accent, #a8885e);
+	}
+
+	.linear .cover > .cover__version {
+		margin-bottom: 0.75rem;
+	}
+
+	.linear .cover__tracked,
+	.linear .cover__cnpj {
+		letter-spacing: inherit;
+		font: inherit;
+		color: inherit;
+	}
+
+	.linear .cover br {
+		display: none;
+	}
+
+	/* Index: closed at first (a <details> around the title and the list). */
+	.linear .toc,
+	.linear .terms {
+		padding-top: 0;
+	}
+
+	.linear .toc {
+		margin-top: 2rem;
+	}
+
+	.linear--embedded .toc {
+		margin-top: 0;
+	}
+
+	.linear .toc__summary {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		padding: 0.75rem 0;
+		border-block: 1px solid var(--c-band);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.linear .toc__summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.linear .toc__summary .aa-icon {
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--c-accent);
+	}
+
+	.linear .toc__summary .aa-icon:last-child {
+		transition: transform 0.15s;
+	}
+
+	.linear .toc__details[open] > .toc__summary .aa-icon:last-child {
+		transform: rotate(180deg);
+	}
+
+	.linear .toc__summary:focus {
+		outline: none;
+	}
+
+	.linear .toc__summary:focus-visible {
+		outline: 2px solid var(--c-accent);
+		outline-offset: 2px;
+	}
+
+	.linear .toc__title {
+		padding-top: 0;
+		font-size: 0.875rem;
+		letter-spacing: 0.3em;
+		color: var(--c-accent);
+	}
+
+	.linear .toc__list {
+		margin-top: 0.5rem;
+		text-align: center;
+	}
+
+	/* Each entry as wide as its text, so the rule under it is too. */
+	.linear .toc__list li {
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+		padding: 0.4rem 0;
+		padding-right: 0;
+		border-bottom: 1px solid var(--c-band);
+		line-height: 1.5;
+	}
+
+	.linear .toc__list .toc__item--terms {
+		padding-top: 0.4rem;
+		border-bottom: 0;
+	}
+
+	.linear .toc__list li::before {
+		font-size: 0.75rem;
+	}
+
+	.linear .toc__list a {
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+	}
+
+	.linear .toc__list a:hover,
+	.linear .toc__list a:focus-visible {
+		text-decoration-color: currentColor;
+	}
+
+	.linear .callout,
+	.linear .toc .callout {
+		margin-top: 1.5rem;
+		padding: 0.875rem 1.25rem;
+		line-height: 1.6;
+	}
+
+	.linear .toc .callout {
+		margin-bottom: 0;
+	}
+
+	/* Chapters and clauses in the flow of the text. */
+	.linear .regulation > .chapter {
+		margin-top: 3rem;
+		scroll-margin-top: 1.5rem;
+	}
+
+	.linear .chapter__label {
+		padding-top: 0;
+	}
+
+	.linear .chapter__title {
+		margin-top: 0.5rem;
+		padding-bottom: 0;
+		border-bottom: 0;
+		line-height: 1.2;
+	}
+
+	.linear .chapter__title + .clause {
+		margin-top: 1.25rem;
+	}
+
+	.linear .callout + .clause {
+		margin-top: var(--clause-gap);
+	}
+
+	.linear .clause__title {
+		line-height: 1.45;
+	}
+
+	.linear .defs {
+		margin-top: 1rem;
+	}
+
+	.linear .defs li + li {
+		margin-top: 0.5rem;
+	}
+
+	/* Term of acceptance and the end. */
+	.linear .regulation > .terms {
+		margin-top: 3rem;
+		scroll-margin-top: 1.5rem;
+	}
+
+	.linear .terms__label {
+		padding-top: 0;
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.linear .terms__title {
+		margin-top: 1rem;
+		line-height: 1.45;
+	}
+
+	.linear .terms > p:not([class]),
+	.linear .terms__items,
+	.linear .terms__stray {
+		margin: 1rem 0 0;
+		font-size: var(--fs-body);
+		line-height: var(--lh-body);
+		letter-spacing: 0;
+	}
+
+	.linear .terms__items li + li {
+		margin-top: 0.75rem;
+	}
+
+	.linear .closing {
+		margin-top: 3rem;
+		font-size: 0.875rem;
+		letter-spacing: 0.3em;
+		text-align: center;
+	}
+
+	.linear .colophon {
+		margin: 1.5rem 0 0;
+		padding: 1.5rem 0 0;
+		border-top: 1px solid var(--c-band);
+		font-size: 0.875rem;
+		line-height: 1.6;
+		text-align: center;
+		color: var(--c-callout-ink);
+	}
+
+	.linear .colophon__end {
+		display: inline;
+		margin-right: 0;
+	}
+
+	/* The PDF's layout quirks (regulation.css, layer pages) are not part of
+	   the text: indents, a shorter measure, a title pushed by a space, a
+	   pasted passage in another size. The text itself stays as printed. */
+	.linear #clause-1-1,
+	.linear #clause-1-2,
+	.linear #clause-1-3 {
+		--indent: 0;
+	}
+
+	.linear #clause-1-1 p,
+	.linear #clause-1-2 p,
+	.linear #clause-1-3 .defs {
+		padding-right: 0;
+	}
+
+	.linear #chapter-3-title {
+		text-indent: 0;
+	}
+
+	.linear .pasted,
+	.linear .pasted__cnpj {
+		display: inline;
+		margin: 0;
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	/* Printed, the web document flows too: no cover page, no forced breaks. */
+	@media print {
+		.linear main,
+		.linear .doc__main {
+			page: auto;
+		}
+
+		.linear .cover {
+			height: auto;
+		}
+
+		.linear .cover,
+		.linear .toc,
+		.linear .terms {
+			break-before: auto;
+			break-after: auto;
+		}
+	}
+
+	@media screen and (width < 49.625rem) {
+		.linear #clause-1-1 p,
+		.linear #clause-1-2 p {
+			margin-top: 0;
+		}
+
+		.linear #clause-1-1 p + p,
+		.linear #clause-1-2 p + p {
+			margin-top: var(--para-gap);
+		}
+
+		.linear .colophon {
+			margin-top: 1.5rem;
+		}
+
+		.linear main,
+		.linear .doc__main {
+			padding-inline: 0;
+		}
+
+		.linear .regulation > .cover {
+			margin-inline: 0;
+		}
+	}
+}

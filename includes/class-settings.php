@@ -71,6 +71,11 @@ final class Settings {
 	const CREATE_ACTION = 'axellcore_atelier_create_page';
 
 	/**
+	 * The admin-post action of "Create regulation page".
+	 */
+	const CREATE_REGULATION_ACTION = 'axellcore_atelier_create_regulation_page';
+
+	/**
 	 * Singleton instance.
 	 *
 	 * @var Settings|null
@@ -101,6 +106,7 @@ final class Settings {
 		add_action( 'admin_menu', array( $this, 'register_page' ), 30 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_post_' . self::CREATE_ACTION, array( $this, 'handle_create_page' ) );
+		add_action( 'admin_post_' . self::CREATE_REGULATION_ACTION, array( $this, 'handle_create_regulation_page' ) );
 		add_filter( 'display_post_states', array( $this, 'post_state' ), 10, 2 );
 	}
 
@@ -243,6 +249,15 @@ final class Settings {
 			array( 'label_for' => self::OPTION . '-page_id' )
 		);
 
+		add_settings_field(
+			'regulation_page_id',
+			__( 'Regulation page', 'axellcore-atelier' ),
+			array( $this, 'render_regulation_page_id' ),
+			self::PAGE . '-general',
+			'page',
+			array( 'label_for' => self::OPTION . '-regulation_page_id' )
+		);
+
 		add_settings_section( 'members', __( 'Members', 'axellcore-atelier' ), '__return_false', self::PAGE . '-members' );
 
 		add_settings_field(
@@ -382,6 +397,10 @@ final class Settings {
 			$page_id           = absint( $input['page_id'] );
 			$values['page_id'] = $page_id && 'page' === get_post_type( $page_id ) ? $page_id : 0;
 		}
+		// Not stored here: the regulation page is the page with its meta.
+		if ( array_key_exists( 'regulation_page_id', $input ) && is_scalar( $input['regulation_page_id'] ) ) {
+			Regulation::set_page( absint( $input['regulation_page_id'] ) );
+		}
 		foreach ( array_keys( Notifications::EMAILS ) as $email ) {
 			$key = Notifications::setting( $email, 'enabled' );
 			if ( array_key_exists( $key, $input ) ) {
@@ -490,6 +509,38 @@ final class Settings {
 		printf(
 			'<p class="description">%s</p>',
 			esc_html__( 'The page of the Atelier landing: its slug can change. With a block theme, use the Atelier Axell template on it. Empty, no page is the Atelier page.', 'axellcore-atelier' )
+		);
+	}
+
+	/**
+	 * The regulation page: the page with the regulation's meta.
+	 */
+	public function render_regulation_page_id() {
+		$page = Regulation::page();
+		wp_dropdown_pages(
+			array(
+				'name'              => esc_attr( self::OPTION ) . '[regulation_page_id]',
+				'id'                => esc_attr( self::OPTION ) . '-regulation_page_id',
+				'selected'          => $page ? (int) $page->ID : 0,
+				'show_option_none'  => esc_html__( '— Select —', 'axellcore-atelier' ),
+				'option_none_value' => '0',
+				'post_status'       => array( 'publish', 'draft', 'private' ),
+			)
+		);
+		if ( $page ) {
+			printf(
+				' <a href="%1$s">%2$s</a> | <a href="%3$s">%4$s</a> | <a href="%5$s">%6$s</a>',
+				esc_url( (string) get_edit_post_link( $page ) ),
+				esc_html__( 'Edit', 'axellcore-atelier' ),
+				esc_url( (string) get_permalink( $page ) ),
+				esc_html__( 'View', 'axellcore-atelier' ),
+				esc_url( Regulation::pdf_url() ),
+				esc_html__( 'PDF', 'axellcore-atelier' )
+			);
+		}
+		printf(
+			'<p class="description">%s</p>',
+			esc_html__( 'The page of the Atelier Axell regulation: its blocks are the text of the page, the dialog, the PDF and the Markdown. Empty, there is no regulation.', 'axellcore-atelier' )
 		);
 	}
 
@@ -779,6 +830,14 @@ final class Settings {
 			wp_nonce_field( self::CREATE_ACTION );
 			submit_button( __( 'Create Atelier page', 'axellcore-atelier' ), 'secondary', 'submit', false );
 			printf( '<p class="description">%s</p></form>', esc_html__( 'Creates a page with the Atelier landing content and makes it the Atelier page.', 'axellcore-atelier' ) );
+			printf(
+				'<form method="post" action="%1$s"><input type="hidden" name="action" value="%2$s">',
+				esc_url( admin_url( 'admin-post.php' ) ),
+				esc_attr( self::CREATE_REGULATION_ACTION )
+			);
+			wp_nonce_field( self::CREATE_REGULATION_ACTION );
+			submit_button( __( 'Create regulation page', 'axellcore-atelier' ), 'secondary', 'submit', false );
+			printf( '<p class="description">%s</p></form>', esc_html__( 'Creates a page with the Atelier Axell regulation content and makes it the regulation page.', 'axellcore-atelier' ) );
 		}
 		echo '</div>';
 	}
@@ -1033,6 +1092,25 @@ final class Settings {
 			add_settings_error( self::OPTION, 'created', __( 'Atelier page created.', 'axellcore-atelier' ), 'success' );
 		} else {
 			add_settings_error( self::OPTION, 'not-created', __( 'Could not create the Atelier page.', 'axellcore-atelier' ) );
+		}
+		set_transient( 'settings_errors', get_settings_errors(), 30 );
+		wp_safe_redirect( add_query_arg( 'settings-updated', 'true', self::url( 'general' ) ) );
+		exit;
+	}
+
+	/**
+	 * "Create regulation page": a new page with the regulation's default
+	 * content, made the regulation page, then back to the settings.
+	 */
+	public function handle_create_regulation_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
+		}
+		check_admin_referer( self::CREATE_REGULATION_ACTION );
+		if ( Regulation::create_page() ) {
+			add_settings_error( self::OPTION, 'regulation-created', __( 'Regulation page created.', 'axellcore-atelier' ), 'success' );
+		} else {
+			add_settings_error( self::OPTION, 'regulation-not-created', __( 'Could not create the regulation page.', 'axellcore-atelier' ) );
 		}
 		set_transient( 'settings_errors', get_settings_errors(), 30 );
 		wp_safe_redirect( add_query_arg( 'settings-updated', 'true', self::url( 'general' ) ) );

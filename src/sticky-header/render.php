@@ -16,14 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes(
+$axellcore_atelier_wrapper_attributes = get_block_wrapper_attributes(
 	array(
 		'data-wp-interactive'        => 'axell/sticky-header',
 		'data-wp-context'            => '{"scrolled":false}',
 		'data-wp-init'               => 'actions.onScroll',
 		'data-wp-class--is-scrolled' => 'context.scrolled',
-		'data-wp-on-window--scroll' => 'actions.onScroll',
+		'data-wp-on-window--scroll'  => 'actions.onScroll',
 	)
 );
 
-printf( '<header %1$s>%2$s</header>', $wrapper_attributes, $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $content is rendered block HTML.
+printf( '<header %1$s>%2$s</header>', $axellcore_atelier_wrapper_attributes, $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $content is rendered block HTML.

@@ -1,0 +1,758 @@
+/*
+ * Atelier Axell regulation
+ *
+ * One stylesheet for the 24 pages (the paginated book), the single
+ * document and print. Sizes in px: the target is the geometry of the
+ * A4 PDF at 96 dpi (1pt = 4/3 px).
+ *
+ * Layers:
+ *   tokens      colors, fonts, sizes, geometry
+ *   base        reset, local fonts, text rendering
+ *   page        A4 page: running header, band, number
+ *   components  chapter, clause, lists, callout, contents, cover, terms
+ *   pages       the minimum per page
+ *   screen      reading on screen outside the A4 page
+ *   print       A4 print
+ *
+ * Numbering by CSS counters (never written in the HTML):
+ *   chapter  "CHAPTER I…XIII"
+ *   clause   "Clause N.N — "
+ *   pg       page number
+ *
+ * Text: the font's kerning on (the PDF, printed by Safari, uses kerning),
+ * ligatures off; letter-spacing and word-spacing per component make up
+ * for Safari's glyph advances (tools/linecheck.py in the source project).
+ * In the single document the counters start at .regulation; on a
+ * standalone page they start at .page with the values the paginator works out.
+ */
+@layer tokens, base, page, components, pages, screen, print;
+
+@layer tokens {
+	:root,
+	:host {
+		/* Colors of the PDF (default, no minimum contrast) */
+		--c-ink: #151515;
+		--c-running: #999;
+		--c-page-number: #777;
+		--c-accent: #a8885e;
+		--c-rule: #a8885e;
+		--c-band: rgb(0 0 0 / 0.0784);
+		--c-paper: #fff;
+		--c-callout-ink: #5e5e5e;
+		--c-link: #00f;
+
+		/* Fonts: the system ones (the same outlines as the PDF); Tinos/Arimo as fallback */
+		--f-serif: "Times New Roman", Tinos, Times, serif;
+		--f-sans: Arial, Arimo, Helvetica, sans-serif;
+
+		/* Sizes (pt of the PDF × 4/3) */
+		--fs-body: 14.08px;
+		--fs-clause: 14.72px;
+		--fs-title: 25.28px;
+		--fs-label: 10.56px;
+		--fs-running: 9.92px;
+		--fs-page-number: 12.16px;
+		--fs-callout: 12.8px;
+
+		/* Line height and spacing of the body */
+		--lh-body: 21.6px;
+		--body-ls: -0.032px;
+		--body-ws: -0.06px;
+		--clause-ls: -0.06px;
+		--title-ls: 0;
+		--label-tracking: 0.445em;
+		--running-tracking: 0.33em;
+
+		/* Geometry of the A4 page */
+		--page-w: 793.28px;
+		--page-h: 1122.56px;
+		--col-x: 75.64px;
+		--col-w: 642px;
+		--band-y: 1104.6px;
+		--content-y: 90.4px;
+		--indent: 0px;
+
+		/* Vertical rhythm (measured in the PDF, baseline to baseline) */
+		--clause-gap: 23px;      /* above the clause title */
+		--clause-after: 9.6px;   /* clause title → text */
+		--clause-end: 1.1px;     /* end of the clause */
+		--para-gap: 5.2px;       /* between paragraphs and items */
+	}
+
+	/* High contrast: <html class="hicontrast"> swaps the colors for ≥ 4.5:1 versions.
+	   !important because the standalone pages set the PDF's colors in the style of .page. */
+	.hicontrast {
+		--c-running: #6b6b6b !important;
+		--c-page-number: #636363 !important;
+		--c-accent: #7f6339 !important;
+		--c-link: #00e !important;
+	}
+}
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html,
+	body,
+	:host {
+		margin: 0;
+		padding: 0;
+		background: var(--c-paper);
+	}
+
+	body,
+	:host {
+		color: var(--c-ink);
+		font-family: var(--f-serif);
+		-webkit-font-smoothing: antialiased;
+		font-kerning: normal;
+		font-variant-ligatures: none;
+	}
+
+	h1,
+	h2,
+	h3,
+	p,
+	ul,
+	ol {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+@layer components {
+	.regulation {
+		counter-reset: chapter clause;
+	}
+
+	/* Chapter */
+	.chapter:not([data-cont]) {
+		counter-increment: chapter;
+		counter-set: clause var(--clause-from, 0);
+	}
+
+	.chapter__label {
+		padding-top: 3.52px;
+		font: var(--fs-label) / 1 var(--f-sans);
+		letter-spacing: var(--label-tracking);
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+
+	.chapter__label::before {
+		content: var(--label-chapter, "Chapter ") counter(chapter, upper-roman);
+	}
+
+	.chapter__title {
+		margin-top: 16.25px;
+		padding-bottom: 18.47px;
+		border-bottom: 1px solid var(--c-rule);
+		font: 700 var(--fs-title) / 1.15 var(--f-serif);
+		letter-spacing: var(--title-ls);
+	}
+
+	/* Clause */
+	.clause:not([data-cont]) {
+		counter-increment: clause;
+	}
+
+	.clause {
+		margin-top: var(--clause-gap);
+		padding-bottom: var(--clause-end);
+		padding-left: var(--indent);
+	}
+
+	/* The part continued from the previous page starts at the top, with no margin */
+	[data-cont] {
+		margin-top: 0;
+	}
+
+	.chapter__title + .clause {
+		margin-top: 24.1px;
+	}
+
+	.clause__title {
+		font: 700 var(--fs-clause) / var(--lh-body) var(--f-serif);
+		letter-spacing: var(--clause-ls);
+		margin-bottom: var(--clause-after);
+	}
+
+	.clause__title::before {
+		content: var(--label-clause, "Clause ") counter(chapter) "." counter(clause) var(--label-clause-sep, " — ");
+	}
+
+	.clause p,
+	.defs {
+		font-size: var(--fs-body);
+		line-height: var(--lh-body);
+		letter-spacing: var(--body-ls);
+		word-spacing: var(--body-ws);
+	}
+
+	.clause p + p {
+		margin-top: var(--para-gap);
+	}
+
+	/* Definitions list (Clause 1.3) */
+	.defs {
+		margin-top: 31.3px;
+		list-style: none;
+	}
+
+	.defs li {
+		position: relative;
+		padding-left: 38.26px;
+	}
+
+	.defs li + li {
+		margin-top: 5.5px;
+	}
+
+	.defs li::before {
+		content: "•";
+		position: absolute;
+		left: 15.53px;
+		color: var(--c-accent);
+	}
+
+	/* Callout (opening of Chapter V, contents) */
+	/* The bar, background, color and italic are the block's attributes. */
+	.callout {
+		margin-top: 15px;
+		padding: 8.3px 16px 7.3px 13.16px;
+		font-size: var(--fs-callout);
+		line-height: 19.8px;
+		font-family: var(--f-serif);
+		letter-spacing: 0.02px;
+	}
+
+	.callout + .clause {
+		margin-top: 24.1px;
+	}
+
+	/* Cover */
+	/* The gradient and the white text are the block's attributes. */
+	.cover {
+		position: relative;
+		height: var(--page-h);
+		text-align: center;
+	}
+
+	.cover > p,
+	.cover__title {
+		position: absolute;
+		left: 0;
+		width: 100%;
+	}
+
+	.cover__brand {
+		top: 114.72px;
+		font: 12.16px / 1 var(--f-sans);
+		letter-spacing: 0.5325em;
+		text-transform: uppercase;
+		color: #c8b18b;
+	}
+
+	.cover__program {
+		top: 135.09px;
+		font: 17.28px / 1 var(--f-sans);
+		letter-spacing: 0.76em;
+		text-transform: uppercase;
+		color: #cfc6b4;
+	}
+
+	.cover__title {
+		top: 377.84px;
+		font: 400 58.56px / 66.13px var(--f-serif);
+	}
+
+	.cover__title::after {
+		content: "";
+		position: absolute;
+		top: 237.16px;
+		left: 348px;
+		width: 98px;
+		height: 2px;
+		background: var(--c-accent);
+	}
+
+	.cover__lead {
+		top: 653.77px;
+		font: italic 16.64px / 24.93px var(--f-serif);
+		color: #d7d0be;
+	}
+
+	.cover__edition,
+	.cover__version,
+	.cover__company,
+	.cover__address,
+	.cover__city {
+		font: 11.2px / 1 var(--f-sans);
+		text-transform: uppercase;
+		color: #a89f8b;
+	}
+
+	.cover__edition {
+		top: 917.73px;
+		letter-spacing: 0.17em;
+		text-transform: uppercase;
+	}
+
+	.cover__version {
+		top: 941.73px;
+	}
+
+	.cover__company {
+		top: 954.93px;
+	}
+
+	.cover__address {
+		top: 980.13px;
+	}
+
+	.cover__city {
+		top: 1013.73px;
+	}
+
+	.cover__tracked {
+		letter-spacing: 0.17em;
+	}
+
+	.cover__cnpj {
+		font: 10.56px / 0 Helvetica, var(--f-sans);
+		color: #948a54;
+	}
+
+	/* Contents */
+	.toc__title {
+		padding-top: 13.45px;
+		font: 400 26.56px / 1 var(--f-sans);
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+	}
+
+	.toc__list {
+		margin-top: 45.2px;
+		list-style: none;
+		counter-reset: toc;
+	}
+
+	.toc__list li {
+		position: relative;
+		padding: 2.56px 0 0 1.25px;
+		border-bottom: 1px dotted #c9c4ba;
+		font-size: var(--fs-body);
+		line-height: 32.4px;
+		counter-increment: toc;
+	}
+
+	.toc__list li::before {
+		content: var(--label-chapter, "Chapter ") counter(toc, upper-roman);
+		font: 12.16px var(--f-sans);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+
+	.toc__list .toc__item--terms {
+		padding-top: 3.71px;
+		border-bottom: 1px solid #dad7d1;
+		counter-increment: none;
+	}
+
+	.toc__list .toc__item--terms::before {
+		content: var(--label-terms, "Terms");
+	}
+
+	.toc__list li::after {
+		content: attr(data-page);
+		position: absolute;
+		top: 1.5px;
+		right: -2.4px;
+		font: 12.8px / 32.4px var(--f-sans);
+		color: var(--c-callout-ink);
+	}
+
+	.toc__list a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.toc__list a::before {
+		content: " — ";
+	}
+
+	.toc .callout {
+		margin-top: 9.27px;
+		padding-top: 8.53px;
+		padding-bottom: 9.5px;
+		line-height: 19.33px;
+	}
+
+	/* Terms of acknowledgment */
+	.terms__label {
+		padding-top: 3.52px;
+		padding-bottom: 19px;
+		border-bottom: 1px solid var(--c-rule);
+		font: var(--fs-label) / 1 var(--f-sans);
+		letter-spacing: var(--label-tracking);
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+
+	.terms__title {
+		margin-top: -1px;
+		font: 700 var(--fs-clause) / var(--lh-body) var(--f-serif);
+		color: #000;
+	}
+
+	.terms > p:not([class]),
+	.terms__items {
+		margin: 18px -4px 0 -9.4px;
+		font-size: 16px;
+		line-height: 18.7px;
+		letter-spacing: -0.035px;
+		color: #000;
+	}
+
+	.terms .terms__title + p {
+		margin-top: 15.2px;
+	}
+
+	.terms__items {
+		list-style: none;
+		counter-reset: item;
+	}
+
+	.terms__items li {
+		counter-increment: item;
+	}
+
+	.terms__items li + li {
+		margin-top: 18px;
+	}
+
+	.terms__items li::before {
+		content: counter(item, upper-roman) " – ";
+	}
+
+	.terms__stray {
+		margin-top: 15.62px;
+		font-size: var(--fs-body);
+		line-height: var(--lh-body);
+	}
+
+	.closing {
+		margin-top: 253.4px;
+		font-size: 13.44px;
+		text-align: center;
+		color: #000;
+	}
+
+	.colophon {
+		margin-top: 71.5px;
+		padding-left: 22.4px;
+		font: italic 12.16px / 19.2px var(--f-serif);
+		text-align: center;
+		color: #6a6a6a;
+	}
+
+	/* Last line of the colophon: in the PDF it is shifted to the left */
+	.colophon__end {
+		display: inline-block;
+		margin-right: 174.6px;
+	}
+
+	/* E-mail address in the text */
+	.email {
+		color: var(--c-link);
+	}
+}
+
+@layer pages {
+	/* Chapter I, clauses 1.1–1.3: indented in the PDF; 1.1 and 1.2 with a shorter measure */
+	#clause-1-1,
+	#clause-1-2,
+	#clause-1-3 {
+		--indent: 10.87px;
+	}
+
+	#clause-1-1 p {
+		padding-right: 10px;
+	}
+
+	#clause-1-2 p {
+		padding-right: 21px;
+	}
+
+	#clause-1-3 .defs {
+		padding-right: 6px;
+	}
+
+	/* Chapter III: the title starts with a space and Clause 3.3 touches the rule (3.1 and 3.2 are missing) */
+	#chapter-3-title {
+		text-indent: 6.28px;
+	}
+
+	#chapter-3 .chapter__title + .clause {
+		margin-top: -2px;
+	}
+
+	/* Clause 9.1: a passage pasted with other formatting in the PDF */
+	.pasted {
+		display: block;
+		margin: -3.6px 0 2.44px -9.4px;
+		font-size: 14.72px;
+		line-height: 16.93px;
+	}
+
+	.pasted__cnpj {
+		font-size: 13.44px;
+		line-height: 0;
+		color: #2a3140;
+	}
+}
+
+@layer screen {
+	/* Screens narrower than the A4 page (and the single document on screen):
+	   the page stops being a fixed box and the text flows again. */
+	@media screen and (width < 49.625rem) {
+
+		#clause-1-1 p,
+		#clause-1-2 p,
+		#clause-1-3 .defs {
+			padding-right: 0;
+		}
+
+		.pasted,
+		.terms > p:not([class]),
+		.terms__items {
+			margin-right: 0;
+			margin-left: 0;
+		}
+
+		.colophon {
+			padding-left: 0;
+		}
+
+		.colophon__end {
+			display: inline;
+			margin-right: 0;
+		}
+
+		.cover {
+			height: auto;
+			padding: 4rem 1rem;
+		}
+
+		.cover > p,
+		.cover__title {
+			position: static;
+		}
+
+		.cover__brand,
+		.cover__program {
+			letter-spacing: 0.3em;
+		}
+
+		.cover__program {
+			margin-top: 0.75rem;
+		}
+
+		.cover__version {
+			margin-top: 0.75rem;
+		}
+
+		.cover__title {
+			margin: 6rem 0 0;
+			font-size: 2.5rem;
+			line-height: 1.15;
+		}
+
+		.cover__title::after {
+			position: static;
+			display: block;
+			margin: 2rem auto 0;
+		}
+
+		.cover__lead {
+			margin: 2rem 0 6rem;
+		}
+
+		.cover__company,
+		.cover__address {
+			margin-top: 0.5rem;
+		}
+
+		.cover__city {
+			margin-top: 1rem;
+		}
+
+		.toc__list li {
+			padding-right: 2rem;
+			line-height: 1.5;
+			padding-top: 0.6rem;
+			padding-bottom: 0.6rem;
+		}
+
+		.toc__list li::after {
+			top: 0.6rem;
+			right: 0;
+			line-height: 1.5;
+		}
+
+		.closing {
+			margin-top: 4rem;
+		}
+
+		.colophon {
+			margin-top: 2rem;
+		}
+	}
+}
+
+@layer screen {
+	/* Single document (<html class="doc">): no page boxes,
+	   centered text column, cover the size of a page. */
+	.doc .regulation > * {
+		max-width: var(--col-w);
+		margin-inline: auto;
+	}
+
+	.doc .regulation > .cover {
+		max-width: var(--page-w);
+	}
+
+	.doc .toc,
+	.doc .terms {
+		padding-top: 4rem;
+	}
+
+	.doc .regulation > .chapter {
+		margin-top: 3.5rem;
+	}
+
+	@media screen and (width < 49.625rem) {
+		.doc main,
+		.doc .doc__main {
+			padding-inline: 1rem;
+		}
+
+		.doc .regulation > .cover {
+			margin-inline: -1rem;
+		}
+	}
+
+	/* The contents numbers are pages of the PDF; in the single document the link is what counts. */
+	.doc .toc__list li::after {
+		content: none;
+	}
+
+	.doc .toc .callout {
+		margin-bottom: 2rem;
+	}
+
+	.doc .terms > p:not([class]),
+	.doc .terms__items {
+		margin-inline: 0;
+	}
+
+	.doc .closing {
+		margin-top: 4rem;
+	}
+
+	.doc .colophon {
+		margin-top: 3rem;
+		margin-bottom: 4rem;
+		padding-left: 0;
+	}
+
+	.doc .colophon__end {
+		display: inline;
+		margin-right: 0;
+	}
+}
+
+@layer print {
+	/* The exact page size of the PDF (594.96 × 841.92 pt), not A4. */
+	@page {
+		size: 594.96pt 841.92pt;
+		margin: 0;
+	}
+
+	/* Single document: the cover is the first page (no margins); the others have
+	   the running header and the number. Only for .doc: standalone pages have one page each. */
+	@page doc {
+		margin: 90px 0 64px;
+
+		/* The text, in the site language: Regulation::print_header_css(). */
+		@top-center {
+			font: 9.92px Arial, sans-serif;
+			letter-spacing: 0.33em;
+			color: #999;
+		}
+
+		@bottom-center {
+			content: counter(page);
+			font: 12.16px Arial, sans-serif;
+			color: #777;
+		}
+	}
+
+	@page doc:first {
+		margin: 0;
+
+		@top-center {
+			content: none;
+		}
+
+		@bottom-center {
+			content: none;
+		}
+	}
+
+	@media print {
+		.doc main,
+		.doc .doc__main {
+			page: doc;
+		}
+
+		.doc .cover {
+			height: 1122px;
+			break-after: page;
+			print-color-adjust: exact;
+		}
+
+		.doc .toc {
+			break-after: page;
+		}
+
+		.doc .toc,
+		.doc .terms {
+			padding-top: 0;
+		}
+
+		.doc .terms {
+			break-before: page;
+		}
+
+		.doc .clause__title,
+		.doc .chapter__title {
+			break-after: avoid;
+		}
+
+		.doc p,
+		.doc li {
+			orphans: 3;
+			widows: 3;
+		}
+
+		.doc .callout {
+			print-color-adjust: exact;
+		}
+	}
+}

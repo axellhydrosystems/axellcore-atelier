@@ -910,7 +910,7 @@ def apply_section():
                 group('aa-partner-slots', partners)
             fieldset('04 — Lojas parceiras', section4)
 
-            consent_field('regulamento', 'Li e concordo com o <a href="#">regulamento do Atelier Axell</a> e com o tratamento dos meus dados conforme a Política de Privacidade e a LGPD.', required=True)
+            consent_field('regulamento', 'Li e concordo com o <a href="/atelier/regulamento/" target="_blank" rel="noopener" class="aa-regulation-link">regulamento do Atelier Axell</a> e com o tratamento dos meus dados conforme a Política de Privacidade e a LGPD.', required=True)
 
             form_notification('success', [
                 'Sua solicitação foi enviada.',

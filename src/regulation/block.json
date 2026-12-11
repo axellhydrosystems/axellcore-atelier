@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axell/regulation",
+	"title": "Regulation",
+	"category": "text",
+	"icon": "media-document",
+	"description": "The Atelier Axell regulation: its cover, contents, chapters, clauses and terms as blocks. The data repeated in the text (company, CNPJ, address, dates, contacts) are fields of this block, written in the text as {name} placeholders.",
+	"keywords": [ "regulation", "terms", "document" ],
+	"textdomain": "axellcore-atelier",
+	"attributes": {
+		"company": { "type": "string" },
+		"document": { "type": "string" },
+		"address": { "type": "string" },
+		"city": { "type": "string" },
+		"state": { "type": "string" },
+		"postal": { "type": "string" },
+		"edition": { "type": "string" },
+		"year": { "type": "string" },
+		"version": { "type": "string" },
+		"date": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"className": false,
+		"customClassName": false
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

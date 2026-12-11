@@ -87,6 +87,11 @@ final class Blocks {
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/form/form-fieldset' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/form/form-submission-notification' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/sticky-header' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-dialog' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/page-break' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-actions' );
+		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/regulation-colophon' );
 		register_block_type_from_metadata( AXELLCORE_ATELIER_PATH . 'build/chapters/chapters' );
 		register_block_type_from_metadata(
 			AXELLCORE_ATELIER_PATH . 'build/chapters/chapter',
