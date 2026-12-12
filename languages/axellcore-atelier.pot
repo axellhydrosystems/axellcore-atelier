@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T03:04:21+00:00\n"
-"Project-Id-Version: Atelier Axell 0.8.0\n"
+"POT-Creation-Date: 2026-12-12T13:28:02+00:00\n"
+"Project-Id-Version: Atelier Axell 0.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axellcore-atelier\n"
 "X-Domain: axellcore-atelier\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -33,7 +33,7 @@ msgid "Landing page and membership applications for Atelier Axell."
 msgstr ""
 
 #. Author of the plugin
-#: axellcore-atelier.php:9
+#: axellcore-atelier.php:10
 msgid "Axell"
 msgstr ""
 

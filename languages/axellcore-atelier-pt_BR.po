@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Portuguese (Brazil) <pt_BR@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-12T03:04:32+00:00\n"
+"PO-Revision-Date: 2026-12-12T13:28:14+00:00\n"
 "POT-Creation-Date: 2026-09-22T21:04:14+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Atelier Axell 0.1.0\n"
@@ -33,7 +33,7 @@ msgid "Landing page and membership applications for Atelier Axell."
 msgstr "Landing page e adesões do Atelier Axell."
 
 #. Author of the plugin
-#: axellcore-atelier.php:9
+#: axellcore-atelier.php:10
 msgid "Axell"
 msgstr "Axell"
 
