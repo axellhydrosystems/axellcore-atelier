@@ -89,6 +89,17 @@ final class Activator {
 	const NAVIGATION_SYNC_OPTION = 'axellcore_atelier_pages_hash';
 
 	/**
+	 * Option: file => md5 of the menu content this plugin last wrote.
+	 */
+	const NAVIGATION_WRITTEN_OPTION = 'axellcore_atelier_navigation_written';
+
+	/**
+	 * The md5 of the menu content earlier versions wrote (0.7.0's Menu), so
+	 * an untouched one is still recognized as the plugin's.
+	 */
+	const NAVIGATION_EARLIER = array( '60e7f948ebc7192bc5063abd2878188d' );
+
+	/**
 	 * Hook the content sync. Runs on every request, but only writes when a
 	 * content file changed (same approach as Template_Parts::maybe_sync).
 	 */
@@ -126,8 +137,27 @@ final class Activator {
 	 * Update the menus this plugin created when their content file changed
 	 * (the site language included). The landing and the template parts are
 	 * never touched here: their content is edited in the database.
+	 *
+	 * A menu is rewritten only while it is still what the plugin wrote (its
+	 * last write, or the one of an earlier version): a menu edited in the
+	 * site is the administrator's and stays. And never before the site's
+	 * language pack has the texts of this version (the menu would be
+	 * written in English).
 	 */
 	public static function maybe_sync_navigation() {
+		Site_Language::run(
+			static function () {
+				if ( Site_Language::ready() ) {
+					self::sync_navigation();
+				}
+			}
+		);
+	}
+
+	/**
+	 * The menus' sync, in the site's language.
+	 */
+	private static function sync_navigation() {
 		$parts      = array();
 		$navigation = array();
 		foreach ( self::navigation_entries() as $entry ) {
@@ -140,25 +170,36 @@ final class Activator {
 			return;
 		}
 
+		$written = (array) get_option( self::NAVIGATION_WRITTEN_OPTION, array() );
 		foreach ( $navigation as $file => $content ) {
 			$id = self::find_navigation( $file );
-			if ( $id && '' !== $content ) {
-				$content = self::localize( $content );
-				if ( get_post_field( 'post_content', $id ) !== $content ) {
-					self::write_trusted(
-						function () use ( $id, $content ) {
-							return wp_update_post(
-								array(
-									'ID'           => $id,
-									'post_content' => wp_slash( $content ),
-								)
-							);
-						}
+			if ( ! $id || '' === $content ) {
+				continue;
+			}
+			$content = self::localize( $content );
+			$current = (string) get_post_field( 'post_content', $id );
+			if ( $current === $content ) {
+				$written[ $file ] = md5( $content );
+				continue;
+			}
+			$plugins = md5( $current ) === ( $written[ $file ] ?? '' ) || in_array( md5( $current ), self::NAVIGATION_EARLIER, true );
+			if ( ! $plugins ) {
+				continue; // Edited in the site.
+			}
+			self::write_trusted(
+				static function () use ( $id, $content ) {
+					return wp_update_post(
+						array(
+							'ID'           => $id,
+							'post_content' => wp_slash( $content ),
+						)
 					);
 				}
-			}
+			);
+			$written[ $file ] = md5( $content );
 		}
 
+		update_option( self::NAVIGATION_WRITTEN_OPTION, $written, false );
 		update_option( self::NAVIGATION_SYNC_OPTION, $hash, false );
 	}
 
@@ -494,6 +535,22 @@ final class Activator {
 	public static function import_email_logo() {
 		$id = self::find_media( basename( Notifications::LOGO_FILE ) );
 		return $id ? $id : self::import_file( AXELLCORE_ATELIER_PATH . Notifications::LOGO_FILE, 'Atelier Axell (e-mail)', 'Atelier Axell' );
+	}
+
+	/**
+	 * The attachment of a bundled media file: the one already imported, or the
+	 * file imported now (an update does not run activation, which imports the
+	 * media of a new install).
+	 *
+	 * @param string $file  File name in content/media/.
+	 * @param string $title Attachment title.
+	 * @param string $alt   Alt text.
+	 * @return int Attachment id, or 0.
+	 */
+	public static function ensure_media( $file, $title, $alt ) {
+		$file = basename( $file );
+		$id   = self::find_media( $file );
+		return $id ? $id : self::import_file( AXELLCORE_ATELIER_PATH . 'content/media/' . $file, $title, $alt );
 	}
 
 	/**

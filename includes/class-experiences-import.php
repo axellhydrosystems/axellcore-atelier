@@ -42,18 +42,13 @@ final class Experiences_Import {
 	}
 
 	/**
-	 * Whether any experience exists in any status.
+	 * Whether any experience exists in any status (a query, not the cached
+	 * post counts: they can be stale within a request).
 	 *
 	 * @return bool
 	 */
 	public static function has_experiences() {
-		$counts = (array) wp_count_posts( Experiences::POST_TYPE );
-		foreach ( array( 'publish', 'pending', 'draft', 'private', 'future', 'trash' ) as $status ) {
-			if ( ! empty( $counts[ $status ] ) ) {
-				return true;
-			}
-		}
-		return false;
+		return self::exist( array( 'publish', 'pending', 'draft', 'private', 'future', 'trash' ) );
 	}
 
 	/**
@@ -62,7 +57,26 @@ final class Experiences_Import {
 	 * @return bool
 	 */
 	public static function has_published() {
-		return ! empty( ( (array) wp_count_posts( Experiences::POST_TYPE ) )['publish'] );
+		return self::exist( array( 'publish' ) );
+	}
+
+	/**
+	 * Whether an experience exists in one of these statuses.
+	 *
+	 * @param string[] $statuses Post statuses.
+	 * @return bool
+	 */
+	private static function exist( array $statuses ) {
+		return (bool) get_posts(
+			array(
+				'post_type'        => Experiences::POST_TYPE,
+				'post_status'      => $statuses,
+				'numberposts'      => 1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+			)
+		);
 	}
 
 	/**
@@ -120,7 +134,7 @@ final class Experiences_Import {
 	 */
 	private static function set_image( $post_id, $file, $alt, $attachment = 0 ) {
 		if ( ! $attachment || 'attachment' !== get_post_type( $attachment ) ) {
-			$attachment = Activator::find_media( $file );
+			$attachment = Activator::ensure_media( $file, $alt, $alt );
 		}
 		if ( ! $attachment ) {
 			return;

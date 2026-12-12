@@ -3,13 +3,18 @@
  * Moves an existing Atelier page from the hand-written experience cards (until
  * 0.8) to the experiences Query Loop, once.
  *
- * The cards are recognized by their markup: the page's "Cartões" group must be
- * the one content/legacy/experiences-cards-0.8.php describes, apart from the
- * images (their ids and addresses belong to the site). When it is, the
+ * The cards are recognized by a fingerprint of their markup (LEGACY_HASH): the
+ * page's "Cartões" group must be the one of that markup, apart from the images
+ * (their ids and addresses belong to the site). The fingerprint is of the
+ * stored Portuguese markup, so it does not depend on the language of the
+ * request. When it matches, the
  * experiences are created (the cards' own images become their featured
  * images) and the group is replaced by the Query Loop of the current
  * content/atelier-page.php. When it is not (the section was edited by hand),
- * nothing is touched: the migration stops and an admin notice says so.
+ * nothing is touched: the migration stops and an admin notice says so. It
+ * waits (and tries again later) while the site's language pack does not have
+ * the texts of this version yet, so the experiences are never created in
+ * English on a Portuguese site.
  *
  * @package Axellcore_Atelier
  */
@@ -31,9 +36,18 @@ final class Experiences_Migration {
 	const OPTION = 'axellcore_atelier_experiences_migration';
 
 	/**
-	 * The frozen cards of the old section.
+	 * The md5 of the old cards group (from its first line to the next section),
+	 * normalized by normalize() and trimmed.
 	 */
-	const LEGACY_FILE = 'content/legacy/experiences-cards-0.8.php';
+	const LEGACY_HASH = 'f5b7eed4b04e6c4d9fdaa47157065cbd';
+
+	/**
+	 * Lock while one request migrates, and the pause after a try that has to
+	 * wait (seconds).
+	 */
+	const LOCK  = 'axellcore_atelier_experiences_migration_lock';
+	const PAUSE = 'axellcore_atelier_experiences_migration_wait';
+	const WAIT  = 300;
 
 	/**
 	 * First line of the section's cards group, and of the group after it.
@@ -53,16 +67,37 @@ final class Experiences_Migration {
 	 * Migrate the Atelier page once.
 	 */
 	public static function maybe_run() {
-		if ( get_option( self::OPTION ) ) {
+		if ( get_option( self::OPTION ) || get_transient( self::PAUSE ) ) {
 			return;
 		}
 		$landing = Settings::page();
 		if ( ! $landing ) {
 			return;
 		}
-		$result = self::migrate( $landing );
-		if ( null !== $result ) {
-			update_option( self::OPTION, $result, false );
+		if ( ! add_option( self::LOCK, time(), '', false ) ) {
+			if ( time() - (int) get_option( self::LOCK ) < 60 ) {
+				return;
+			}
+			update_option( self::LOCK, time(), false );
+		}
+		try {
+			// The page may have changed while this request waited for the lock.
+			// Another request may have finished meanwhile.
+			if ( get_option( self::OPTION ) ) { // @phpstan-ignore if.alwaysFalse
+				return;
+			}
+			$result = Site_Language::run(
+				static function () use ( $landing ) {
+					return self::migrate( get_post( $landing->ID ) );
+				}
+			);
+			if ( null === $result ) {
+				set_transient( self::PAUSE, 1, self::WAIT );
+			} else {
+				update_option( self::OPTION, $result, false );
+			}
+		} finally {
+			delete_option( self::LOCK );
 		}
 	}
 
@@ -79,13 +114,17 @@ final class Experiences_Migration {
 		}
 		$span = self::cards_span( $content );
 		if ( null === $span ) {
-			return false === strpos( $content, self::CARDS_OPEN ) ? 'done' : 'manual';
+			// Nothing of the old section: done. Something of it (the cards' group or the section's anchor) that is not whole: leave it to the administrator.
+			$present = false !== strpos( $content, self::CARDS_OPEN ) || false !== strpos( $content, '"anchor":"experiencias"' );
+			return $present ? 'manual' : 'done';
 		}
 
-		// The cards must be the frozen ones, apart from the images.
-		$legacy = include AXELLCORE_ATELIER_PATH . self::LEGACY_FILE;
-		if ( ! is_string( $legacy ) || trim( self::normalize( $span['text'] ) ) !== trim( self::normalize( $legacy ) ) ) {
+		// The cards must be the known ones, apart from the images.
+		if ( md5( trim( self::normalize( $span['text'] ) ) ) !== self::LEGACY_HASH ) {
 			return 'manual';
+		}
+		if ( ! Site_Language::ready() ) {
+			return null; // The language pack of this version is not installed yet.
 		}
 
 		$new = self::query_block();
@@ -147,16 +186,19 @@ final class Experiences_Migration {
 	}
 
 	/**
-	 * The Query Loop of the current landing content, localized, up to the group
-	 * after it.
+	 * The Query Loop of the current landing content, localized, with the blank
+	 * line that separates it from the next block (as the cards group has).
+	 * Found by its own closing comment, so it does not depend on the language
+	 * of the layer names.
 	 *
 	 * @return string '' when it cannot be found.
 	 */
 	public static function query_block() {
 		$page  = Activator::localize( Content_Files::read( AXELLCORE_ATELIER_PATH . 'content/atelier-page.html' ) );
+		$close = '<!-- /wp:query -->';
 		$start = strpos( $page, '<!-- wp:query ' );
-		$end   = false === $start ? false : strpos( $page, self::CARDS_NEXT, $start );
-		return false === $end ? '' : substr( $page, $start, $end - $start );
+		$end   = false === $start ? false : strpos( $page, $close, $start );
+		return false === $end ? '' : substr( $page, $start, $end + strlen( $close ) - $start ) . "\n\n";
 	}
 
 	/**

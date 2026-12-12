@@ -51,8 +51,6 @@ FILES = {
     'footer-part.html': ('content/footer-part.php', 'atelier footer'),
     'menu.html': ('content/navigation/menu.php', 'atelier menu'),
     'rodape.html': ('content/navigation/rodape.php', 'atelier footer menu'),
-    # The landing's hand-written experience cards (until 0.8): Experiences_Migration finds them in a page to replace.
-    'legacy-experiences-cards.html': ('content/legacy/experiences-cards-0.8.php', 'atelier page'),
     'form-atelier-template.html': ('src/form/form-atelier/template.ts', 'atelier form'),
 }
 

@@ -573,6 +573,20 @@ final class Regulation {
 	 * Idempotent; never recreates a page that was deleted.
 	 */
 	public static function maybe_upgrade() {
+		Site_Language::run(
+			static function () {
+				if ( Site_Language::ready() ) {
+					self::upgrade();
+				}
+			}
+		);
+	}
+
+	/**
+	 * The upgrade of maybe_upgrade(), in the site's language once its texts
+	 * are there.
+	 */
+	private static function upgrade() {
 		$landing = Settings::page();
 		if ( ! $landing ) {
 			return;

@@ -62,6 +62,7 @@ require_once AXELLCORE_ATELIER_PATH . 'includes/class-resellers-import.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-experiences.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-experiences-import.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-experiences-migration.php';
+require_once AXELLCORE_ATELIER_PATH . 'includes/class-site-language.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-experience-bindings.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-activator.php';
 require_once AXELLCORE_ATELIER_PATH . 'includes/class-cache.php';
