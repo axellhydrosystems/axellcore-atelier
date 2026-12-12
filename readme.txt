@@ -24,6 +24,10 @@ The Atelier Axell landing (`/atelier`) built from native WordPress blocks: every
 * Atelier page: the regulation link in the consent checkbox opens the regulation in a dialog (Interactivity API), with "Open in a new tab" and "Open PDF". Without JavaScript the link opens the page in a new tab.
 * The consent record stores the regulation page's address.
 * The landing's consent link is updated once on the first request (only when it is still the original "#" link).
+* Atelier > Experiences: the landing's prize draws and trips are posts of a private post type (title, description, image, draw date, city, state, trip month), shown by a Query Loop and ordered by the draw date; past draws stay visible. The Atelier page switches to it once on update, only when its old hand-written cards are unchanged (otherwise it is left alone, with an admin notice).
+* The landing, the header, the footer, their menus, the regulation and the application form template are translatable: English source, Portuguese in the language pack. Header and footer menus now link to "Experiences".
+* Safer updates: the menus, the regulation page and the experiences are written in the site's language and wait for the language pack of the version (up to 3 days), so a Portuguese site never gets them in English; a menu edited in the site is no longer overwritten.
+* Atelier menu: Experiences right after Members.
 
 = 0.7.0 =
 * Renamed to axellcore-atelier (folder, text domain, REST namespace axellcore-atelier/v1 and repository), shown as "Atelier Axell". What was saved under the former name (its options, the media and menu meta, and the pages on the "atelier-club" template, now "atelier") moves over once, on the first request.
