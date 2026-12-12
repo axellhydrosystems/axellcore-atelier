@@ -1,0 +1,62 @@
+[
+    {
+        "file": "atelier-experiencia-revestir.jpg",
+        "title": "Revestir",
+        "description": "Uma imersão nas principais tendências, lançamentos e inovações em revestimentos e acabamentos.",
+        "city": "São Paulo",
+        "state": "SP",
+        "draw_date": "2027-01-20",
+        "trip_month": "2027-02",
+        "image_alt": "Revestir — São Paulo"
+    },
+    {
+        "file": "atelier-experiencia-feicon.jpg",
+        "title": "FEICON",
+        "description": "O encontro com as principais novidades, tecnologias e soluções da indústria da construção.",
+        "city": "São Paulo",
+        "state": "SP",
+        "draw_date": "2027-02-26",
+        "trip_month": "2027-04",
+        "image_alt": "FEICON — São Paulo"
+    },
+    {
+        "file": "atelier-experiencia-adit-arquit.jpg",
+        "title": "ADIT ARQUIT 2027",
+        "description": "Inspiração, conhecimento e conexões sobre arquitetura, mercado imobiliário e desenvolvimento urbano.",
+        "city": "Rio de Janeiro",
+        "state": "RJ",
+        "draw_date": "2027-03-31",
+        "trip_month": "2027-05",
+        "image_alt": "ADIT ARQUIT — Rio de Janeiro"
+    },
+    {
+        "file": "atelier-experiencia-salao-de-gramado.jpg",
+        "title": "Salão de Gramado",
+        "description": "Um encontro com o design, a criatividade e as novidades do universo do mobiliário e da decoração.",
+        "city": "Gramado",
+        "state": "RS",
+        "draw_date": "2027-04-30",
+        "trip_month": "2027-06",
+        "image_alt": "Salão de Gramado — Gramado"
+    },
+    {
+        "file": "atelier-experiencia-fimma.jpg",
+        "title": "FIMMA",
+        "description": "Tecnologias, tendências e inovações que movimentam a indústria moveleira.",
+        "city": "Bento Gonçalves",
+        "state": "RS",
+        "draw_date": "2027-05-31",
+        "trip_month": "2027-08",
+        "image_alt": "FIMMA — Bento Gonçalves"
+    },
+    {
+        "file": "atelier-experiencia-caminho-das-nuvens.jpg",
+        "title": "Caminho das Nuvens",
+        "description": "Uma experiência de hospedagem para duas pessoas, contemplação e conexão com a natureza.",
+        "city": "Bom Retiro",
+        "state": "SC",
+        "draw_date": "2027-06-30",
+        "trip_month": "2027-09",
+        "image_alt": "Caminho das Nuvens — Bom Retiro"
+    }
+]

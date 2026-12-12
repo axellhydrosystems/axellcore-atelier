@@ -73,6 +73,9 @@ final class Activator {
 		// Revendas from content/revendas.csv, once, without JetEngine.
 		Resellers_Import::maybe_run();
 
+		// The landing's experiences from content/experiences.php, once.
+		Experiences_Import::maybe_run();
+
 		// Page caches keep the HTML from before the plugin; this version is
 		// purged for now (Cache::purge_after_update() won't repeat it).
 		update_option( Cache::VERSION_OPTION, AXELLCORE_ATELIER_VERSION );

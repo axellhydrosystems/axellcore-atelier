@@ -22,6 +22,7 @@ const REVEAL_BLOCKS = [
 	'core/paragraph',
 	'core/image',
 	'core/buttons',
+	'core/post-template',
 ];
 
 const REVEAL_OPTIONS: { label: string; value: RevealMode }[] = [

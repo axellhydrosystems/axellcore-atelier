@@ -4,6 +4,7 @@
 #   (atelier-page.html), the header and footer parts and the menus, which
 #   bin/content-to-php.py turns into the translatable content/*.php;
 # - content/media/ + media.json: the images the content uses;
+# - bin/content-i18n/source/experiences.json: the experiences (bin/export-experiences.php);
 # - content/navigation.json: the menus its navigation blocks reference;
 # - content/global-styles.json: the block theme's saved global styles.
 # Run from anywhere while the Studio site is running. The database is the
@@ -80,7 +81,12 @@ foreach ( glob( $media_dir . '*' ) as $stale ) {
 	unlink( $stale );
 }
 $media = array();
-foreach ( array_unique( array_map( 'intval', $found[1] ) ) as $id ) {
+// The experiences' featured images (the landing's Query Loop shows them).
+$images = array_map( 'intval', $found[1] );
+foreach ( get_posts( array( 'post_type' => 'aa_experience', 'post_status' => array( 'publish', 'pending', 'draft', 'private' ), 'numberposts' => -1, 'fields' => 'ids' ) ) as $experience ) {
+	$images[] = (int) get_post_thumbnail_id( $experience );
+}
+foreach ( array_filter( array_unique( $images ) ) as $id ) {
 	$file = get_attached_file( $id );
 	if ( ! $file || ! file_exists( $file ) ) {
 		echo "media {$id} missing\n";
@@ -129,3 +135,4 @@ PHP
 
 cd "$SITE_DIR"
 studio wp eval "$PHP"
+studio wp eval-file "$PLUGIN_DIR/bin/export-experiences.php"

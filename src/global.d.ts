@@ -11,3 +11,21 @@ declare module '@wordpress/server-side-render' {
 	} >;
 	export default ServerSideRender;
 }
+
+// Not installed: @wordpress/scripts maps them to the wp.plugins and wp.editor globals.
+declare module '@wordpress/plugins' {
+	export function registerPlugin(
+		name: string,
+		settings: { render: () => JSX.Element | null }
+	): void;
+}
+declare module '@wordpress/editor' {
+	// eslint-disable-next-line import/no-extraneous-dependencies
+	import type { ComponentType, ReactNode } from 'react';
+	export const PluginDocumentSettingPanel: ComponentType< {
+		name: string;
+		title: string;
+		className?: string;
+		children?: ReactNode;
+	} >;
+}

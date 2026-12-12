@@ -14,3 +14,6 @@ design/.serve/certs/
 
 # Made by bin/install.sh (bin/deps.php): the third-party PHP libraries under the plugin's namespace.
 /includes/third-party/
+
+# Before/after screenshots of the visual regression runs (design/base/scripts/shot-url-regression.mjs): heavy, regenerated on demand.
+design/regression/

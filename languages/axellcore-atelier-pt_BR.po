@@ -16,7 +16,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: axellcore-atelier.php includes/class-activator.php:187
+#: axellcore-atelier.php includes/class-activator.php:190
 #: includes/class-classic-template.php:64 includes/class-icons.php:73
 msgid "Atelier Axell"
 msgstr "Atelier Axell"
@@ -339,11 +339,11 @@ msgctxt "block keyword"
 msgid "application"
 msgstr "adesão"
 
-#: includes/class-activator.php:52 includes/class-activator.php:238
+#: includes/class-activator.php:52 includes/class-activator.php:241
 msgid "Atelier — Header"
 msgstr "Atelier — Cabeçalho"
 
-#: includes/class-activator.php:59 includes/class-activator.php:239
+#: includes/class-activator.php:59 includes/class-activator.php:242
 msgid "Atelier — Footer"
 msgstr "Atelier — Rodapé"
 
@@ -1501,7 +1501,7 @@ msgstr "Voltar à busca"
 #: includes/class-form-directives.php:839 includes/class-members-export.php:89
 #: includes/class-notifications.php:356 includes/class-resellers.php:131
 #: build/admin/resellers/index.js:175 build/admin/resellers/index.js:184
-#: build/form/form-control-reseller/index.js:1
+#: build/experiences/editor.js:3 build/form/form-control-reseller/index.js:1
 #: build/form/form-control/index.js:1
 msgid "City"
 msgstr "Cidade"
@@ -1837,6 +1837,7 @@ msgid "Could not load the resellers."
 msgstr "Não foi possível carregar as revendas."
 
 #: build/admin/resellers/index.js:175 build/admin/resellers/index.js:184
+#: build/experiences/editor.js:3
 msgid "State"
 msgstr "Estado"
 
@@ -7070,11 +7071,11 @@ msgstr ""
 "O formato do marcador %s do regulamento, uma data numérica curta. Vazio, o "
 "formato mostrado aqui."
 
-#: includes/class-activator.php:211
+#: includes/class-activator.php:214
 msgid "Atelier — Regulation header"
 msgstr "Atelier — Cabeçalho do regulamento"
 
-#: includes/class-activator.php:217
+#: includes/class-activator.php:220
 msgid "Atelier — Regulation footer"
 msgstr "Atelier — Rodapé do regulamento"
 
@@ -7275,9 +7276,9 @@ msgstr "The Axell World"
 #: content/atelier-page.php:120 content/atelier-page.php:160
 #: content/atelier-page.php:204 content/atelier-page.php:248
 #: content/atelier-page.php:288 content/atelier-page.php:342
-#: content/atelier-page.php:388 content/atelier-page.php:610
-#: content/atelier-page.php:669 content/atelier-page.php:712
-#: content/atelier-page.php:804 content/atelier-page.php:824
+#: content/atelier-page.php:388 content/atelier-page.php:472
+#: content/atelier-page.php:531 content/atelier-page.php:574
+#: content/atelier-page.php:666 content/atelier-page.php:686
 msgctxt "atelier page layer name"
 msgid "Content"
 msgstr "Conteúdo"
@@ -7306,7 +7307,7 @@ msgstr ""
 "Um clube <em>por convite</em>. Para arquitetos e designers que transformam o"
 " banho em obra, o SPA em poesia e o projeto em memória."
 
-#: content/atelier-page.php:45 content/atelier-page.php:829
+#: content/atelier-page.php:45 content/atelier-page.php:691
 msgctxt "atelier page text"
 msgid "Request membership"
 msgstr "Solicitar adesão"
@@ -7375,7 +7376,7 @@ msgctxt "atelier page text"
 msgid "<strong>Specifying is not enough. You have to <em>feel</em></strong>!"
 msgstr "<strong>Não basta especificar. É preciso <em>sentir</em></strong>!"
 
-#: content/atelier-page.php:100 content/atelier-page.php:806
+#: content/atelier-page.php:100 content/atelier-page.php:668
 msgctxt "atelier page layer name"
 msgid "Text"
 msgstr "Texto"
@@ -7481,7 +7482,7 @@ msgstr ""
 "<strong>Recompensa</strong><br>Bonificação por cada venda concretizada. A "
 "parceria em números, com transparência."
 
-#: content/atelier-page.php:149
+#: content/atelier-page.php:149 content/atelier-page.php:415
 msgctxt "atelier page layer name"
 msgid "Experience"
 msgstr "Experiência"
@@ -7524,7 +7525,7 @@ msgctxt "atelier page text"
 msgid "The <em>member</em> plaque"
 msgstr "A placa de <em>membro</em>"
 
-#: content/atelier-page.php:171 content/atelier-page.php:700
+#: content/atelier-page.php:171 content/atelier-page.php:562
 msgctxt "atelier page layer name"
 msgid "Notice"
 msgstr "Aviso"
@@ -7972,63 +7973,73 @@ msgctxt "atelier page text"
 msgid "Experiences waiting for you"
 msgstr "Experiências que esperam por você"
 
-#: content/atelier-page.php:413
+#: content/atelier-page.php:414 content/legacy/experiences-cards-0.8.php:17
 msgctxt "atelier page layer name"
 msgid "Cards"
 msgstr "Cartões"
 
-#: content/atelier-page.php:414
+#: content/legacy/experiences-cards-0.8.php:18
 msgctxt "atelier page layer name"
 msgid "Revestir"
 msgstr "Revestir"
 
-#: content/atelier-page.php:415 content/atelier-page.php:443
-#: content/atelier-page.php:471 content/atelier-page.php:499
-#: content/atelier-page.php:527 content/atelier-page.php:555
+#: content/atelier-page.php:416 content/legacy/experiences-cards-0.8.php:19
+#: content/legacy/experiences-cards-0.8.php:47
+#: content/legacy/experiences-cards-0.8.php:75
+#: content/legacy/experiences-cards-0.8.php:103
+#: content/legacy/experiences-cards-0.8.php:131
+#: content/legacy/experiences-cards-0.8.php:159
 msgctxt "atelier page layer name"
 msgid "Image"
 msgstr "Imagem"
 
-#: content/atelier-page.php:416
+#: content/atelier-page.php:417 content/legacy/experiences-cards-0.8.php:20
 msgctxt "atelier page attribute"
 msgid "Revestir — São Paulo"
 msgstr "Revestir — São Paulo"
 
-#: content/atelier-page.php:419 content/atelier-page.php:447
-#: content/atelier-page.php:475 content/atelier-page.php:503
-#: content/atelier-page.php:531 content/atelier-page.php:559
+#: content/atelier-page.php:420 content/legacy/experiences-cards-0.8.php:23
+#: content/legacy/experiences-cards-0.8.php:51
+#: content/legacy/experiences-cards-0.8.php:79
+#: content/legacy/experiences-cards-0.8.php:107
+#: content/legacy/experiences-cards-0.8.php:135
+#: content/legacy/experiences-cards-0.8.php:163
 msgctxt "atelier page layer name"
 msgid "Body"
 msgstr "Corpo"
 
-#: content/atelier-page.php:421
+#: content/atelier-page.php:422 content/legacy/experiences-cards-0.8.php:25
 msgctxt "atelier page text"
 msgid "Prize draw · January 20"
 msgstr "Sorteio · 20 de janeiro"
 
-#: content/atelier-page.php:425
+#: content/atelier-page.php:426 content/legacy/experiences-cards-0.8.php:29
 msgctxt "atelier page text"
 msgid "Revestir"
 msgstr "Revestir"
 
-#: content/atelier-page.php:429 content/atelier-page.php:457
+#: content/atelier-page.php:430 content/legacy/experiences-cards-0.8.php:33
+#: content/legacy/experiences-cards-0.8.php:61
 msgctxt "atelier page text"
 msgid "São Paulo | SP"
 msgstr "São Paulo | SP"
 
-#: content/atelier-page.php:432 content/atelier-page.php:460
-#: content/atelier-page.php:488 content/atelier-page.php:516
-#: content/atelier-page.php:544 content/atelier-page.php:572
+#: content/atelier-page.php:433 content/legacy/experiences-cards-0.8.php:36
+#: content/legacy/experiences-cards-0.8.php:64
+#: content/legacy/experiences-cards-0.8.php:92
+#: content/legacy/experiences-cards-0.8.php:120
+#: content/legacy/experiences-cards-0.8.php:148
+#: content/legacy/experiences-cards-0.8.php:176
 msgctxt "atelier page layer name"
 msgid "Trip"
 msgstr "Viagem"
 
-#: content/atelier-page.php:433
+#: content/atelier-page.php:434 content/legacy/experiences-cards-0.8.php:37
 msgctxt "atelier page text"
 msgid "Trip in February"
 msgstr "Viagem em fevereiro"
 
-#: content/atelier-page.php:437
+#: content/atelier-page.php:438 content/legacy/experiences-cards-0.8.php:41
 msgctxt "atelier page text"
 msgid ""
 "An immersion in the main trends, launches and innovations in coverings and "
@@ -8037,32 +8048,32 @@ msgstr ""
 "Uma imersão nas principais tendências, lançamentos e inovações em "
 "revestimentos e acabamentos."
 
-#: content/atelier-page.php:442
+#: content/legacy/experiences-cards-0.8.php:46
 msgctxt "atelier page layer name"
 msgid "FEICON"
 msgstr "FEICON"
 
-#: content/atelier-page.php:444
+#: content/legacy/experiences-cards-0.8.php:48
 msgctxt "atelier page attribute"
 msgid "FEICON — São Paulo"
 msgstr "FEICON — São Paulo"
 
-#: content/atelier-page.php:449
+#: content/legacy/experiences-cards-0.8.php:53
 msgctxt "atelier page text"
 msgid "Prize draw · February 26"
 msgstr "Sorteio · 26 de fevereiro"
 
-#: content/atelier-page.php:453
+#: content/legacy/experiences-cards-0.8.php:57
 msgctxt "atelier page text"
 msgid "FEICON"
 msgstr "FEICON"
 
-#: content/atelier-page.php:461
+#: content/legacy/experiences-cards-0.8.php:65
 msgctxt "atelier page text"
 msgid "Trip in April"
 msgstr "Viagem em abril"
 
-#: content/atelier-page.php:465
+#: content/legacy/experiences-cards-0.8.php:69
 msgctxt "atelier page text"
 msgid ""
 "A meeting with the main novelties, technologies and solutions of the "
@@ -8071,37 +8082,37 @@ msgstr ""
 "O encontro com as principais novidades, tecnologias e soluções da indústria "
 "da construção."
 
-#: content/atelier-page.php:470
+#: content/legacy/experiences-cards-0.8.php:74
 msgctxt "atelier page layer name"
 msgid "ADIT ARQUIT 2027"
 msgstr "ADIT ARQUIT 2027"
 
-#: content/atelier-page.php:472
+#: content/legacy/experiences-cards-0.8.php:76
 msgctxt "atelier page attribute"
 msgid "ADIT ARQUIT — Rio de Janeiro"
 msgstr "ADIT ARQUIT — Rio de Janeiro"
 
-#: content/atelier-page.php:477
+#: content/legacy/experiences-cards-0.8.php:81
 msgctxt "atelier page text"
 msgid "Prize draw · March 31"
 msgstr "Sorteio · 31 de março"
 
-#: content/atelier-page.php:481
+#: content/legacy/experiences-cards-0.8.php:85
 msgctxt "atelier page text"
 msgid "ADIT ARQUIT 2027"
 msgstr "ADIT ARQUIT 2027"
 
-#: content/atelier-page.php:485
+#: content/legacy/experiences-cards-0.8.php:89
 msgctxt "atelier page text"
 msgid "Rio de Janeiro | RJ"
 msgstr "Rio de Janeiro | RJ"
 
-#: content/atelier-page.php:489
+#: content/legacy/experiences-cards-0.8.php:93
 msgctxt "atelier page text"
 msgid "Trip in May"
 msgstr "Viagem em maio"
 
-#: content/atelier-page.php:493
+#: content/legacy/experiences-cards-0.8.php:97
 msgctxt "atelier page text"
 msgid ""
 "Inspiration, knowledge and connections on architecture, real estate and "
@@ -8110,37 +8121,37 @@ msgstr ""
 "Inspiração, conhecimento e conexões sobre arquitetura, mercado imobiliário e"
 " desenvolvimento urbano."
 
-#: content/atelier-page.php:498
+#: content/legacy/experiences-cards-0.8.php:102
 msgctxt "atelier page layer name"
 msgid "Salão de Gramado"
 msgstr "Salão de Gramado"
 
-#: content/atelier-page.php:500
+#: content/legacy/experiences-cards-0.8.php:104
 msgctxt "atelier page attribute"
 msgid "Salão de Gramado — Gramado"
 msgstr "Salão de Gramado — Gramado"
 
-#: content/atelier-page.php:505
+#: content/legacy/experiences-cards-0.8.php:109
 msgctxt "atelier page text"
 msgid "Prize draw · April 30"
 msgstr "Sorteio · 30 de abril"
 
-#: content/atelier-page.php:509
+#: content/legacy/experiences-cards-0.8.php:113
 msgctxt "atelier page text"
 msgid "Salão de Gramado"
 msgstr "Salão de Gramado"
 
-#: content/atelier-page.php:513
+#: content/legacy/experiences-cards-0.8.php:117
 msgctxt "atelier page text"
 msgid "Gramado | RS"
 msgstr "Gramado | RS"
 
-#: content/atelier-page.php:517
+#: content/legacy/experiences-cards-0.8.php:121
 msgctxt "atelier page text"
 msgid "Trip in June"
 msgstr "Viagem em junho"
 
-#: content/atelier-page.php:521
+#: content/legacy/experiences-cards-0.8.php:125
 msgctxt "atelier page text"
 msgid ""
 "A meeting with design, creativity and the novelties of the furniture and "
@@ -8149,73 +8160,73 @@ msgstr ""
 "Um encontro com o design, a criatividade e as novidades do universo do "
 "mobiliário e da decoração."
 
-#: content/atelier-page.php:526
+#: content/legacy/experiences-cards-0.8.php:130
 msgctxt "atelier page layer name"
 msgid "FIMMA"
 msgstr "FIMMA"
 
-#: content/atelier-page.php:528
+#: content/legacy/experiences-cards-0.8.php:132
 msgctxt "atelier page attribute"
 msgid "FIMMA — Bento Gonçalves"
 msgstr "FIMMA — Bento Gonçalves"
 
-#: content/atelier-page.php:533
+#: content/legacy/experiences-cards-0.8.php:137
 msgctxt "atelier page text"
 msgid "Prize draw · May 31"
 msgstr "Sorteio · 31 de maio"
 
-#: content/atelier-page.php:537
+#: content/legacy/experiences-cards-0.8.php:141
 msgctxt "atelier page text"
 msgid "FIMMA"
 msgstr "FIMMA"
 
-#: content/atelier-page.php:541
+#: content/legacy/experiences-cards-0.8.php:145
 msgctxt "atelier page text"
 msgid "Bento Gonçalves | RS"
 msgstr "Bento Gonçalves | RS"
 
-#: content/atelier-page.php:545
+#: content/legacy/experiences-cards-0.8.php:149
 msgctxt "atelier page text"
 msgid "Trip in August"
 msgstr "Viagem em agosto"
 
-#: content/atelier-page.php:549
+#: content/legacy/experiences-cards-0.8.php:153
 msgctxt "atelier page text"
 msgid "Technologies, trends and innovations that move the furniture industry."
 msgstr ""
 "Tecnologias, tendências e inovações que movimentam a indústria moveleira."
 
-#: content/atelier-page.php:554
+#: content/legacy/experiences-cards-0.8.php:158
 msgctxt "atelier page layer name"
 msgid "Caminho das Nuvens"
 msgstr "Caminho das Nuvens"
 
-#: content/atelier-page.php:556
+#: content/legacy/experiences-cards-0.8.php:160
 msgctxt "atelier page attribute"
 msgid "Caminho das Nuvens — Bom Retiro"
 msgstr "Caminho das Nuvens — Bom Retiro"
 
-#: content/atelier-page.php:561
+#: content/legacy/experiences-cards-0.8.php:165
 msgctxt "atelier page text"
 msgid "Prize draw · June 30"
 msgstr "Sorteio · 30 de junho"
 
-#: content/atelier-page.php:565
+#: content/legacy/experiences-cards-0.8.php:169
 msgctxt "atelier page text"
 msgid "Caminho das Nuvens"
 msgstr "Caminho das Nuvens"
 
-#: content/atelier-page.php:569
+#: content/legacy/experiences-cards-0.8.php:173
 msgctxt "atelier page text"
 msgid "Bom Retiro | SC"
 msgstr "Bom Retiro | SC"
 
-#: content/atelier-page.php:573
+#: content/legacy/experiences-cards-0.8.php:177
 msgctxt "atelier page text"
 msgid "Trip in September"
 msgstr "Viagem em setembro"
 
-#: content/atelier-page.php:577
+#: content/legacy/experiences-cards-0.8.php:181
 msgctxt "atelier page text"
 msgid ""
 "A lodging experience for two, with contemplation and a connection with "
@@ -8224,17 +8235,17 @@ msgstr ""
 "Uma experiência de hospedagem para duas pessoas, contemplação e conexão com "
 "a natureza."
 
-#: content/atelier-page.php:583
+#: content/atelier-page.php:445
 msgctxt "atelier page layer name"
 msgid "Final call"
 msgstr "Chamada final"
 
-#: content/atelier-page.php:587
+#: content/atelier-page.php:449
 msgctxt "atelier page text"
 msgid "The best experiences begin with <em>a connection</em>."
 msgstr "As melhores experiências começam com <em>uma conexão</em>."
 
-#: content/atelier-page.php:593
+#: content/atelier-page.php:455
 msgctxt "atelier page text"
 msgid ""
 "Not part of <em>Atelier Axell</em> yet? Sign up and discover the benefits of"
@@ -8243,27 +8254,27 @@ msgstr ""
 "Ainda não faz parte do <em>Atelier Axell</em>? Cadastre-se e descubra os "
 "benefícios de pertencer ao nosso clube."
 
-#: content/atelier-page.php:600
+#: content/atelier-page.php:462
 msgctxt "atelier page text"
 msgid "Join the Atelier"
 msgstr "Faça parte do Atelier"
 
-#: content/atelier-page.php:609 content/atelier-page.php:630
+#: content/atelier-page.php:471 content/atelier-page.php:492
 msgctxt "atelier page layer name"
 msgid "Benefits"
 msgstr "Benefícios"
 
-#: content/atelier-page.php:614
+#: content/atelier-page.php:476
 msgctxt "atelier page text"
 msgid "Benefits"
 msgstr "Benefícios"
 
-#: content/atelier-page.php:618
+#: content/atelier-page.php:480
 msgctxt "atelier page text"
 msgid "Rewards worthy of your <em>talent</em>."
 msgstr "Recompensas à altura do <em>talento</em>."
 
-#: content/atelier-page.php:624
+#: content/atelier-page.php:486
 msgctxt "atelier page text"
 msgid ""
 "From the bonus to the plaque, from early launches to trips. Every benefit "
@@ -8273,12 +8284,12 @@ msgstr ""
 "benefício foi desenhado para respeitar o ofício, o tempo e a influência do "
 "autor."
 
-#: content/atelier-page.php:631
+#: content/atelier-page.php:493
 msgctxt "atelier page layer name"
 msgid "Exclusive area"
 msgstr "Área exclusiva"
 
-#: content/atelier-page.php:632
+#: content/atelier-page.php:494
 msgctxt "atelier page text"
 msgid ""
 "<strong>Exclusive area</strong><br>History of recognition, registered "
@@ -8287,12 +8298,12 @@ msgstr ""
 "<strong>Área exclusiva</strong><br>Histórico de reconhecimento, projetos "
 "cadastrados e campanhas ativas em painel privado."
 
-#: content/atelier-page.php:635
+#: content/atelier-page.php:497
 msgctxt "atelier page layer name"
 msgid "Premium materials"
 msgstr "Materiais premium"
 
-#: content/atelier-page.php:636
+#: content/atelier-page.php:498
 msgctxt "atelier page text"
 msgid ""
 "<strong>Materials </strong><br>Catalogs, CAD blocks, technical manuals and a"
@@ -8301,12 +8312,12 @@ msgstr ""
 "<strong>Materiais </strong><br>Catálogos, blocos CAD, manuais técnicos e "
 "biblioteca completa de especificações."
 
-#: content/atelier-page.php:639
+#: content/atelier-page.php:501
 msgctxt "atelier page layer name"
 msgid "Priority support"
 msgstr "Apoio prioritário"
 
-#: content/atelier-page.php:640
+#: content/atelier-page.php:502
 msgctxt "atelier page text"
 msgid ""
 "<strong>Priority support</strong><br>Service from an Axell consultant "
@@ -8315,12 +8326,12 @@ msgstr ""
 "<strong>Apoio prioritário</strong><br>Atendimento com consultor Axell "
 "dedicado ao seu escritório, canal direto."
 
-#: content/atelier-page.php:643
+#: content/atelier-page.php:505
 msgctxt "atelier page layer name"
 msgid "Product consulting"
 msgstr "Consultoria de produto"
 
-#: content/atelier-page.php:644
+#: content/atelier-page.php:506
 msgctxt "atelier page text"
 msgid ""
 "<strong>Product consulting</strong><br>Specialized technical support for "
@@ -8329,12 +8340,12 @@ msgstr ""
 "<strong>Consultoria de produto</strong><br>Suporte técnico especializado "
 "para banheiras, SPAs e linhas completas."
 
-#: content/atelier-page.php:647
+#: content/atelier-page.php:509
 msgctxt "atelier page layer name"
 msgid "Early launches"
 msgstr "Lançamentos antecipados"
 
-#: content/atelier-page.php:648
+#: content/atelier-page.php:510
 msgctxt "atelier page text"
 msgid ""
 "<strong>Early launches</strong><br>Knowledge of novelties before the market,"
@@ -8343,12 +8354,12 @@ msgstr ""
 "<strong>Lançamentos antecipados</strong><br>Conhecimento de novidades antes "
 "do mercado, com pré-venda e amostras."
 
-#: content/atelier-page.php:651
+#: content/atelier-page.php:513
 msgctxt "atelier page layer name"
 msgid "Exclusive training"
 msgstr "Treinamentos exclusivos"
 
-#: content/atelier-page.php:652
+#: content/atelier-page.php:514
 msgctxt "atelier page text"
 msgid ""
 "<strong>Exclusive training</strong><br>Invitations to workshops, technical "
@@ -8357,12 +8368,12 @@ msgstr ""
 "<strong>Treinamentos exclusivos</strong><br>Convites para workshops, aulas "
 "técnicas e imersões de produto na fábrica."
 
-#: content/atelier-page.php:655
+#: content/atelier-page.php:517
 msgctxt "atelier page layer name"
 msgid "Digital member seal"
 msgstr "Selo digital de membro"
 
-#: content/atelier-page.php:656
+#: content/atelier-page.php:518
 msgctxt "atelier page text"
 msgid ""
 "<strong>Digital member seal</strong><br>Official Atelier Axell seal for your"
@@ -8371,12 +8382,12 @@ msgstr ""
 "<strong>Selo digital de membro</strong><br>Selo oficial Atelier Axell para "
 "site, redes sociais e materiais do escritório."
 
-#: content/atelier-page.php:659
+#: content/atelier-page.php:521
 msgctxt "atelier page layer name"
 msgid "Partner directory"
 msgstr "Diretório de parceiros"
 
-#: content/atelier-page.php:660
+#: content/atelier-page.php:522
 msgctxt "atelier page text"
 msgid ""
 "<strong>Partner directory</strong><br>Featured placement in social media and"
@@ -8385,12 +8396,12 @@ msgstr ""
 "<strong>Diretório de parceiros</strong><br>Destaque em divulgação em redes "
 "sociais e sites com assinatura profissional."
 
-#: content/atelier-page.php:663
+#: content/atelier-page.php:525
 msgctxt "atelier page layer name"
 msgid "Member plaque"
 msgstr "Placa de membro"
 
-#: content/atelier-page.php:664
+#: content/atelier-page.php:526
 msgctxt "atelier page text"
 msgid ""
 "<strong>Member plaque</strong><br>A unique piece, a work of art, engraved "
@@ -8399,62 +8410,62 @@ msgstr ""
 "<strong>Placa de membro</strong><br>Peça única, uma obra de arte, gravada "
 "com o nome do arquiteto."
 
-#: content/atelier-page.php:668
+#: content/atelier-page.php:530
 msgctxt "atelier page layer name"
 msgid "Awards"
 msgstr "Premiações"
 
-#: content/atelier-page.php:671
+#: content/atelier-page.php:533
 msgctxt "atelier page text"
 msgid "Club awards"
 msgstr "Premiações do clube"
 
-#: content/atelier-page.php:676
+#: content/atelier-page.php:538
 msgctxt "atelier page text"
 msgid "Vouchers"
 msgstr "Vouchers"
 
-#: content/atelier-page.php:680
+#: content/atelier-page.php:542
 msgctxt "atelier page text"
 msgid "Axell products"
 msgstr "Produtos Axell"
 
-#: content/atelier-page.php:684
+#: content/atelier-page.php:546
 msgctxt "atelier page text"
 msgid "Gastronomic experiences"
 msgstr "Experiências gastronômicas"
 
-#: content/atelier-page.php:688
+#: content/atelier-page.php:550
 msgctxt "atelier page text"
 msgid "Premium stays"
 msgstr "Hospedagens premium"
 
-#: content/atelier-page.php:692
+#: content/atelier-page.php:554
 msgctxt "atelier page text"
 msgid "Trips &amp; upgrades"
 msgstr "Viagens &amp; upgrades"
 
-#: content/atelier-page.php:696
+#: content/atelier-page.php:558
 msgctxt "atelier page text"
 msgid "Fairs &amp; events"
 msgstr "Feiras &amp; eventos"
 
-#: content/atelier-page.php:711
+#: content/atelier-page.php:573
 msgctxt "atelier page layer name"
 msgid "Editorial"
 msgstr "Editorial"
 
-#: content/atelier-page.php:716
+#: content/atelier-page.php:578
 msgctxt "atelier page text"
 msgid "Editorial"
 msgstr "Editorial"
 
-#: content/atelier-page.php:720
+#: content/atelier-page.php:582
 msgctxt "atelier page text"
 msgid "Your project with the <em>Axell</em> voice."
 msgstr "Seu projeto com a voz <em>Axell</em>."
 
-#: content/atelier-page.php:724
+#: content/atelier-page.php:586
 msgctxt "atelier page text"
 msgid ""
 "Axell turns your case into premium editorial content. A double gain: the "
@@ -8465,122 +8476,122 @@ msgstr ""
 "marca ganha prova social, e o parceiro ganha autoridade técnica e "
 "visibilidade qualificada."
 
-#: content/atelier-page.php:728
+#: content/atelier-page.php:590
 msgctxt "atelier page text"
 msgid "Editorial path"
 msgstr "Percurso editorial"
 
-#: content/atelier-page.php:733
+#: content/atelier-page.php:595
 msgctxt "atelier page text"
 msgid "Project submission"
 msgstr "Envio do projeto"
 
-#: content/atelier-page.php:737
+#: content/atelier-page.php:599
 msgctxt "atelier page text"
 msgid "Axell editorial curation"
 msgstr "Curadoria editorial Axell"
 
-#: content/atelier-page.php:741
+#: content/atelier-page.php:603
 msgctxt "atelier page text"
 msgid "Staged photography and interview"
 msgstr "Fotografia ambientada e entrevista"
 
-#: content/atelier-page.php:745
+#: content/atelier-page.php:607
 msgctxt "atelier page text"
 msgid "Axell multichannel publication"
 msgstr "Publicação multicanal Axell"
 
-#: content/atelier-page.php:749
+#: content/atelier-page.php:611
 msgctxt "atelier page text"
 msgid "Highlight in institutional campaigns"
 msgstr "Destaque em campanhas institucionais"
 
-#: content/atelier-page.php:756
+#: content/atelier-page.php:618
 msgctxt "atelier page text"
 msgid "Where the cases appear"
 msgstr "Onde os cases aparecem"
 
-#: content/atelier-page.php:760
+#: content/atelier-page.php:622
 msgctxt "atelier page layer name"
 msgid "Axell Instagram"
 msgstr "Instagram Axell"
 
-#: content/atelier-page.php:761
+#: content/atelier-page.php:623
 msgctxt "atelier page text"
 msgid "<strong>Axell Instagram</strong><br>Main feed"
 msgstr "<strong>Instagram Axell</strong><br>Feed principal"
 
-#: content/atelier-page.php:764
+#: content/atelier-page.php:626
 msgctxt "atelier page layer name"
 msgid "Atelier Instagram"
 msgstr "Instagram Atelier"
 
-#: content/atelier-page.php:765
+#: content/atelier-page.php:627
 msgctxt "atelier page text"
 msgid "<strong>Atelier Instagram</strong><br>The club's channel"
 msgstr "<strong>Instagram Atelier</strong><br>Canal do clube"
 
-#: content/atelier-page.php:768
+#: content/atelier-page.php:630
 msgctxt "atelier page layer name"
 msgid "Reels & video"
 msgstr "Reels & vídeo"
 
-#: content/atelier-page.php:769
+#: content/atelier-page.php:631
 msgctxt "atelier page text"
 msgid "<strong>Reels &amp; video</strong><br>Editorial motion"
 msgstr "<strong>Reels &amp; vídeo</strong><br>Motion editorial"
 
-#: content/atelier-page.php:772
+#: content/atelier-page.php:634
 msgctxt "atelier page layer name"
 msgid "Pinterest"
 msgstr "Pinterest"
 
-#: content/atelier-page.php:773
+#: content/atelier-page.php:635
 msgctxt "atelier page text"
 msgid "<strong>Pinterest</strong><br>Visual curation"
 msgstr "<strong>Pinterest</strong><br>Curadoria visual"
 
-#: content/atelier-page.php:776
+#: content/atelier-page.php:638
 msgctxt "atelier page layer name"
 msgid "Editorial site"
 msgstr "Site editorial"
 
-#: content/atelier-page.php:777
+#: content/atelier-page.php:639
 msgctxt "atelier page text"
 msgid "<strong>Editorial site</strong><br>Members' portfolio"
 msgstr "<strong>Site editorial</strong><br>Portfolio membros"
 
-#: content/atelier-page.php:780
+#: content/atelier-page.php:642
 msgctxt "atelier page layer name"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: content/atelier-page.php:781
+#: content/atelier-page.php:643
 msgctxt "atelier page text"
 msgid "<strong>Newsletter</strong><br>Monthly"
 msgstr "<strong>Newsletter</strong><br>Mensal"
 
-#: content/atelier-page.php:784
+#: content/atelier-page.php:646
 msgctxt "atelier page layer name"
 msgid "Printed catalog"
 msgstr "Catálogo impresso"
 
-#: content/atelier-page.php:785
+#: content/atelier-page.php:647
 msgctxt "atelier page text"
 msgid "<strong>Printed catalog</strong><br>Annual"
 msgstr "<strong>Catálogo impresso</strong><br>Anual"
 
-#: content/atelier-page.php:788
+#: content/atelier-page.php:650
 msgctxt "atelier page layer name"
 msgid "Partner press"
 msgstr "Imprensa parceira"
 
-#: content/atelier-page.php:789
+#: content/atelier-page.php:651
 msgctxt "atelier page text"
 msgid "<strong>Partner press</strong><br>Curation"
 msgstr "<strong>Imprensa parceira</strong><br>Curadoria"
 
-#: content/atelier-page.php:797
+#: content/atelier-page.php:659
 msgctxt "atelier page text"
 msgid ""
 "“Every project is a <em>chapter of content</em>. Every signature, a chapter "
@@ -8589,17 +8600,17 @@ msgstr ""
 "“Cada projeto é um <em>capítulo de conteúdo</em>. Cada assinatura, um "
 "capítulo da marca.”"
 
-#: content/atelier-page.php:803
+#: content/atelier-page.php:665
 msgctxt "atelier page layer name"
 msgid "Call strip"
 msgstr "Faixa de chamada"
 
-#: content/atelier-page.php:805
+#: content/atelier-page.php:667
 msgctxt "atelier page layer name"
 msgid "Call"
 msgstr "Chamada"
 
-#: content/atelier-page.php:808
+#: content/atelier-page.php:670
 msgctxt "atelier page text"
 msgid ""
 "There are professionals who turn the bath into a <em>work of art</em>, the "
@@ -8609,52 +8620,52 @@ msgstr ""
 "Há profissionais que transformam o banho em <em>obra</em>, o SPA em "
 "<em>poesia</em>, e o projeto em <em>memória</em>. Solicite sua adesão."
 
-#: content/atelier-page.php:812
+#: content/atelier-page.php:674
 msgctxt "atelier page layer name"
 msgid "Action"
 msgstr "Ação"
 
-#: content/atelier-page.php:815
+#: content/atelier-page.php:677
 msgctxt "atelier page text"
 msgid "I want to join"
 msgstr "Quero fazer parte"
 
-#: content/atelier-page.php:823
+#: content/atelier-page.php:685
 msgctxt "atelier page layer name"
 msgid "Membership"
 msgstr "Adesão"
 
-#: content/atelier-page.php:823
+#: content/atelier-page.php:685
 msgctxt "atelier page label"
 msgid "Your authorship has a name and a form"
 msgstr "Sua autoria tem nome e forma"
 
-#: content/atelier-page.php:824
+#: content/atelier-page.php:686
 msgctxt "atelier page attribute"
 msgid "Your authorship has a name and a form"
 msgstr "Sua autoria tem nome e forma"
 
-#: content/atelier-page.php:827
+#: content/atelier-page.php:689
 msgctxt "atelier page layer name"
 msgid "How to apply"
 msgstr "Como solicitar"
 
-#: content/atelier-page.php:827
+#: content/atelier-page.php:689
 msgctxt "atelier page label"
 msgid "How to request membership"
 msgstr "Como solicitar a adesão"
 
-#: content/atelier-page.php:828
+#: content/atelier-page.php:690
 msgctxt "atelier page attribute"
 msgid "How to request membership"
 msgstr "Como solicitar a adesão"
 
-#: content/atelier-page.php:833
+#: content/atelier-page.php:695
 msgctxt "atelier page text"
 msgid "Your authorship has <em>a name and a form</em>."
 msgstr "Sua autoria tem <em>nome e forma</em>."
 
-#: content/atelier-page.php:837
+#: content/atelier-page.php:699
 msgctxt "atelier page text"
 msgid ""
 "The invitation is open. Fill in your registration and the Axell curators "
@@ -8665,292 +8676,292 @@ msgstr ""
 "com atenção a cada profissional. Após a aprovação, seu acesso ao clube é "
 "liberado."
 
-#: content/atelier-page.php:842
+#: content/atelier-page.php:704
 msgctxt "atelier page text"
 msgid "Registration subject to approval by the Axell curators."
 msgstr "Cadastro sujeito à aprovação da curadoria Axell."
 
-#: content/atelier-page.php:846
+#: content/atelier-page.php:708
 msgctxt "atelier page text"
 msgid "Exclusive area unlocked after validation of the professional profile."
 msgstr "Área exclusiva liberada após validação do perfil profissional."
 
-#: content/atelier-page.php:850
+#: content/atelier-page.php:712
 msgctxt "atelier page text"
 msgid "Benefits, bonuses and campaigns follow the program's current rules."
 msgstr "Benefícios, bônus e campanhas seguem as regras vigentes do programa."
 
-#: content/atelier-page.php:854
+#: content/atelier-page.php:716
 msgctxt "atelier page text"
 msgid "Your data is handled in accordance with the LGPD."
 msgstr "Seus dados são tratados conforme a LGPD."
 
-#: content/atelier-page.php:863
+#: content/atelier-page.php:725
 msgctxt "atelier page text"
 msgid "Authorship"
 msgstr "Autoria"
 
-#: content/atelier-page.php:866
+#: content/atelier-page.php:728
 msgctxt "atelier page text"
 msgid "Full name"
 msgstr "Nome completo"
 
-#: content/atelier-page.php:869
+#: content/atelier-page.php:731
 msgctxt "atelier page label"
 msgid "How should we address you?"
 msgstr "Como devemos chamá-lo(a)?"
 
-#: content/atelier-page.php:870
+#: content/atelier-page.php:732
 msgctxt "atelier page attribute"
 msgid "How should we address you?"
 msgstr "Como devemos chamá-lo(a)?"
 
-#: content/atelier-page.php:876
+#: content/atelier-page.php:738
 msgctxt "atelier page text"
 msgid "Office / Studio"
 msgstr "Escritório / Ateliê"
 
-#: content/atelier-page.php:879
+#: content/atelier-page.php:741
 msgctxt "atelier page label"
 msgid "Office name"
 msgstr "Nome do escritório"
 
-#: content/atelier-page.php:880
+#: content/atelier-page.php:742
 msgctxt "atelier page attribute"
 msgid "Office name"
 msgstr "Nome do escritório"
 
-#: content/atelier-page.php:886
+#: content/atelier-page.php:748
 msgctxt "atelier page text"
 msgid "Professional e-mail"
 msgstr "E-mail profissional"
 
-#: content/atelier-page.php:889
+#: content/atelier-page.php:751
 msgctxt "atelier page label"
 msgid "you@office.com"
 msgstr "voce@escritorio.com.br"
 
-#: content/atelier-page.php:890
+#: content/atelier-page.php:752
 msgctxt "atelier page attribute"
 msgid "you@office.com"
 msgstr "voce@escritorio.com.br"
 
-#: content/atelier-page.php:896
+#: content/atelier-page.php:758
 msgctxt "atelier page text"
 msgid "Phone"
 msgstr "Telefone"
 
-#: content/atelier-page.php:906
+#: content/atelier-page.php:768
 msgctxt "atelier page text"
 msgid "Registration (CAU / CREA / ABD)"
 msgstr "Registro (CAU / CREA / ABD)"
 
-#: content/atelier-page.php:916
+#: content/atelier-page.php:778
 msgctxt "atelier page text"
 msgid "Main field of work"
 msgstr "Atuação principal"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "Select an option"
 msgstr "Selecione uma opção"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "High-end residential architecture"
 msgstr "Arquitetura residencial de alto padrão"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "Interior design"
 msgstr "Design de interiores"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "Corporate / hospitality architecture"
 msgstr "Arquitetura corporativa / hospitalidade"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "Wellness · Spa · Hospitality"
 msgstr "Wellness · Spa · Hotelaria"
 
-#: content/atelier-page.php:919
+#: content/atelier-page.php:781
 msgctxt "atelier page label"
 msgid "Other"
 msgstr "Outros"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page attribute"
 msgid "Select an option"
 msgstr "Selecione uma opção"
 
-#: content/atelier-page.php:926
+#: content/atelier-page.php:788
 msgctxt "atelier page text"
 msgid "Portfolio (URL)"
 msgstr "Portfólio (URL)"
 
-#: content/atelier-page.php:929
+#: content/atelier-page.php:791
 msgctxt "atelier page label"
 msgid "https://…"
 msgstr "https://…"
 
-#: content/atelier-page.php:930
+#: content/atelier-page.php:792
 msgctxt "atelier page attribute"
 msgid "https://…"
 msgstr "https://…"
 
-#: content/atelier-page.php:934
+#: content/atelier-page.php:796
 msgctxt "atelier page text"
 msgid "Website, Instagram or drive with projects."
 msgstr "Site, Instagram ou drive com projetos."
 
-#: content/atelier-page.php:941
+#: content/atelier-page.php:803
 msgctxt "atelier page text"
 msgid "Document"
 msgstr "Documento"
 
-#: content/atelier-page.php:944
+#: content/atelier-page.php:806
 msgctxt "atelier page text"
 msgid "Registration type"
 msgstr "Tipo de cadastro"
 
-#: content/atelier-page.php:947
+#: content/atelier-page.php:809
 msgctxt "atelier page label"
 msgid "Select"
 msgstr "Selecione"
 
-#: content/atelier-page.php:947
+#: content/atelier-page.php:809
 msgctxt "atelier page label"
 msgid "Individual · CPF"
 msgstr "Pessoa Física · CPF"
 
-#: content/atelier-page.php:947
+#: content/atelier-page.php:809
 msgctxt "atelier page label"
 msgid "Legal entity · CNPJ"
 msgstr "Pessoa Jurídica · CNPJ"
 
-#: content/atelier-page.php:948
+#: content/atelier-page.php:810
 msgctxt "atelier page attribute"
 msgid "Select"
 msgstr "Selecione"
 
-#: content/atelier-page.php:954
+#: content/atelier-page.php:816
 msgctxt "atelier page text"
 msgid "CPF or CNPJ"
 msgstr "CPF ou CNPJ"
 
-#: content/atelier-page.php:962
+#: content/atelier-page.php:824
 msgctxt "atelier page text"
 msgid "Used for issuing bonuses and the invoice."
 msgstr "Utilizado para emissão de bônus e nota fiscal."
 
-#: content/atelier-page.php:969
+#: content/atelier-page.php:831
 msgctxt "atelier page text"
 msgid "Office address"
 msgstr "Endereço do escritório"
 
-#: content/atelier-page.php:978
+#: content/atelier-page.php:840
 msgctxt "atelier page text"
 msgid "Street"
 msgstr "Logradouro"
 
-#: content/atelier-page.php:981
+#: content/atelier-page.php:843
 msgctxt "atelier page label"
 msgid "Street, Avenue, Alley…"
 msgstr "Rua, Avenida, Alameda…"
 
-#: content/atelier-page.php:982
+#: content/atelier-page.php:844
 msgctxt "atelier page attribute"
 msgid "Street, Avenue, Alley…"
 msgstr "Rua, Avenida, Alameda…"
 
-#: content/atelier-page.php:988
+#: content/atelier-page.php:850
 msgctxt "atelier page text"
 msgid "Number"
 msgstr "Número"
 
-#: content/atelier-page.php:998
+#: content/atelier-page.php:860
 msgctxt "atelier page text"
 msgid "Address line 2"
 msgstr "Complemento"
 
-#: content/atelier-page.php:1001
+#: content/atelier-page.php:863
 msgctxt "atelier page label"
 msgid "Suite, floor, unit"
 msgstr "Sala, andar, conjunto"
 
-#: content/atelier-page.php:1002
+#: content/atelier-page.php:864
 msgctxt "atelier page attribute"
 msgid "Suite, floor, unit"
 msgstr "Sala, andar, conjunto"
 
-#: content/atelier-page.php:1008
+#: content/atelier-page.php:870
 msgctxt "atelier page text"
 msgid "Neighborhood"
 msgstr "Bairro"
 
-#: content/atelier-page.php:1011
+#: content/atelier-page.php:873
 msgctxt "atelier page label"
 msgid "Neighborhood"
 msgstr "Bairro"
 
-#: content/atelier-page.php:1012
+#: content/atelier-page.php:874
 msgctxt "atelier page attribute"
 msgid "Neighborhood"
 msgstr "Bairro"
 
-#: content/atelier-page.php:1018
+#: content/atelier-page.php:880
 msgctxt "atelier page text"
 msgid "Landmark"
 msgstr "Referência"
 
-#: content/atelier-page.php:1021
+#: content/atelier-page.php:883
 msgctxt "atelier page label"
 msgid "Near…"
 msgstr "Próximo a…"
 
-#: content/atelier-page.php:1022
+#: content/atelier-page.php:884
 msgctxt "atelier page attribute"
 msgid "Near…"
 msgstr "Próximo a…"
 
-#: content/atelier-page.php:1028
+#: content/atelier-page.php:890
 msgctxt "atelier page text"
 msgid "State"
 msgstr "UF"
 
-#: content/atelier-page.php:1038
+#: content/atelier-page.php:900
 msgctxt "atelier page text"
 msgid "City"
 msgstr "Cidade"
 
-#: content/atelier-page.php:1041
+#: content/atelier-page.php:903
 msgctxt "atelier page label"
 msgid "São Paulo"
 msgstr "São Paulo"
 
-#: content/atelier-page.php:1042
+#: content/atelier-page.php:904
 msgctxt "atelier page attribute"
 msgid "São Paulo"
 msgstr "São Paulo"
 
-#: content/atelier-page.php:1048
+#: content/atelier-page.php:910
 msgctxt "atelier page text"
 msgid "Postal code"
 msgstr "CEP"
 
-#: content/atelier-page.php:1059
+#: content/atelier-page.php:921
 msgctxt "atelier page text"
 msgid "Partner stores"
 msgstr "Lojas parceiras"
 
-#: content/atelier-page.php:1060
+#: content/atelier-page.php:922
 msgctxt "atelier page text"
 msgid "Where do you usually specify Axell?"
 msgstr "Onde você costuma especificar Axell?"
 
-#: content/atelier-page.php:1064
+#: content/atelier-page.php:926
 msgctxt "atelier page text"
 msgid ""
 "List up to <strong>five</strong> partner resellers or showrooms you work "
@@ -8960,41 +8971,41 @@ msgstr ""
 "você trabalha. Preencha apenas o que fizer sentido. Os campos vazios podem "
 "ficar em branco."
 
-#: content/atelier-page.php:1069 content/atelier-page.php:1079
-#: content/atelier-page.php:1089 content/atelier-page.php:1099
-#: content/atelier-page.php:1109
+#: content/atelier-page.php:931 content/atelier-page.php:941
+#: content/atelier-page.php:951 content/atelier-page.php:961
+#: content/atelier-page.php:971
 msgctxt "atelier page label"
 msgid "Store name · city"
 msgstr "Nome da loja · cidade"
 
-#: content/atelier-page.php:1070 content/atelier-page.php:1080
-#: content/atelier-page.php:1090 content/atelier-page.php:1100
-#: content/atelier-page.php:1110
+#: content/atelier-page.php:932 content/atelier-page.php:942
+#: content/atelier-page.php:952 content/atelier-page.php:962
+#: content/atelier-page.php:972
 msgctxt "atelier page attribute"
 msgid "Store name · city"
 msgstr "Nome da loja · cidade"
 
-#: content/atelier-page.php:1076
+#: content/atelier-page.php:938
 msgctxt "atelier page text"
 msgid "Partner store 2"
 msgstr "Loja parceira 2"
 
-#: content/atelier-page.php:1086
+#: content/atelier-page.php:948
 msgctxt "atelier page text"
 msgid "Partner store 3"
 msgstr "Loja parceira 3"
 
-#: content/atelier-page.php:1096
+#: content/atelier-page.php:958
 msgctxt "atelier page text"
 msgid "Partner store 4"
 msgstr "Loja parceira 4"
 
-#: content/atelier-page.php:1106
+#: content/atelier-page.php:968
 msgctxt "atelier page text"
 msgid "Partner store 5"
 msgstr "Loja parceira 5"
 
-#: content/atelier-page.php:1117
+#: content/atelier-page.php:979
 msgctxt "atelier page text"
 msgid ""
 "I have read and agree to the <a href=\"/atelier/regulamento/\" "
@@ -9007,12 +9018,12 @@ msgstr ""
 "Axell</a> e com o tratamento dos meus dados conforme a Política de "
 "Privacidade e a LGPD."
 
-#: content/atelier-page.php:1124
+#: content/atelier-page.php:986
 msgctxt "atelier page text"
 msgid "Submit"
 msgstr "Enviar"
 
-#: content/atelier-page.php:1129
+#: content/atelier-page.php:991
 msgctxt "atelier page text"
 msgid ""
 "By submitting, you agree to receive communications from Atelier Axell. "
@@ -9021,12 +9032,12 @@ msgstr ""
 "Ao enviar, você concorda em receber comunicações do Atelier Axell. Cadastro "
 "sujeito à aprovação da curadoria Axell."
 
-#: content/atelier-page.php:1137
+#: content/atelier-page.php:999
 msgctxt "atelier page text"
 msgid "Your request has been sent."
 msgstr "Sua solicitação foi enviada."
 
-#: content/atelier-page.php:1141
+#: content/atelier-page.php:1003
 msgctxt "atelier page text"
 msgid ""
 "The Axell curators will contact you soon with the next step. Welcome to the "
@@ -9035,7 +9046,7 @@ msgstr ""
 "A curadoria Axell entrará em contato em breve com o próximo passo. Bem-"
 "vindo(a) ao Atelier."
 
-#: content/atelier-page.php:1149
+#: content/atelier-page.php:1011
 msgctxt "atelier page text"
 msgid "We could not send your request. Please try again in a moment."
 msgstr ""
@@ -9245,47 +9256,47 @@ msgctxt "atelier footer menu label"
 msgid "Club regulation"
 msgstr "Regulamento do clube"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "Select an option"
 msgstr "Selecione uma opção"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "High-end residential architecture"
 msgstr "Arquitetura residencial de alto padrão"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "Interior design"
 msgstr "Design de interiores"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "Corporate / hospitality architecture"
 msgstr "Arquitetura corporativa / hospitalidade"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "Wellness · Spa · Hospitality"
 msgstr "Wellness · Spa · Hotelaria"
 
-#: content/atelier-page.php:920
+#: content/atelier-page.php:782
 msgctxt "atelier page text"
 msgid "Other"
 msgstr "Outros"
 
-#: content/atelier-page.php:948
+#: content/atelier-page.php:810
 msgctxt "atelier page text"
 msgid "Select"
 msgstr "Selecione"
 
-#: content/atelier-page.php:948
+#: content/atelier-page.php:810
 msgctxt "atelier page text"
 msgid "Individual · CPF"
 msgstr "Pessoa Física · CPF"
 
-#: content/atelier-page.php:948
+#: content/atelier-page.php:810
 msgctxt "atelier page text"
 msgid "Legal entity · CNPJ"
 msgstr "Pessoa Jurídica · CNPJ"
@@ -9686,3 +9697,208 @@ msgctxt "atelier form text"
 msgid "We could not send your request. Please try again in a moment."
 msgstr ""
 "Não foi possível enviar sua solicitação. Tente novamente em instantes."
+
+#: content/experiences.php:19
+msgctxt "experience title"
+msgid "Revestir"
+msgstr "Revestir"
+
+#: content/experiences.php:20
+msgctxt "experience description"
+msgid ""
+"An immersion in the main trends, launches and innovations in coverings and "
+"finishes."
+msgstr ""
+"Uma imersão nas principais tendências, lançamentos e inovações em "
+"revestimentos e acabamentos."
+
+#: content/experiences.php:21 content/experiences.php:31
+msgctxt "experience city"
+msgid "São Paulo"
+msgstr "São Paulo"
+
+#: content/experiences.php:25
+msgctxt "experience image alt"
+msgid "Revestir — São Paulo"
+msgstr "Revestir — São Paulo"
+
+#: content/experiences.php:29
+msgctxt "experience title"
+msgid "FEICON"
+msgstr "FEICON"
+
+#: content/experiences.php:30
+msgctxt "experience description"
+msgid ""
+"A meeting with the main novelties, technologies and solutions of the "
+"construction industry."
+msgstr ""
+"O encontro com as principais novidades, tecnologias e soluções da indústria "
+"da construção."
+
+#: content/experiences.php:35
+msgctxt "experience image alt"
+msgid "FEICON — São Paulo"
+msgstr "FEICON — São Paulo"
+
+#: content/experiences.php:39
+msgctxt "experience title"
+msgid "ADIT ARQUIT 2027"
+msgstr "ADIT ARQUIT 2027"
+
+#: content/experiences.php:40
+msgctxt "experience description"
+msgid ""
+"Inspiration, knowledge and connections on architecture, real estate and "
+"urban development."
+msgstr ""
+"Inspiração, conhecimento e conexões sobre arquitetura, mercado imobiliário e"
+" desenvolvimento urbano."
+
+#: content/experiences.php:41
+msgctxt "experience city"
+msgid "Rio de Janeiro"
+msgstr "Rio de Janeiro"
+
+#: content/experiences.php:45
+msgctxt "experience image alt"
+msgid "ADIT ARQUIT — Rio de Janeiro"
+msgstr "ADIT ARQUIT — Rio de Janeiro"
+
+#: content/experiences.php:49
+msgctxt "experience title"
+msgid "Salão de Gramado"
+msgstr "Salão de Gramado"
+
+#: content/experiences.php:50
+msgctxt "experience description"
+msgid ""
+"A meeting with design, creativity and the novelties of the furniture and "
+"decor world."
+msgstr ""
+"Um encontro com o design, a criatividade e as novidades do universo do "
+"mobiliário e da decoração."
+
+#: content/experiences.php:51
+msgctxt "experience city"
+msgid "Gramado"
+msgstr "Gramado"
+
+#: content/experiences.php:55
+msgctxt "experience image alt"
+msgid "Salão de Gramado — Gramado"
+msgstr "Salão de Gramado — Gramado"
+
+#: content/experiences.php:59
+msgctxt "experience title"
+msgid "FIMMA"
+msgstr "FIMMA"
+
+#: content/experiences.php:60
+msgctxt "experience description"
+msgid "Technologies, trends and innovations that move the furniture industry."
+msgstr ""
+"Tecnologias, tendências e inovações que movimentam a indústria moveleira."
+
+#: content/experiences.php:61
+msgctxt "experience city"
+msgid "Bento Gonçalves"
+msgstr "Bento Gonçalves"
+
+#: content/experiences.php:65
+msgctxt "experience image alt"
+msgid "FIMMA — Bento Gonçalves"
+msgstr "FIMMA — Bento Gonçalves"
+
+#: content/experiences.php:69
+msgctxt "experience title"
+msgid "Caminho das Nuvens"
+msgstr "Caminho das Nuvens"
+
+#: content/experiences.php:70
+msgctxt "experience description"
+msgid ""
+"A lodging experience for two, with contemplation and a connection with "
+"nature."
+msgstr ""
+"Uma experiência de hospedagem para duas pessoas, contemplação e conexão com "
+"a natureza."
+
+#: content/experiences.php:71
+msgctxt "experience city"
+msgid "Bom Retiro"
+msgstr "Bom Retiro"
+
+#: content/experiences.php:75
+msgctxt "experience image alt"
+msgid "Caminho das Nuvens — Bom Retiro"
+msgstr "Caminho das Nuvens — Bom Retiro"
+
+#: includes/class-experience-bindings.php:43
+#: includes/class-experiences.php:101 build/experiences/editor.js:3
+msgid "Experience"
+msgstr "Experiência"
+
+#. translators: %s: the draw date, e.g. "January 20" (see the date format).
+#. translators: %s: the draw date, e.g. "January 20".
+#: includes/class-experience-bindings.php:126 build/experiences/editor.js:2
+#, php-format, js-format
+msgctxt "experience draw label"
+msgid "Prize draw · %s"
+msgstr "Sorteio · %s"
+
+#: includes/class-experience-bindings.php:127 build/experiences/editor.js:2
+msgctxt "experience draw date format"
+msgid "F j"
+msgstr "j \\d\\e F"
+
+#. translators: %s: the month name, e.g. "February".
+#: includes/class-experience-bindings.php:144 build/experiences/editor.js:3
+#, php-format, js-format
+msgctxt "experience trip label"
+msgid "Trip in %s"
+msgstr "Viagem em %s"
+
+#: includes/class-experiences.php:100 includes/class-experiences.php:104
+#: build/experiences/editor.js:3
+msgid "Experiences"
+msgstr "Experiências"
+
+#: includes/class-experiences.php:102
+msgid "Add new experience"
+msgstr "Adicionar nova experiência"
+
+#: includes/class-experiences.php:103
+msgid "Edit experience"
+msgstr "Editar experiência"
+
+#: includes/class-experiences.php:119
+msgid "Describe the experience."
+msgstr "Descreva a experiência."
+
+#: includes/class-experiences.php:289 build/experiences/editor.js:3
+msgid "Draw date"
+msgstr "Data do sorteio"
+
+#: build/experiences/editor.js:3
+msgid "Shows the experiences, ordered by draw date."
+msgstr "Mostra as experiências, ordenadas pela data do sorteio."
+
+#: build/experiences/editor.js:3
+msgid "Trip month"
+msgstr "Mês da viagem"
+
+#: content/atelier-page.php:413
+msgctxt "atelier page layer name"
+msgid "Experiences"
+msgstr "Experiências"
+
+#: includes/class-experiences-migration.php:195
+msgid ""
+"The Experiences section of the Atelier page was edited by hand, so it was "
+"not switched to the experiences list. Replace it with a Query Loop of the "
+"\"Experiences\" variation to manage it from Atelier › Experiences."
+msgstr ""
+"A seção Experiências da página do Atelier foi editada à mão, por isso não "
+"foi trocada pela lista de experiências. Substitua-a por um Query Loop da "
+"variação \"Experiências\" para gerenciá-la em Atelier › Experiências."

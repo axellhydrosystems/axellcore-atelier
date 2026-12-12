@@ -85,6 +85,9 @@ final class Plugin {
 		Reseller_Store::register_hooks();
 		Resellers_Rest::instance()->register_hooks();
 		Resellers_Admin::instance()->register_hooks();
+		Experiences::instance()->register_hooks();
+		Experience_Bindings::register_hooks();
+		Experiences_Migration::register_hooks();
 		Seo::instance()->register_hooks();
 		Rest::instance()->register_hooks();
 		Options_Rest::instance()->register_hooks();

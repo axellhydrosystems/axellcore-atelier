@@ -21,6 +21,7 @@ const extraEntriesByConfig = [
 		'admin/members-export/index': src( 'admin/members-export/index.ts' ),
 		'admin/resellers/index': src( 'admin/resellers/index.tsx' ),
 		'reveal/index': src( 'reveal/index.tsx' ),
+		'experiences/editor': src( 'experiences/editor.ts' ),
 		'reveal/frontend': src( 'reveal/style.scss' ),
 		'inline-icon/index': src( 'inline-icon/index.tsx' ),
 		'block-styles/frontend': src( 'block-styles/style.scss' ),
