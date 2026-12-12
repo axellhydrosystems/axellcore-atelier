@@ -20,7 +20,7 @@
 			"step": "unzip",
 			"zipFile": {
 				"resource": "url",
-				"url": "https://github.com/axellhydrosystems/axellcore-atelier/releases/download/0.7.0/axellcore-atelier.0.7.0-pt_BR.zip"
+				"url": "https://github.com/axellhydrosystems/axellcore-atelier/releases/download/0.8.0/axellcore-atelier.0.8.0-pt_BR.zip"
 			},
 			"extractToPath": "/wordpress/wp-content/languages/plugins"
 		},
@@ -44,7 +44,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://github.com/axellhydrosystems/axellcore-atelier/releases/download/0.7.0/axellcore-atelier.0.7.0.zip"
+				"url": "https://github.com/axellhydrosystems/axellcore-atelier/releases/download/0.8.0/axellcore-atelier.0.8.0.zip"
 			},
 			"options": { "activate": true }
 		},
