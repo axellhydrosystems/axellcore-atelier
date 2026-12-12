@@ -109,7 +109,8 @@ export default function ControlElement(
 				placeholder:
 					editing?.active && placeholder
 						? undefined
-						: placeholder || __( 'Optional placeholder…', 'axellcore-atelier' ),
+						: placeholder ||
+							__( 'Optional placeholder…', 'axellcore-atelier' ),
 				value: editing && ! editing.active ? '' : placeholder,
 				onFocus: () => editing?.set( true ),
 				onBlur: () => editing?.set( false ),

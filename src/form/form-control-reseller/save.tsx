@@ -3,7 +3,9 @@ import type { BlockSaveProps } from '@wordpress/blocks';
 import { autocompleteMarkup } from '../form-control/autocomplete-markup';
 import { RESELLER_POST_TYPE, RESELLER_TEMPLATE } from './constants';
 
-export default function save( { attributes }: BlockSaveProps< ResellerAttributes > ) {
+export default function save( {
+	attributes,
+}: BlockSaveProps< ResellerAttributes > ) {
 	const blockProps = useBlockProps.save();
 	return autocompleteMarkup( {
 		blockProps,

@@ -36,7 +36,11 @@ function isPageLink( link: HTMLAnchorElement ): boolean {
 	if ( link.matches( LINK ) ) {
 		return true;
 	}
-	if ( ! state.pageUrl || link.target === '_top' || link.hasAttribute( 'download' ) ) {
+	if (
+		! state.pageUrl ||
+		link.target === '_top' ||
+		link.hasAttribute( 'download' )
+	) {
 		return false;
 	}
 	const page = new URL( state.pageUrl, window.location.href );
@@ -65,7 +69,9 @@ function hashTarget(): string | null {
 	if ( hash === name ) {
 		return '';
 	}
-	return hash.endsWith( '/' + name ) ? hash.slice( 0, -name.length - 1 ) : null;
+	return hash.endsWith( '/' + name )
+		? hash.slice( 0, -name.length - 1 )
+		: null;
 }
 
 /**
@@ -100,7 +106,10 @@ function setHash() {
 	window.history.replaceState(
 		window.history.state,
 		'',
-		window.location.pathname + window.location.search + '#' + encodeURI( hash )
+		window.location.pathname +
+			window.location.search +
+			'#' +
+			encodeURI( hash )
 	);
 }
 
@@ -199,7 +208,8 @@ function load(): Promise< void > {
 			if ( ! body ) {
 				return;
 			}
-			const root = body.shadowRoot ?? body.attachShadow( { mode: 'open' } );
+			const root =
+				body.shadowRoot ?? body.attachShadow( { mode: 'open' } );
 			// In this order: linear.css's layer comes after regulation.css's.
 			const links = state.cssUrls.map( ( href ) => {
 				const link = document.createElement( 'link' );
@@ -216,9 +226,9 @@ function load(): Promise< void > {
 			root.replaceChildren( ...links, doc );
 			// Index links scroll inside the dialog, not the landing.
 			root.addEventListener( 'click', ( event ) => {
-				const anchor = ( event.target as Element ).closest< HTMLAnchorElement >(
-					'a[href^="#"]'
-				);
+				const anchor = (
+					event.target as Element
+				 ).closest< HTMLAnchorElement >( 'a[href^="#"]' );
 				const id = anchor?.getAttribute( 'href' )?.slice( 1 );
 				const section = id ? root.getElementById( id ) : null;
 				if ( section ) {

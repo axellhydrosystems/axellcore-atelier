@@ -42,11 +42,19 @@ function post( data: Params ): Promise< BatchResult > {
 		}
 	} );
 	body.append( 'security', cfg!.nonce );
-	return fetch( cfg!.ajaxUrl, { method: 'POST', credentials: 'same-origin', body } )
+	return fetch( cfg!.ajaxUrl, {
+		method: 'POST',
+		credentials: 'same-origin',
+		body,
+	} )
 		.then( ( response ) => response.json() )
 		.then( ( json ) => {
 			if ( ! json.success ) {
-				throw new Error( json.data && json.data.message ? json.data.message : cfg!.i18n.error );
+				throw new Error(
+					json.data && json.data.message
+						? json.data.message
+						: cfg!.i18n.error
+				);
 			}
 			return json.data as BatchResult;
 		} );
@@ -62,7 +70,11 @@ function setBar( root: HTMLElement, percent: number ) {
 	( bar.firstElementChild as HTMLElement ).style.width = percent + '%';
 }
 
-function el< K extends keyof HTMLElementTagNameMap >( tag: K, text?: string, className?: string ): HTMLElementTagNameMap[ K ] {
+function el< K extends keyof HTMLElementTagNameMap >(
+	tag: K,
+	text?: string,
+	className?: string
+): HTMLElementTagNameMap[ K ] {
 	const node = document.createElement( tag );
 	if ( text !== undefined ) {
 		node.textContent = text;
@@ -77,7 +89,11 @@ function el< K extends keyof HTMLElementTagNameMap >( tag: K, text?: string, cla
 function enhanceColumns( select: HTMLSelectElement ) {
 	const field = el( 'div', undefined, 'aa-export-tokens' );
 	const list = el( 'ul', undefined, 'aa-export-tokens__chips' );
-	const placeholder = el( 'span', select.dataset.placeholder, 'aa-export-tokens__placeholder' );
+	const placeholder = el(
+		'span',
+		select.dataset.placeholder,
+		'aa-export-tokens__placeholder'
+	);
 	const menu = el( 'ul', undefined, 'aa-export-tokens__menu' );
 	menu.hidden = true;
 	menu.setAttribute( 'role', 'listbox' );
@@ -87,7 +103,9 @@ function enhanceColumns( select: HTMLSelectElement ) {
 	toggle.setAttribute( 'aria-expanded', 'false' );
 	toggle.appendChild( list );
 	toggle.appendChild( placeholder );
-	const label = select.id ? document.querySelector( 'label[for="' + select.id + '"]' ) : null;
+	const label = select.id
+		? document.querySelector( 'label[for="' + select.id + '"]' )
+		: null;
 	if ( label ) {
 		label.id = select.id + '-label';
 		toggle.setAttribute( 'aria-labelledby', label.id );
@@ -158,28 +176,39 @@ function enhanceColumns( select: HTMLSelectElement ) {
 }
 
 /* ---------- Export ---------- */
-const exportForm = document.getElementById( 'aa-export' ) as HTMLFormElement | null;
+const exportForm = document.getElementById(
+	'aa-export'
+) as HTMLFormElement | null;
 if ( cfg && exportForm ) {
-	document.querySelectorAll< HTMLSelectElement >( 'select.aa-export-columns' ).forEach( enhanceColumns );
+	document
+		.querySelectorAll< HTMLSelectElement >( 'select.aa-export-columns' )
+		.forEach( enhanceColumns );
 
 	const exportProgress = byId( 'aa-export-progress' );
 	const status = byId( 'aa-export-status' );
-	const runExport = ( params: Params, page: number, token: string ): Promise< unknown > =>
-		post( Object.assign( {}, params, { page, token } ) ).then( ( result ) => {
-			setBar( exportProgress, result.percent );
-			if ( result.url ) {
-				window.location.href = result.url;
-				return new Promise( ( resolve ) => {
-					window.setTimeout( resolve, 1500 );
-				} );
+	const runExport = (
+		params: Params,
+		page: number,
+		token: string
+	): Promise< unknown > =>
+		post( Object.assign( {}, params, { page, token } ) ).then(
+			( result ) => {
+				setBar( exportProgress, result.percent );
+				if ( result.url ) {
+					window.location.href = result.url;
+					return new Promise( ( resolve ) => {
+						window.setTimeout( resolve, 1500 );
+					} );
+				}
+				return runExport( params, page + 1, result.token );
 			}
-			return runExport( params, page + 1, result.token );
-		} );
+		);
 
 	exportForm.addEventListener( 'submit', ( event ) => {
 		event.preventDefault();
 		const fields = new FormData( exportForm );
-		const list = ( name: string ) => fields.getAll( name + '[]' ).map( String );
+		const list = ( name: string ) =>
+			fields.getAll( name + '[]' ).map( String );
 		const params: Params = {
 			action: cfg.action,
 			columns: list( 'columns' ),
@@ -189,7 +218,9 @@ if ( cfg && exportForm ) {
 			focuses: list( 'focuses' ),
 			since: String( fields.get( 'since' ) || '' ),
 		};
-		const button = exportForm.querySelector( 'button[type="submit"]' ) as HTMLButtonElement;
+		const button = exportForm.querySelector(
+			'button[type="submit"]'
+		) as HTMLButtonElement;
 		button.disabled = true;
 		exportForm.classList.add( 'is-running' );
 		exportProgress.hidden = false;

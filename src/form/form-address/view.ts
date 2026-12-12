@@ -94,7 +94,11 @@ function countryOf( context: ControlContext ): string {
 		return context.fixedCountry.toUpperCase();
 	}
 	const s = state as unknown as AddressState;
-	return ( s.values[ `${ context.form }|${ context.countryField || 'country' }` ] || '' ).toUpperCase();
+	return (
+		s.values[
+			`${ context.form }|${ context.countryField || 'country' }`
+		] || ''
+	).toUpperCase();
 }
 
 const { state } = store( 'axell/address', {
@@ -107,16 +111,23 @@ const { state } = store( 'axell/address', {
 		},
 		/** The state control shows a list (the country has one). */
 		get hasStateList(): boolean {
-			return !! STATES_BY_COUNTRY[ ( state as unknown as { country: string } ).country ];
+			return !! STATES_BY_COUNTRY[
+				( state as unknown as { country: string } ).country
+			];
 		},
 		/** The city control shows a list or a search (the country has cities). */
 		get hasCityList(): boolean {
 			const s = state as unknown as AddressState & { country: string };
-			return !! s.country && ( s.cityCountries || [] ).includes( s.country );
+			return (
+				!! s.country && ( s.cityCountries || [] ).includes( s.country )
+			);
 		},
 		get cityListOpen(): boolean {
 			const context = getContext< ControlContext >();
-			return !! context.open && ( context.typed ?? context.query ?? '' ).trim() !== '';
+			return (
+				!! context.open &&
+				( context.typed ?? context.query ?? '' ).trim() !== ''
+			);
 		},
 	},
 	actions: {
@@ -127,7 +138,9 @@ const { state } = store( 'axell/address', {
 		 */
 		onField( event: Event ) {
 			const field = event.target as HTMLInputElement | HTMLSelectElement;
-			( state as unknown as AddressState ).values[ keyOf( field, field.name ) ] = field.value;
+			( state as unknown as AddressState ).values[
+				keyOf( field, field.name )
+			] = field.value;
 		},
 
 		*onState( event: Event ): Generator< unknown, void, unknown > {
@@ -155,7 +168,10 @@ const { state } = store( 'axell/address', {
 				const cities = ( yield response.json() ) as Option[];
 				if ( s.values[ key ] === uf ) {
 					// The form sends (and members store) the city name, not its IBGE code.
-					s.cities[ key ] = cities.map( ( city ) => ( { value: city.label, label: city.label } ) );
+					s.cities[ key ] = cities.map( ( city ) => ( {
+						value: city.label,
+						label: city.label,
+					} ) );
 				}
 			} catch {
 				s.cities[ key ] = [];
@@ -174,7 +190,9 @@ const { state } = store( 'axell/address', {
 		},
 
 		pickCity( event: MouseEvent ) {
-			const item = ( event.target as HTMLElement ).closest< HTMLElement >( 'li[data-value]' );
+			const item = ( event.target as HTMLElement ).closest< HTMLElement >(
+				'li[data-value]'
+			);
 			if ( ! item ) {
 				return;
 			}
@@ -199,13 +217,19 @@ const { state } = store( 'axell/address', {
 					event.preventDefault();
 					context.open = true;
 					if ( list.length ) {
-						highlight( ( ( context.active ?? -1 ) + 1 ) % list.length );
+						highlight(
+							( ( context.active ?? -1 ) + 1 ) % list.length
+						);
 					}
 					break;
 				case 'ArrowUp':
 					event.preventDefault();
 					if ( list.length ) {
-						highlight( ( context.active ?? 0 ) <= 0 ? list.length - 1 : ( context.active ?? 0 ) - 1 );
+						highlight(
+							( context.active ?? 0 ) <= 0
+								? list.length - 1
+								: ( context.active ?? 0 ) - 1
+						);
 					}
 					break;
 				case 'Enter':
@@ -277,35 +301,61 @@ const { state } = store( 'axell/address', {
 				// With both, the first digit after the area code picks the line as
 				// it is typed: 9 is a mobile, 2 to 5 a landline (else by length).
 				const first = digits.charAt( 2 );
-				const line = context.lineType ||
-					( first === '9' ? 'mobile' : /[2-5]/.test( first ) ? 'landline' : '' );
+				const line =
+					context.lineType ||
+					( first === '9'
+						? 'mobile'
+						: /[2-5]/.test( first )
+							? 'landline'
+							: '' );
 				const v = digits.slice( 0, line === 'landline' ? 10 : 11 );
 				const mobile = line === 'mobile' || ( ! line && v.length > 10 );
 				input.value = mobile
-					? ( v.length > 7 ? v.replace( /^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3' )
-						: v.length > 2 ? v.replace( /^(\d{2})(\d{0,5}).*/, '($1) $2' )
-						: v.replace( /^(\d*)/, v ? '($1' : '' ) )
-					: ( v.length > 6 ? v.replace( /^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3' )
-						: v.length > 2 ? v.replace( /^(\d{2})(\d{0,5}).*/, '($1) $2' )
-						: v.replace( /^(\d*)/, v ? '($1' : '' ) );
+					? v.length > 7
+						? v.replace(
+								/^(\d{2})(\d{5})(\d{0,4}).*/,
+								'($1) $2-$3'
+							)
+						: v.length > 2
+							? v.replace( /^(\d{2})(\d{0,5}).*/, '($1) $2' )
+							: v.replace( /^(\d*)/, v ? '($1' : '' )
+					: v.length > 6
+						? v.replace(
+								/^(\d{2})(\d{4})(\d{0,4}).*/,
+								'($1) $2-$3'
+							)
+						: v.length > 2
+							? v.replace( /^(\d{2})(\d{0,5}).*/, '($1) $2' )
+							: v.replace( /^(\d*)/, v ? '($1' : '' );
 				if ( v ) {
 					const isMobile = /^\d{2}9\d{8}$/.test( v );
 					const isLandline = /^\d{2}[2-5]\d{7}$/.test( v );
 					const only = context.lineType;
 					if ( only === 'mobile' && ! isMobile ) {
-						input.setCustomValidity( 'Informe um celular com DDD: (11) 9XXXX-XXXX.' );
+						input.setCustomValidity(
+							'Informe um celular com DDD: (11) 9XXXX-XXXX.'
+						);
 					} else if ( only === 'landline' && ! isLandline ) {
-						input.setCustomValidity( 'Informe um telefone fixo com DDD: (11) XXXX-XXXX.' );
+						input.setCustomValidity(
+							'Informe um telefone fixo com DDD: (11) XXXX-XXXX.'
+						);
 					} else if ( ! only && ! isMobile && ! isLandline ) {
-						input.setCustomValidity( 'Informe um telefone com DDD.' );
+						input.setCustomValidity(
+							'Informe um telefone com DDD.'
+						);
 					}
 				}
 			} else if ( country === 'US' ) {
 				const v = digits.slice( 0, 10 );
 				input.value =
-					v.length > 6 ? v.replace( /^(\d{3})(\d{3})(\d{0,4}).*/, '($1) $2-$3' )
-					: v.length > 3 ? v.replace( /^(\d{3})(\d{0,3}).*/, '($1) $2' )
-					: v.replace( /^(\d*)/, v ? '($1' : '' );
+					v.length > 6
+						? v.replace(
+								/^(\d{3})(\d{3})(\d{0,4}).*/,
+								'($1) $2-$3'
+							)
+						: v.length > 3
+							? v.replace( /^(\d{3})(\d{0,3}).*/, '($1) $2' )
+							: v.replace( /^(\d*)/, v ? '($1' : '' );
 			}
 		},
 		/* eslint-enable no-nested-ternary */
@@ -317,10 +367,16 @@ const { state } = store( 'axell/address', {
 			const digits = input.value.replace( /\D/g, '' );
 			if ( country === 'BR' ) {
 				const cep = digits.slice( 0, 8 );
-				input.value = cep.length > 5 ? `${ cep.slice( 0, 5 ) }-${ cep.slice( 5 ) }` : cep;
+				input.value =
+					cep.length > 5
+						? `${ cep.slice( 0, 5 ) }-${ cep.slice( 5 ) }`
+						: cep;
 			} else if ( country === 'US' ) {
 				const zip = digits.slice( 0, 9 );
-				input.value = zip.length > 5 ? `${ zip.slice( 0, 5 ) }-${ zip.slice( 5 ) }` : zip;
+				input.value =
+					zip.length > 5
+						? `${ zip.slice( 0, 5 ) }-${ zip.slice( 5 ) }`
+						: zip;
 			}
 		},
 	},
@@ -347,11 +403,12 @@ const { state } = store( 'axell/address', {
 				setTimeout( () => {
 					const s = state as unknown as AddressState;
 					region
-						.querySelectorAll< HTMLInputElement | HTMLSelectElement >(
-							'input[name], select[name]'
-						)
+						.querySelectorAll<
+							HTMLInputElement | HTMLSelectElement
+						>( 'input[name], select[name]' )
 						.forEach( ( field ) => {
-							s.values[ keyOf( field, field.name ) ] = field.value;
+							s.values[ keyOf( field, field.name ) ] =
+								field.value;
 						} );
 				}, 0 );
 			} );
@@ -362,13 +419,16 @@ const { state } = store( 'axell/address', {
 		/** The country already set on load (a hidden field or a preselected option). */
 		initCountry() {
 			const field = here() as HTMLInputElement | HTMLSelectElement;
-			( state as unknown as AddressState ).values[ keyOf( field, field.name ) ] = field.value;
+			( state as unknown as AddressState ).values[
+				keyOf( field, field.name )
+			] = field.value;
 		},
 
 		/** UF: the id goes to the active field only (one id in the form). */
 		syncStateIds() {
 			const context = getContext< ControlContext >();
-			const list = ( state as unknown as { hasStateList: boolean } ).hasStateList;
+			const list = ( state as unknown as { hasStateList: boolean } )
+				.hasStateList;
 			context.selectId = list ? context.fieldId || null : null;
 			context.textId = list ? null : context.fieldId || null;
 		},
@@ -379,13 +439,20 @@ const { state } = store( 'axell/address', {
 			const country = s.country;
 			const list = STATES_BY_COUNTRY[ country ] || [];
 			// A state of the previous country never carries over (SC is also South Carolina).
-			const current = select.dataset.country === country ? select.value : '';
+			const current =
+				select.dataset.country === country ? select.value : '';
 			select.dataset.country = country;
 			// The empty option keeps the text it was rendered with (the placeholder).
 			if ( select.dataset.empty === undefined ) {
-				select.dataset.empty = select.options[ 0 ]?.value === '' ? select.options[ 0 ].text : '—';
+				select.dataset.empty =
+					select.options[ 0 ]?.value === ''
+						? select.options[ 0 ].text
+						: '—';
 			}
-			select.replaceChildren( new Option( select.dataset.empty, '' ), ...list.map( ( uf ) => new Option( uf, uf ) ) );
+			select.replaceChildren(
+				new Option( select.dataset.empty, '' ),
+				...list.map( ( uf ) => new Option( uf, uf ) )
+			);
 			select.value = list.includes( current ) ? current : '';
 			s.values[ keyOf( select, select.name ) ] = select.value;
 		},
@@ -394,10 +461,17 @@ const { state } = store( 'axell/address', {
 			const s = state as unknown as AddressState;
 			const context = getContext< ControlContext >();
 			const select = here() as HTMLSelectElement;
-			const cities = s.cities[ keyOf( select, context.stateField || 'state' ) ] || [];
+			const cities =
+				s.cities[ keyOf( select, context.stateField || 'state' ) ] ||
+				[];
 			const current = select.value;
 			// The value is the city name.
-			select.replaceChildren( new Option( '—', '' ), ...cities.map( ( city ) => new Option( city.label, city.value ) ) );
+			select.replaceChildren(
+				new Option( '—', '' ),
+				...cities.map(
+					( city ) => new Option( city.label, city.value )
+				)
+			);
 			select.value = current;
 		},
 
@@ -409,7 +483,10 @@ const { state } = store( 'axell/address', {
 				li.setAttribute( 'role', 'option' );
 				li.dataset.value = city.value;
 				li.dataset.label = city.label;
-				li.setAttribute( 'aria-selected', String( index === context.active ) );
+				li.setAttribute(
+					'aria-selected',
+					String( index === context.active )
+				);
 				li.textContent = city.label;
 				return li;
 			} );
@@ -445,6 +522,9 @@ function matches( context: ControlContext, el: Element ): Option[] {
 		return [];
 	}
 	const starts = cities.filter( ( c ) => fold( c.label ).startsWith( q ) );
-	const inner = cities.filter( ( c ) => ! fold( c.label ).startsWith( q ) && fold( c.label ).includes( q ) );
+	const inner = cities.filter(
+		( c ) =>
+			! fold( c.label ).startsWith( q ) && fold( c.label ).includes( q )
+	);
 	return [ ...starts, ...inner ].slice( 0, MAX_CITIES );
 }

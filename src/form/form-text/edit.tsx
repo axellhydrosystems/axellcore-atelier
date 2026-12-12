@@ -2,7 +2,6 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 import type { BlockEditProps } from '@wordpress/blocks';
 
-
 export default function Edit( {
 	attributes,
 	setAttributes,
@@ -14,7 +13,9 @@ export default function Edit( {
 			{ ...blockProps }
 			tagName="p"
 			value={ attributes.content }
-			onChange={ ( value: string ) => setAttributes( { content: value } ) }
+			onChange={ ( value: string ) =>
+				setAttributes( { content: value } )
+			}
 			placeholder={ __( 'Help text…', 'axellcore-atelier' ) }
 			allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
 		/>

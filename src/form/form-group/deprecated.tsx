@@ -21,7 +21,9 @@ const v1 = {
 	},
 	save( { attributes }: BlockSaveProps< V1Attributes > ) {
 		const blockProps = useBlockProps.save( {
-			style: attributes.fieldWidth ? { width: attributes.fieldWidth } : undefined,
+			style: attributes.fieldWidth
+				? { width: attributes.fieldWidth }
+				: undefined,
 		} );
 		return <div { ...useInnerBlocksProps.save( blockProps ) } />;
 	},
@@ -30,13 +32,19 @@ const v1 = {
 		if ( ! pct ) {
 			return attributes;
 		}
-		const span = Math.min( 12, Math.max( 1, Math.round( parseFloat( pct[ 1 ] ) / TWELFTH ) ) );
+		const span = Math.min(
+			12,
+			Math.max( 1, Math.round( parseFloat( pct[ 1 ] ) / TWELFTH ) )
+		);
 		const style = attributes.style ?? {};
 		return {
 			...attributes,
 			style: {
 				...style,
-				layout: { ...( style.layout as object | undefined ), columnSpan: span },
+				layout: {
+					...( style.layout as object | undefined ),
+					columnSpan: span,
+				},
 			},
 		};
 	},

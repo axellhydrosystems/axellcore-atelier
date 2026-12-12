@@ -37,7 +37,8 @@ export function v2Save( {
 	const blockProps = useBlockProps.save( {
 		hidden: true,
 		'data-axell-notice-type': attributes.type,
-		'data-wp-bind--hidden': attributes.type === 'error' ? '!state.isError' : '!state.isSuccess',
+		'data-wp-bind--hidden':
+			attributes.type === 'error' ? '!state.isError' : '!state.isSuccess',
 	} );
 	const innerBlocksProps = useInnerBlocksProps.save( blockProps );
 	return <div { ...innerBlocksProps } />;

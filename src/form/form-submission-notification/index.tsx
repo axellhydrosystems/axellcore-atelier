@@ -57,7 +57,10 @@ const variations = [
 			notice(
 				'#00d084',
 				'#000000',
-				__( 'Your form has been submitted successfully.', 'axellcore-atelier' )
+				__(
+					'Your form has been submitted successfully.',
+					'axellcore-atelier'
+				)
 			),
 		],
 	},
@@ -69,12 +72,16 @@ const variations = [
 		attributes: { type: 'error' },
 		isDefault: false,
 		scope: [ 'inserter', 'transform' ],
-		isActive: ( attributes: { type?: string } ) => attributes?.type === 'error',
+		isActive: ( attributes: { type?: string } ) =>
+			attributes?.type === 'error',
 		innerBlocks: [
 			notice(
 				'#cf2e2e',
 				'#ffffff',
-				__( 'There was an error submitting your form.', 'axellcore-atelier' )
+				__(
+					'There was an error submitting your form.',
+					'axellcore-atelier'
+				)
 			),
 		],
 	},

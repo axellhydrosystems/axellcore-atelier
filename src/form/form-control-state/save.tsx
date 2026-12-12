@@ -3,7 +3,18 @@ import type { BlockSaveProps } from '@wordpress/blocks';
 import { stateMarkup } from '../form-address/markup';
 import type { AddressAttributes } from '../form-address/attributes';
 
-export default function save( { attributes }: BlockSaveProps< AddressAttributes > ) {
+export default function save( {
+	attributes,
+}: BlockSaveProps< AddressAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return stateMarkup( { blockProps, id: attributes.id || undefined, name: attributes.name, placeholder: attributes.placeholder, required: attributes.required, countryField: attributes.countryField as string, countrySource: attributes.countrySource as string, country: attributes.country as string } );
+	return stateMarkup( {
+		blockProps,
+		id: attributes.id || undefined,
+		name: attributes.name,
+		placeholder: attributes.placeholder,
+		required: attributes.required,
+		countryField: attributes.countryField as string,
+		countrySource: attributes.countrySource as string,
+		country: attributes.country as string,
+	} );
 }

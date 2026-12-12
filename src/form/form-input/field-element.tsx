@@ -115,10 +115,7 @@ export function FieldControl(
 					),
 					placeholder: placeholder
 						? undefined
-						: __(
-								'Optional placeholder…',
-								'axellcore-atelier'
-							),
+						: __( 'Optional placeholder…', 'axellcore-atelier' ),
 					value: placeholder,
 					onChange: (
 						event: React.ChangeEvent<

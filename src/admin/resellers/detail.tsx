@@ -235,10 +235,7 @@ export default function ResellerDetailView( {
 					status: 'error',
 					message:
 						err?.message ||
-						__(
-							'Could not save.',
-							'axellcore-atelier'
-						),
+						__( 'Could not save.', 'axellcore-atelier' ),
 				} )
 			)
 			.finally( () => setIsBusy( false ) );
@@ -303,10 +300,7 @@ export default function ResellerDetailView( {
 						disabled={ isBusy }
 						__next40pxDefaultSize
 					>
-						{ __(
-							'Move to trash',
-							'axellcore-atelier'
-						) }
+						{ __( 'Move to trash', 'axellcore-atelier' ) }
 					</Button>
 				) }
 			</div>

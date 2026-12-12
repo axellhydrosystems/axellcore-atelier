@@ -73,10 +73,7 @@ export default function Edit( {
 					value={ attributes.label }
 					onChange={ ( label: string ) => setAttributes( { label } ) }
 					allowedFormats={ [] }
-					placeholder={ __(
-						'Chapter name…',
-						'axellcore-atelier'
-					) }
+					placeholder={ __( 'Chapter name…', 'axellcore-atelier' ) }
 				/>
 			</p>
 			<div { ...innerBlocksProps } />

@@ -19,12 +19,15 @@ const alnumUpper = ( v: string ) => v.toUpperCase().replace( /[^0-9A-Z]/g, '' );
  *
  * @param v Typed value.
  */
-export const guessType = ( v: string ): DocType => ( alnumUpper( v ).length > 11 ? 'cnpj' : 'cpf' );
+export const guessType = ( v: string ): DocType =>
+	alnumUpper( v ).length > 11 ? 'cnpj' : 'cpf';
 
 export function mask( value: string, type: DocType ): string {
 	if ( type === 'cnpj' ) {
 		const raw = alnumUpper( value ).slice( 0, 14 );
-		return ( raw.slice( 0, 12 ) + digitsOnly( raw.slice( 12 ) ).slice( 0, 2 ) )
+		return (
+			raw.slice( 0, 12 ) + digitsOnly( raw.slice( 12 ) ).slice( 0, 2 )
+		)
 			.replace( /^([0-9A-Z]{2})([0-9A-Z])/, '$1.$2' )
 			.replace( /^([0-9A-Z]{2})\.([0-9A-Z]{3})([0-9A-Z])/, '$1.$2.$3' )
 			.replace( /\.([0-9A-Z]{3})([0-9A-Z])/, '.$1/$2' )
@@ -55,8 +58,14 @@ export function isValidCPF( v: string ): boolean {
 		return false;
 	}
 	const nums = d.split( '' ).map( Number );
-	const dv1 = checkDigit( nums.slice( 0, 9 ), [ 10, 9, 8, 7, 6, 5, 4, 3, 2 ] );
-	const dv2 = checkDigit( [ ...nums.slice( 0, 9 ), dv1 ], [ 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 ] );
+	const dv1 = checkDigit(
+		nums.slice( 0, 9 ),
+		[ 10, 9, 8, 7, 6, 5, 4, 3, 2 ]
+	);
+	const dv2 = checkDigit(
+		[ ...nums.slice( 0, 9 ), dv1 ],
+		[ 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 ]
+	);
 	return nums[ 9 ] === dv1 && nums[ 10 ] === dv2;
 }
 
@@ -67,8 +76,14 @@ export function isValidCNPJ( v: string ): boolean {
 	}
 	// Character value: charCode - 48 (digits 0-9, letters 17-42), Receita Federal.
 	const values = d.split( '' ).map( ( c ) => c.charCodeAt( 0 ) - 48 );
-	const dv1 = checkDigit( values.slice( 0, 12 ), [ 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 ] );
-	const dv2 = checkDigit( [ ...values.slice( 0, 12 ), dv1 ], [ 6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 ] );
+	const dv1 = checkDigit(
+		values.slice( 0, 12 ),
+		[ 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 ]
+	);
+	const dv2 = checkDigit(
+		[ ...values.slice( 0, 12 ), dv1 ],
+		[ 6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2 ]
+	);
 	return values[ 12 ] === dv1 && values[ 13 ] === dv2;
 }
 

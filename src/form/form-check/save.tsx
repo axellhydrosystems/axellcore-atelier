@@ -2,7 +2,9 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
 import type { BlockSaveProps } from '@wordpress/blocks';
 import type { FormCheckAttributes } from './types';
 
-export default function save( { attributes }: BlockSaveProps< FormCheckAttributes > ) {
+export default function save( {
+	attributes,
+}: BlockSaveProps< FormCheckAttributes > ) {
 	const blockProps = useBlockProps.save();
 	const id = attributes.id || undefined;
 	const name = attributes.name || attributes.id || undefined;

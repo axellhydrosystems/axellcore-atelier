@@ -10,7 +10,6 @@ import { registerBlockVariation } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import type { BlockVariation } from '@wordpress/blocks';
 import type { FormControlAttributes, FormControlType } from './types';
-import controlIcon from './icon';
 
 function isType( type: FormControlType ) {
 	return ( blockAttributes: Partial< FormControlAttributes > ) => {
@@ -33,10 +32,7 @@ const VARIATIONS: Array< BlockVariation< Partial< FormControlAttributes > > > =
 		{
 			name: 'email',
 			title: __( 'Form Control (email)', 'axellcore-atelier' ),
-			description: __(
-				'Used for email addresses.',
-				'axellcore-atelier'
-			),
+			description: __( 'Used for email addresses.', 'axellcore-atelier' ),
 			attributes: { type: 'email' },
 			isDefault: true,
 			scope: [ 'inserter', 'transform' ],
@@ -54,10 +50,7 @@ const VARIATIONS: Array< BlockVariation< Partial< FormControlAttributes > > > =
 		{
 			name: 'tel',
 			title: __( 'Form Control (tel)', 'axellcore-atelier' ),
-			description: __(
-				'Used for phone numbers.',
-				'axellcore-atelier'
-			),
+			description: __( 'Used for phone numbers.', 'axellcore-atelier' ),
 			attributes: { type: 'tel' },
 			isDefault: true,
 			scope: [ 'inserter', 'transform' ],

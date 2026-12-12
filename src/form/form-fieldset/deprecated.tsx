@@ -1,4 +1,8 @@
-import { useBlockProps, useInnerBlocksProps, RichText } from '@wordpress/block-editor';
+import {
+	useBlockProps,
+	useInnerBlocksProps,
+	RichText,
+} from '@wordpress/block-editor';
 import type { BlockSaveProps } from '@wordpress/blocks';
 import metadata from './block.json';
 import type { FormFieldsetAttributes } from './types';
@@ -11,17 +15,28 @@ import type { FormFieldsetAttributes } from './types';
 const v1 = {
 	attributes: {
 		...metadata.attributes,
-		legend: { type: 'rich-text', source: 'rich-text', selector: '.aa-form-legend-text', default: '' },
+		legend: {
+			type: 'rich-text',
+			source: 'rich-text',
+			selector: '.aa-form-legend-text',
+			default: '',
+		},
 	},
 	supports: metadata.supports,
 	save( { attributes }: BlockSaveProps< FormFieldsetAttributes > ) {
 		const blockProps = useBlockProps.save();
 		const innerBlocksProps = useInnerBlocksProps.save( blockProps );
-		const hasLegend = attributes.legend && attributes.legend.replace( /<[^>]+>/g, '' ).trim();
+		const hasLegend =
+			attributes.legend &&
+			attributes.legend.replace( /<[^>]+>/g, '' ).trim();
 		return (
 			<fieldset { ...innerBlocksProps }>
 				{ hasLegend ? (
-					<RichText.Content tagName="legend" className="aa-form-legend-text" value={ attributes.legend } />
+					<RichText.Content
+						tagName="legend"
+						className="aa-form-legend-text"
+						value={ attributes.legend }
+					/>
 				) : null }
 				{ innerBlocksProps.children as React.ReactNode }
 			</fieldset>

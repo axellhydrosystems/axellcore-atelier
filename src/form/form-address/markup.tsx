@@ -26,7 +26,10 @@ export interface AddressArgs {
 	isEditor?: boolean;
 }
 
-export const COUNTRY_NAMES: Record< string, string > = { BR: 'Brasil', US: 'Estados Unidos' };
+export const COUNTRY_NAMES: Record< string, string > = {
+	BR: 'Brasil',
+	US: 'Estados Unidos',
+};
 
 /** Field look of the form controls (src/form/form-control/style.scss). */
 const FIELD = 'wp-block-axell-form-control';
@@ -49,16 +52,6 @@ export function chosenCountry( country?: string ): string {
 	return ( country ?? 'BR' ).toUpperCase();
 }
 
-/*
- * The Interactivity directives (store, context, events, bindings) are added
- * on render from the block attributes (includes/class-form-directives.php),
- * so the saved markup is the plain HTML: elements, ids, names, hidden and
- * disabled, options.
- */
-function region( a: AddressArgs ): Record< string, unknown > {
-	return { ...a.blockProps };
-}
-
 /**
  * A single-field control saves the field itself as the block root (no wrapper):
  * the block props go on it, with the field look class.
@@ -66,7 +59,9 @@ function region( a: AddressArgs ): Record< string, unknown > {
  * @param a Markup arguments of the control.
  */
 function fieldProps( a: AddressArgs ): Record< string, unknown > {
-	const className = [ a.blockProps.className as string | undefined, FIELD ].filter( Boolean ).join( ' ' );
+	const className = [ a.blockProps.className as string | undefined, FIELD ]
+		.filter( Boolean )
+		.join( ' ' );
 	return { ...a.blockProps, className };
 }
 
@@ -81,7 +76,14 @@ export function countryMarkup( a: AddressArgs ) {
 				</div>
 			);
 		}
-		return <input { ...a.blockProps } type="hidden" name={ a.name } value={ a.fixed || '' } />;
+		return (
+			<input
+				{ ...a.blockProps }
+				type="hidden"
+				name={ a.name }
+				value={ a.fixed || '' }
+			/>
+		);
 	}
 
 	return (
@@ -110,9 +112,16 @@ export function stateMarkup( a: AddressArgs ) {
 		// one the settings make active. A chosen country with a state list is
 		// a select whose first option is the placeholder; else a text field.
 		// The field is the block root, as saved, so its style attributes show here.
-		const list = a.countrySource === 'select' && STATE_LISTS.includes( chosenCountry( a.country ) );
+		const list =
+			a.countrySource === 'select' &&
+			STATE_LISTS.includes( chosenCountry( a.country ) );
 		return list ? (
-			<select { ...fieldProps( a ) } id={ a.id } defaultValue="" tabIndex={ -1 }>
+			<select
+				{ ...fieldProps( a ) }
+				id={ a.id }
+				defaultValue=""
+				tabIndex={ -1 }
+			>
 				<option value="">{ a.placeholder || '—' }</option>
 			</select>
 		) : (

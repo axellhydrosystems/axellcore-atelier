@@ -104,11 +104,7 @@ export default function MemberDetailView( {
 			{
 				id: 'phone',
 				readOnly: true,
-				label: _x(
-					'Phone',
-					'WooCommerce field',
-					'axellcore-atelier'
-				),
+				label: _x( 'Phone', 'WooCommerce field', 'axellcore-atelier' ),
 				type: 'telephone',
 				getValue: ( { item } ) => formatPhone( item.phone ?? '' ),
 			},
@@ -154,10 +150,7 @@ export default function MemberDetailView( {
 				elements: [
 					{
 						value: 'individual',
-						label: __(
-							'Individual · CPF',
-							'axellcore-atelier'
-						),
+						label: __( 'Individual · CPF', 'axellcore-atelier' ),
 					},
 					{
 						value: 'legal_entity',
@@ -192,11 +185,7 @@ export default function MemberDetailView( {
 			{
 				id: 'city',
 				readOnly: true,
-				label: _x(
-					'City',
-					'WooCommerce field',
-					'axellcore-atelier'
-				),
+				label: _x( 'City', 'WooCommerce field', 'axellcore-atelier' ),
 				type: 'text',
 				Edit: 'select',
 				elements: cities,
@@ -355,10 +344,7 @@ export default function MemberDetailView( {
 					setDraft( toDraft( member ) );
 					setNotice( {
 						status: 'success',
-						message: __(
-							'Status updated.',
-							'axellcore-atelier'
-						),
+						message: __( 'Status updated.', 'axellcore-atelier' ),
 					} );
 				} )
 				.catch( ( error: { message?: string } ) =>
@@ -454,10 +440,7 @@ function ResellerValue( { reseller }: { reseller?: MemberReseller } ) {
 							'Pending curation',
 							'axellcore-atelier'
 						) }
-						title={ __(
-							'Pending curation',
-							'axellcore-atelier'
-						) }
+						title={ __( 'Pending curation', 'axellcore-atelier' ) }
 					>
 						<WarningIcon />
 					</span>{ ' ' }

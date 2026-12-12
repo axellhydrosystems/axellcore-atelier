@@ -15,12 +15,30 @@ import { wrappedStateMarkup } from '../form-address/wrapped-markup';
 
 function v1Save( { attributes }: BlockSaveProps< AddressAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return stateMarkup( { blockProps, id: attributes.id || undefined, name: attributes.name, placeholder: attributes.placeholder, required: attributes.required, countryField: attributes.countryField as string, countrySource: attributes.countrySource as string, country: attributes.country as string } );
+	return stateMarkup( {
+		blockProps,
+		id: attributes.id || undefined,
+		name: attributes.name,
+		placeholder: attributes.placeholder,
+		required: attributes.required,
+		countryField: attributes.countryField as string,
+		countrySource: attributes.countrySource as string,
+		country: attributes.country as string,
+	} );
 }
 
 function v2Save( { attributes }: BlockSaveProps< AddressAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return wrappedStateMarkup( { blockProps, id: attributes.id || undefined, name: attributes.name, placeholder: attributes.placeholder, required: attributes.required, countryField: attributes.countryField as string, countrySource: attributes.countrySource as string, country: attributes.country as string } );
+	return wrappedStateMarkup( {
+		blockProps,
+		id: attributes.id || undefined,
+		name: attributes.name,
+		placeholder: attributes.placeholder,
+		required: attributes.required,
+		countryField: attributes.countryField as string,
+		countrySource: attributes.countrySource as string,
+		country: attributes.country as string,
+	} );
 }
 
 export default [

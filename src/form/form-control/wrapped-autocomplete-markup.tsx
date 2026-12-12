@@ -7,8 +7,33 @@
 import { __ } from '@wordpress/i18n';
 
 const UF_CODES = [
-	'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA',
-	'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
+	'AC',
+	'AL',
+	'AP',
+	'AM',
+	'BA',
+	'CE',
+	'DF',
+	'ES',
+	'GO',
+	'MA',
+	'MT',
+	'MS',
+	'MG',
+	'PA',
+	'PB',
+	'PR',
+	'PE',
+	'PI',
+	'RJ',
+	'RN',
+	'RS',
+	'RO',
+	'RR',
+	'SC',
+	'SP',
+	'SE',
+	'TO',
 ];
 
 interface AutocompleteMarkupArgs {
@@ -42,7 +67,10 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					type="text"
 					className="wp-block-axell-form-control"
 					readOnly
-					placeholder={ placeholder || __( 'Autocomplete (posts)', 'axellcore-atelier' ) }
+					placeholder={
+						placeholder ||
+						__( 'Autocomplete (posts)', 'axellcore-atelier' )
+					}
 				/>
 			</div>
 		);
@@ -53,9 +81,7 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 	const listId = `${ name }-list`;
 
 	return (
-		<div
-			{ ...blockProps }
-		>
+		<div { ...blockProps }>
 			<input
 				type="text"
 				id={ id }
@@ -65,14 +91,8 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 				aria-controls={ listId }
 				placeholder={ placeholder || undefined }
 			/>
-			<input
-				type="hidden"
-				name={ name }
-			/>
-			<input
-				type="hidden"
-				name={ `${ name }_titulo` }
-			/>
+			<input type="hidden" name={ name } />
+			<input type="hidden" name={ `${ name }_titulo` } />
 			<div className="aa-ac-custom" hidden>
 				<div className="aa-ac-name">
 					<input
@@ -84,7 +104,10 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					<button
 						type="button"
 						className="aa-ac-back"
-						aria-label={ __( 'Back to search', 'axellcore-atelier' ) }
+						aria-label={ __(
+							'Back to search',
+							'axellcore-atelier'
+						) }
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -102,9 +125,7 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 						</svg>
 					</button>
 				</div>
-				<select
-					aria-label={ __( 'State code', 'axellcore-atelier' ) }
-				>
+				<select aria-label={ __( 'State code', 'axellcore-atelier' ) }>
 					<option value="">UF</option>
 					{ UF_CODES.map( ( uf ) => (
 						<option key={ uf } value={ uf }>
@@ -117,14 +138,12 @@ export function wrappedAutocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					data-field="city"
 					disabled
 				>
-					<option value="">{ __( 'Select state', 'axellcore-atelier' ) }</option>
+					<option value="">
+						{ __( 'Select state', 'axellcore-atelier' ) }
+					</option>
 				</select>
 			</div>
-			<ul
-				id={ listId }
-				role="listbox"
-				hidden
-			/>
+			<ul id={ listId } role="listbox" hidden />
 		</div>
 	);
 }

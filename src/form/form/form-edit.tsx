@@ -73,20 +73,31 @@ export function FormEdit(
 			const be = select( blockEditorStore ) as unknown as {
 				getSettings: () => Record< string, unknown >;
 				getClientIdsWithDescendants: () => string[];
-				getBlockAttributes: ( id: string ) => Record< string, unknown > | null;
+				getBlockAttributes: (
+					id: string
+				) => Record< string, unknown > | null;
 				getBlockCount: ( id: string ) => number;
 			};
 			const others = be
 				.getClientIdsWithDescendants()
 				.filter( ( id ) => id !== clientId )
-				.some( ( id ) => be.getBlockAttributes( id )?.formId === attributes.formId );
+				.some(
+					( id ) =>
+						be.getBlockAttributes( id )?.formId ===
+						attributes.formId
+				);
 			// core/block-editor only keeps a fixed list of setting keys; the
 			// editor settings keep the custom ones (added in PHP).
-			const editorSettings = ( select( 'core/editor' ) as unknown as {
-				getEditorSettings: () => Record< string, unknown >;
-			} ).getEditorSettings();
+			const editorSettings = (
+				select( 'core/editor' ) as unknown as {
+					getEditorSettings: () => Record< string, unknown >;
+				}
+			 ).getEditorSettings();
 			return {
-				postTypes: ( editorSettings.axellFormPostTypes || [] ) as { label: string; value: string }[],
+				postTypes: ( editorSettings.axellFormPostTypes || [] ) as {
+					label: string;
+					value: string;
+				}[],
 				duplicated: !! attributes.formId && others,
 				hasInner: be.getBlockCount( clientId ) > 0,
 			};
@@ -104,80 +115,139 @@ export function FormEdit(
 	// The atelier form starts with its full template.
 	useEffect( () => {
 		if ( options.initialMarkup && ! hasInner ) {
-			replaceInnerBlocks( clientId, parse( options.initialMarkup ), false );
+			replaceInnerBlocks(
+				clientId,
+				parse( options.initialMarkup ),
+				false
+			);
 		}
 	}, [] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	const blockProps = useBlockProps();
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks: ALLOWED_BLOCKS,
-		template: options.initialMarkup ? undefined : [ [ 'axell/form-group', {} ] ],
+		template: options.initialMarkup
+			? undefined
+			: [ [ 'axell/form-group', {} ] ],
 		templateLock: false,
 	} );
 
 	const storeLabel =
-		postTypes.find( ( t ) => t.value === attributes.storePostType )?.label || attributes.storePostType;
+		postTypes.find( ( t ) => t.value === attributes.storePostType )
+			?.label || attributes.storePostType;
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Submission actions', 'axellcore-atelier' ) } initialOpen>
+				<PanelBody
+					title={ __( 'Submission actions', 'axellcore-atelier' ) }
+					initialOpen
+				>
 					<SelectControl
 						label={ __( 'Save to', 'axellcore-atelier' ) }
 						help={
 							options.lockedStore
-								? __( 'Set by this block: each submission becomes a registration.', 'axellcore-atelier' )
-								: __( 'Each submission becomes a post of this type. None: nothing is saved.', 'axellcore-atelier' )
+								? __(
+										'Set by this block: each submission becomes a registration.',
+										'axellcore-atelier'
+									)
+								: __(
+										'Each submission becomes a post of this type. None: nothing is saved.',
+										'axellcore-atelier'
+									)
 						}
 						value={ attributes.storePostType }
 						disabled={ !! options.lockedStore }
 						options={
 							options.lockedStore
-								? [ { label: storeLabel, value: attributes.storePostType } ]
-								: [ { label: __( 'None', 'axellcore-atelier' ), value: '' }, ...postTypes ]
+								? [
+										{
+											label: storeLabel,
+											value: attributes.storePostType,
+										},
+									]
+								: [
+										{
+											label: __(
+												'None',
+												'axellcore-atelier'
+											),
+											value: '',
+										},
+										...postTypes,
+									]
 						}
-						onChange={ ( value: string ) => setAttributes( { storePostType: value } ) }
+						onChange={ ( value: string ) =>
+							setAttributes( { storePostType: value } )
+						}
 					/>
 					{ !! attributes.storePostType && ! options.lockedStore && (
 						<>
 							<SelectControl
-								label={ __( 'Post status', 'axellcore-atelier' ) }
+								label={ __(
+									'Post status',
+									'axellcore-atelier'
+								) }
 								value={ attributes.storeStatus }
 								options={ STATUS_OPTIONS }
-								onChange={ ( value: string ) => setAttributes( { storeStatus: value } ) }
+								onChange={ ( value: string ) =>
+									setAttributes( { storeStatus: value } )
+								}
 							/>
 							<TextControl
-								label={ __( 'Title field (name)', 'axellcore-atelier' ) }
-								help={ __( 'Name of the field whose value becomes the post title.', 'axellcore-atelier' ) }
+								label={ __(
+									'Title field (name)',
+									'axellcore-atelier'
+								) }
+								help={ __(
+									'Name of the field whose value becomes the post title.',
+									'axellcore-atelier'
+								) }
 								value={ attributes.titleField }
-								onChange={ ( value: string ) => setAttributes( { titleField: value } ) }
+								onChange={ ( value: string ) =>
+									setAttributes( { titleField: value } )
+								}
 							/>
 						</>
 					) }
 					<ToggleControl
 						label={ __( 'Send email', 'axellcore-atelier' ) }
 						checked={ !! attributes.sendEmail }
-						onChange={ ( value: boolean ) => setAttributes( { sendEmail: value } ) }
+						onChange={ ( value: boolean ) =>
+							setAttributes( { sendEmail: value } )
+						}
 					/>
 					{ attributes.sendEmail && (
 						<>
 							<TextControl
 								label={ __( 'To', 'axellcore-atelier' ) }
-								help={ __( 'Separate several emails with commas. Empty: the administrator\'s email.', 'axellcore-atelier' ) }
+								help={ __(
+									"Separate several emails with commas. Empty: the administrator's email.",
+									'axellcore-atelier'
+								) }
 								value={ attributes.emailTo }
-								onChange={ ( value: string ) => setAttributes( { emailTo: value } ) }
+								onChange={ ( value: string ) =>
+									setAttributes( { emailTo: value } )
+								}
 							/>
 							<TextControl
 								label={ __( 'Subject', 'axellcore-atelier' ) }
 								value={ attributes.emailSubject }
-								onChange={ ( value: string ) => setAttributes( { emailSubject: value } ) }
+								onChange={ ( value: string ) =>
+									setAttributes( { emailSubject: value } )
+								}
 							/>
 							<TextareaControl
 								label={ __( 'Message', 'axellcore-atelier' ) }
-								help={ __( 'Tags: {a field\'s name}, for example {nome}, and {all_fields} with every field.', 'axellcore-atelier' ) }
+								help={ __(
+									"Tags: {a field's name}, for example {nome}, and {all_fields} with every field.",
+									'axellcore-atelier'
+								) }
 								value={ attributes.emailBody }
 								rows={ 6 }
-								onChange={ ( value: string ) => setAttributes( { emailBody: value } ) }
+								onChange={ ( value: string ) =>
+									setAttributes( { emailBody: value } )
+								}
 							/>
 						</>
 					) }

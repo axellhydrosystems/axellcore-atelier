@@ -36,11 +36,9 @@ function classesFor(
  * without extra effort.
  * @param root0
  * @param root0.attributes
- * @param root0.setAttributes
  */
 export default function Edit( {
 	attributes,
-	setAttributes,
 }: BlockEditProps< FormSubmissionNotificationAttributes > ) {
 	const blockProps = useBlockProps( { className: classesFor( attributes ) } );
 	const innerBlocksProps = useInnerBlocksProps(
@@ -48,8 +46,14 @@ export default function Edit( {
 			...blockProps,
 			'data-aa-notice-type': attributes.type,
 			// Shown by the editor-only ::after overlay (form-editor.css), as in core.
-			'data-message-success': __( 'Submission success notification', 'axellcore-atelier' ),
-			'data-message-error': __( 'Submission error notification', 'axellcore-atelier' ),
+			'data-message-success': __(
+				'Submission success notification',
+				'axellcore-atelier'
+			),
+			'data-message-error': __(
+				'Submission error notification',
+				'axellcore-atelier'
+			),
 		},
 		{
 			allowedBlocks: ALLOWED_BLOCKS,

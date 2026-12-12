@@ -29,11 +29,19 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 		return (
 			<input
 				{ ...blockProps }
-				className={ [ blockProps.className as string | undefined, 'wp-block-axell-form-control' ].filter( Boolean ).join( ' ' ) }
+				className={ [
+					blockProps.className as string | undefined,
+					'wp-block-axell-form-control',
+				]
+					.filter( Boolean )
+					.join( ' ' ) }
 				type="text"
 				readOnly
 				tabIndex={ -1 }
-				placeholder={ placeholder || __( 'Autocomplete (posts)', 'axellcore-atelier' ) }
+				placeholder={
+					placeholder ||
+					__( 'Autocomplete (posts)', 'axellcore-atelier' )
+				}
 			/>
 		);
 	}
@@ -42,7 +50,10 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 	// hidden ID and title fields, custom-store panel, suggestion list) and
 	// the axell/autocomplete directives are built on render from the block
 	// attributes (includes/class-form-directives.php).
-	const className = [ blockProps.className as string | undefined, 'wp-block-axell-form-control' ]
+	const className = [
+		blockProps.className as string | undefined,
+		'wp-block-axell-form-control',
+	]
 		.filter( Boolean )
 		.join( ' ' );
 	return (

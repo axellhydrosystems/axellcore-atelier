@@ -57,21 +57,18 @@ export default function Edit( {
 					initialOpen
 				>
 					<TextControl
-					label={ __( 'For', 'axellcore-atelier' ) }
-					value={ attributes.for }
-					help={ __(
-						'The id of the axell/form-control this label belongs to.',
-						'axellcore-atelier'
-					) }
-					onChange={ ( value: string ) =>
-						setAttributes( { for: value } )
-					}
-				/>
-					<ToggleControl
-						label={ __(
-							'Visually hidden',
+						label={ __( 'For', 'axellcore-atelier' ) }
+						value={ attributes.for }
+						help={ __(
+							'The id of the axell/form-control this label belongs to.',
 							'axellcore-atelier'
 						) }
+						onChange={ ( value: string ) =>
+							setAttributes( { for: value } )
+						}
+					/>
+					<ToggleControl
+						label={ __( 'Visually hidden', 'axellcore-atelier' ) }
 						help={ __(
 							'Keeps the label readable by screen readers while hiding it visually — useful when the field’s purpose is already clear from context (e.g. a placeholder-only search box).',
 							'axellcore-atelier'
@@ -83,7 +80,10 @@ export default function Edit( {
 					/>
 					<ToggleControl
 						label={ __( 'Required', 'axellcore-atelier' ) }
-						help={ __( 'Shows that the related input is required.', 'axellcore-atelier' ) }
+						help={ __(
+							'Shows that the related input is required.',
+							'axellcore-atelier'
+						) }
 						checked={ !! attributes.required }
 						onChange={ ( value: boolean ) =>
 							setAttributes( { required: value } )

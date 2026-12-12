@@ -6,8 +6,33 @@
 import { __ } from '@wordpress/i18n';
 
 export const UF_CODES = [
-	'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA',
-	'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
+	'AC',
+	'AL',
+	'AP',
+	'AM',
+	'BA',
+	'CE',
+	'DF',
+	'ES',
+	'GO',
+	'MA',
+	'MT',
+	'MS',
+	'MG',
+	'PA',
+	'PB',
+	'PR',
+	'PE',
+	'PI',
+	'RJ',
+	'RN',
+	'RS',
+	'RO',
+	'RR',
+	'SC',
+	'SP',
+	'SE',
+	'TO',
 ];
 
 export interface AutocompleteMarkupArgs {
@@ -30,7 +55,16 @@ export interface AutocompleteMarkupArgs {
  * @param args Block props and the source of the search.
  */
 export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
-	const { blockProps, isSave, id, name, placeholder, postType, template, allowNotFound } = args;
+	const {
+		blockProps,
+		isSave,
+		id,
+		name,
+		placeholder,
+		postType,
+		template,
+		allowNotFound,
+	} = args;
 
 	if ( ! isSave ) {
 		// Same field look as the other controls in the editor (read-only, so it does not grey out).
@@ -40,7 +74,10 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					type="text"
 					className="wp-block-axell-form-control"
 					readOnly
-					placeholder={ placeholder || __( 'Autocomplete (posts)', 'axellcore-atelier' ) }
+					placeholder={
+						placeholder ||
+						__( 'Autocomplete (posts)', 'axellcore-atelier' )
+					}
 				/>
 			</div>
 		);
@@ -98,7 +135,11 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 				name={ `${ name }_titulo` }
 				data-wp-bind--value="context.titulo"
 			/>
-			<div className="aa-ac-custom" hidden data-wp-bind--hidden="!context.custom">
+			<div
+				className="aa-ac-custom"
+				hidden
+				data-wp-bind--hidden="!context.custom"
+			>
 				<div className="aa-ac-name">
 					<input
 						type="text"
@@ -111,7 +152,10 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					<button
 						type="button"
 						className="aa-ac-back"
-						aria-label={ __( 'Back to search', 'axellcore-atelier' ) }
+						aria-label={ __(
+							'Back to search',
+							'axellcore-atelier'
+						) }
 						data-wp-on--click="actions.backToSearch"
 					>
 						<svg
@@ -150,7 +194,9 @@ export function autocompleteMarkup( args: AutocompleteMarkupArgs ) {
 					data-wp-on--change="actions.onCustomCity"
 					data-wp-watch="callbacks.renderCities"
 				>
-					<option value="">{ __( 'Select state', 'axellcore-atelier' ) }</option>
+					<option value="">
+						{ __( 'Select state', 'axellcore-atelier' ) }
+					</option>
 				</select>
 			</div>
 			<ul

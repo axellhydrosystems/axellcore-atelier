@@ -34,7 +34,9 @@ export function documentMarkup(
 
 	// The field is the block root (no wrapper); the axell/document directives
 	// are added to it on render (includes/class-form-directives.php).
-	const className = [ blockProps.className as string | undefined, FIELD ].filter( Boolean ).join( ' ' );
+	const className = [ blockProps.className as string | undefined, FIELD ]
+		.filter( Boolean )
+		.join( ' ' );
 	return (
 		<input
 			{ ...blockProps }

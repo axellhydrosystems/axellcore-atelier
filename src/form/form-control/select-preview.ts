@@ -8,7 +8,10 @@ import { store as blockEditorStore } from '@wordpress/block-editor';
  * @param clientId Block client id.
  * @param isSelect The block renders a select.
  */
-export function useSelectPreview( clientId: string, isSelect: boolean ): Record< string, unknown > {
+export function useSelectPreview(
+	clientId: string,
+	isSelect: boolean
+): Record< string, unknown > {
 	const { selectBlock } = useDispatch( blockEditorStore );
 	return isSelect
 		? {
@@ -16,6 +19,6 @@ export function useSelectPreview( clientId: string, isSelect: boolean ): Record<
 					event.preventDefault();
 					selectBlock( clientId );
 				},
-		  }
+			}
 		: {};
 }

@@ -12,7 +12,16 @@ import type { AddressAttributes } from '../form-address/attributes';
 
 function v1Save( { attributes }: BlockSaveProps< AddressAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return postalMarkup( { blockProps, id: attributes.id || undefined, name: attributes.name, placeholder: attributes.placeholder, required: attributes.required, countryField: attributes.countryField as string, countrySource: attributes.countrySource as string, country: attributes.country as string } );
+	return postalMarkup( {
+		blockProps,
+		id: attributes.id || undefined,
+		name: attributes.name,
+		placeholder: attributes.placeholder,
+		required: attributes.required,
+		countryField: attributes.countryField as string,
+		countrySource: attributes.countrySource as string,
+		country: attributes.country as string,
+	} );
 }
 
 /*
@@ -21,7 +30,16 @@ function v1Save( { attributes }: BlockSaveProps< AddressAttributes > ) {
  */
 function v2Save( { attributes }: BlockSaveProps< AddressAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return wrappedPostalMarkup( { blockProps, id: attributes.id || undefined, name: attributes.name, placeholder: attributes.placeholder, required: attributes.required, countryField: attributes.countryField as string, countrySource: attributes.countrySource as string, country: attributes.country as string } );
+	return wrappedPostalMarkup( {
+		blockProps,
+		id: attributes.id || undefined,
+		name: attributes.name,
+		placeholder: attributes.placeholder,
+		required: attributes.required,
+		countryField: attributes.countryField as string,
+		countrySource: attributes.countrySource as string,
+		country: attributes.country as string,
+	} );
 }
 
 export default [

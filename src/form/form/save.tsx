@@ -11,7 +11,9 @@ import type { FormAttributes } from './types';
  * @param root0
  * @param root0.attributes
  */
-export default function save( { attributes }: BlockSaveProps< FormAttributes > ) {
+export default function save( {
+	attributes,
+}: BlockSaveProps< FormAttributes > ) {
 	// The axell/form directives (store, context, submit) are added on render
 	// (includes/class-form-block.php), like the action and the hidden fields.
 	const blockProps = useBlockProps.save( {

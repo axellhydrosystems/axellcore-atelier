@@ -49,7 +49,9 @@ export default function Edit( {
 	setAttributes,
 	clientId,
 }: BlockEditProps< FormControlAttributes > ) {
-	const blockProps = useBlockProps( useSelectPreview( clientId, attributes.type === 'select' ) );
+	const blockProps = useBlockProps(
+		useSelectPreview( clientId, attributes.type === 'select' )
+	);
 	const [ editingPlaceholder, setEditingPlaceholder ] = useState( false );
 
 	return (
@@ -93,29 +95,67 @@ export default function Edit( {
 							}
 						/>
 					) }
-					{ attributes.type !== 'hidden' && attributes.type !== 'autocomplete' && (
-						<SelectControl
-							label={ __( 'Autocomplete (browser)', 'axellcore-atelier' ) }
-							help={ __( 'HTML autocomplete attribute: the browser suggests saved data.', 'axellcore-atelier' ) }
-							value={ attributes.autofill }
-							options={ [
-								{ label: __( '— none —', 'axellcore-atelier' ), value: '' },
-								{ label: 'name', value: 'name' },
-								{ label: 'given-name', value: 'given-name' },
-								{ label: 'family-name', value: 'family-name' },
-								{ label: 'email', value: 'email' },
-								{ label: 'tel', value: 'tel' },
-								{ label: 'organization', value: 'organization' },
-								{ label: 'street-address', value: 'street-address' },
-								{ label: 'postal-code', value: 'postal-code' },
-								{ label: 'address-level2 (cidade)', value: 'address-level2' },
-								{ label: 'address-level1 (estado)', value: 'address-level1' },
-								{ label: 'url', value: 'url' },
-								{ label: 'off', value: 'off' },
-							] as { label: string; value: string }[] }
-							onChange={ ( value: string ) => setAttributes( { autofill: value } ) }
-						/>
-					) }
+					{ attributes.type !== 'hidden' &&
+						attributes.type !== 'autocomplete' && (
+							<SelectControl
+								label={ __(
+									'Autocomplete (browser)',
+									'axellcore-atelier'
+								) }
+								help={ __(
+									'HTML autocomplete attribute: the browser suggests saved data.',
+									'axellcore-atelier'
+								) }
+								value={ attributes.autofill }
+								options={
+									[
+										{
+											label: __(
+												'— none —',
+												'axellcore-atelier'
+											),
+											value: '',
+										},
+										{ label: 'name', value: 'name' },
+										{
+											label: 'given-name',
+											value: 'given-name',
+										},
+										{
+											label: 'family-name',
+											value: 'family-name',
+										},
+										{ label: 'email', value: 'email' },
+										{ label: 'tel', value: 'tel' },
+										{
+											label: 'organization',
+											value: 'organization',
+										},
+										{
+											label: 'street-address',
+											value: 'street-address',
+										},
+										{
+											label: 'postal-code',
+											value: 'postal-code',
+										},
+										{
+											label: 'address-level2 (cidade)',
+											value: 'address-level2',
+										},
+										{
+											label: 'address-level1 (estado)',
+											value: 'address-level1',
+										},
+										{ label: 'url', value: 'url' },
+										{ label: 'off', value: 'off' },
+									] as { label: string; value: string }[]
+								}
+								onChange={ ( value: string ) =>
+									setAttributes( { autofill: value } )
+								}
+							/>
+						) }
 					{ attributes.type === 'autocomplete' && (
 						<TextControl
 							label={ __( 'Placeholder', 'axellcore-atelier' ) }
@@ -126,41 +166,67 @@ export default function Edit( {
 						/>
 					) }
 					{ attributes.type !== 'hidden' && (
-							<ToggleControl
-								label={ __(
-									'Required',
-									'axellcore-atelier'
-								) }
-								checked={ !! attributes.required }
-								onChange={ ( value: boolean ) =>
-									setAttributes( { required: value } )
-								}
-							/>
-						) }
+						<ToggleControl
+							label={ __( 'Required', 'axellcore-atelier' ) }
+							checked={ !! attributes.required }
+							onChange={ ( value: boolean ) =>
+								setAttributes( { required: value } )
+							}
+						/>
+					) }
 					{ attributes.type === 'autocomplete' && (
 						<>
 							<SelectControl
-								label={ __( 'Source post type', 'axellcore-atelier' ) }
+								label={ __(
+									'Source post type',
+									'axellcore-atelier'
+								) }
 								value={ attributes.sourcePostType }
-								options={ [
-									{ label: __( 'Choose…', 'axellcore-atelier' ), value: '' },
-									{ label: __( 'Resellers', 'axellcore-atelier' ), value: 'revendas' },
-								] as { label: string; value: string }[] }
+								options={
+									[
+										{
+											label: __(
+												'Choose…',
+												'axellcore-atelier'
+											),
+											value: '',
+										},
+										{
+											label: __(
+												'Resellers',
+												'axellcore-atelier'
+											),
+											value: 'revendas',
+										},
+									] as { label: string; value: string }[]
+								}
 								onChange={ ( value: string ) =>
 									setAttributes( { sourcePostType: value } )
 								}
 							/>
 							<TextControl
-								label={ __( 'Label template', 'axellcore-atelier' ) }
-								help={ __( 'Tokens: [post_title], [tax:cidades], [tax:estados:uf], [meta:key]', 'axellcore-atelier' ) }
+								label={ __(
+									'Label template',
+									'axellcore-atelier'
+								) }
+								help={ __(
+									'Tokens: [post_title], [tax:cidades], [tax:estados:uf], [meta:key]',
+									'axellcore-atelier'
+								) }
 								value={ attributes.labelTemplate }
 								onChange={ ( value: string ) =>
 									setAttributes( { labelTemplate: value } )
 								}
 							/>
 							<ToggleControl
-								label={ __( 'Allow "Not found"', 'axellcore-atelier' ) }
-								help={ __( 'Shows the option and a free text field for whoever does not find it.', 'axellcore-atelier' ) }
+								label={ __(
+									'Allow "Not found"',
+									'axellcore-atelier'
+								) }
+								help={ __(
+									'Shows the option and a free text field for whoever does not find it.',
+									'axellcore-atelier'
+								) }
 								checked={ attributes.allowNotFound }
 								onChange={ ( value: boolean ) =>
 									setAttributes( { allowNotFound: value } )
@@ -205,10 +271,7 @@ export default function Edit( {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __(
-						'Input mask (advanced)',
-						'axellcore-atelier'
-					) }
+					title={ __( 'Input mask (advanced)', 'axellcore-atelier' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
@@ -237,7 +300,14 @@ export default function Edit( {
 					) }
 				</PanelBody>
 			</InspectorControls>
-			{ ControlElement( attributes, false, setAttributes, blockProps, undefined, { active: editingPlaceholder, set: setEditingPlaceholder } ) }
+			{ ControlElement(
+				attributes,
+				false,
+				setAttributes,
+				blockProps,
+				undefined,
+				{ active: editingPlaceholder, set: setEditingPlaceholder }
+			) }
 		</>
 	);
 }

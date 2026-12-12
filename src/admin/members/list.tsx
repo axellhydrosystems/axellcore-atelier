@@ -78,10 +78,7 @@ export default function MembersList( {
 				if ( ! cancelled ) {
 					setError(
 						err?.message ??
-							__(
-								'Could not load members.',
-								'axellcore-atelier'
-							)
+							__( 'Could not load members.', 'axellcore-atelier' )
 					);
 				}
 			} )
@@ -129,11 +126,7 @@ export default function MembersList( {
 			{
 				id: 'city',
 				filterBy: false,
-				label: _x(
-					'City',
-					'WooCommerce field',
-					'axellcore-atelier'
-				),
+				label: _x( 'City', 'WooCommerce field', 'axellcore-atelier' ),
 				type: 'text',
 				enableSorting: false,
 			},
@@ -168,11 +161,7 @@ export default function MembersList( {
 			{
 				id: 'phone',
 				filterBy: false,
-				label: _x(
-					'Phone',
-					'WooCommerce field',
-					'axellcore-atelier'
-				),
+				label: _x( 'Phone', 'WooCommerce field', 'axellcore-atelier' ),
 				type: 'telephone',
 				getValue: ( { item } ) => formatPhone( item.phone ?? '' ),
 				enableSorting: false,
@@ -244,10 +233,7 @@ export default function MembersList( {
 				onClickItem={ ( item ) => {
 					window.location.href = `${ editUrl }${ item.id }`;
 				} }
-				empty={ __(
-					'No registrations found.',
-					'axellcore-atelier'
-				) }
+				empty={ __( 'No registrations found.', 'axellcore-atelier' ) }
 			/>
 		</>
 	);

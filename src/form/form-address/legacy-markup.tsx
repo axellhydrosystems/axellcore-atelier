@@ -32,7 +32,10 @@ export interface AddressArgs {
 	isEditor?: boolean;
 }
 
-export const COUNTRY_NAMES: Record< string, string > = { BR: 'Brasil', US: 'Estados Unidos' };
+export const COUNTRY_NAMES: Record< string, string > = {
+	BR: 'Brasil',
+	US: 'Estados Unidos',
+};
 
 /** Field look of the form controls (src/form/form-control/style.scss). */
 const FIELD = 'wp-block-axell-form-control';
@@ -62,7 +65,10 @@ function countryLink( a: AddressArgs ): Record< string, unknown > {
 		: { countryField: a.countryField || 'pais' };
 }
 
-function region( a: AddressArgs, context: Record< string, unknown > ): Record< string, unknown > {
+function region(
+	a: AddressArgs,
+	context: Record< string, unknown >
+): Record< string, unknown > {
 	return {
 		...a.blockProps,
 		'data-wp-interactive': 'axell/address',
@@ -85,7 +91,12 @@ export function countryMarkup( a: AddressArgs ) {
 		}
 		return (
 			<div { ...region( a, {} ) }>
-				<input type="hidden" name={ a.name } value={ a.fixed || '' } data-wp-init="callbacks.initCountry" />
+				<input
+					type="hidden"
+					name={ a.name }
+					value={ a.fixed || '' }
+					data-wp-init="callbacks.initCountry"
+				/>
 			</div>
 		);
 	}
@@ -119,11 +130,18 @@ export function stateMarkup( a: AddressArgs ) {
 		// The editor has no interactivity to switch the two elements: show the
 		// one the settings make active. A chosen country with a state list is
 		// a select whose first option is the placeholder; else a text field.
-		const list = a.countrySource === 'select' && STATE_LISTS.includes( chosenCountry( a.country ) );
+		const list =
+			a.countrySource === 'select' &&
+			STATE_LISTS.includes( chosenCountry( a.country ) );
 		return (
 			<div { ...a.blockProps }>
 				{ list ? (
-					<select id={ a.id } className={ FIELD } defaultValue="" tabIndex={ -1 }>
+					<select
+						id={ a.id }
+						className={ FIELD }
+						defaultValue=""
+						tabIndex={ -1 }
+					>
 						<option value="">{ a.placeholder || '—' }</option>
 					</select>
 				) : (
@@ -195,7 +213,13 @@ export function cityMarkup( a: AddressArgs ) {
 		// Search over the cities of the state: the visible input has no name, the
 		// hidden one carries the IBGE code of the chosen city.
 		const listId = `${ a.name }-cities`;
-		const props = region( a, { ...links, query: '', code: '', open: false, active: -1 } );
+		const props = region( a, {
+			...links,
+			query: '',
+			code: '',
+			open: false,
+			active: -1,
+		} );
 		return (
 			<div
 				{ ...props }
@@ -282,7 +306,8 @@ export function postalMarkup( a: AddressArgs ) {
 export function phoneMarkup( a: AddressArgs ) {
 	// The line type only goes into the context when it narrows the number, so
 	// phones saved before it ("both") keep their markup.
-	const line = a.lineType && a.lineType !== 'both' ? { lineType: a.lineType } : {};
+	const line =
+		a.lineType && a.lineType !== 'both' ? { lineType: a.lineType } : {};
 	return (
 		<div { ...region( a, { ...countryLink( a ), ...line } ) }>
 			<input

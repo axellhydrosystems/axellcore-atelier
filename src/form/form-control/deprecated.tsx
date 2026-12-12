@@ -13,7 +13,13 @@ import { wrappedAutocompleteMarkup } from './wrapped-autocomplete-markup';
 
 function v1Save( { attributes }: BlockSaveProps< FormControlAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return ControlElement( attributes, true, () => undefined, blockProps, legacyAutocompleteMarkup );
+	return ControlElement(
+		attributes,
+		true,
+		() => undefined,
+		blockProps,
+		legacyAutocompleteMarkup
+	);
 }
 
 /*
@@ -22,7 +28,13 @@ function v1Save( { attributes }: BlockSaveProps< FormControlAttributes > ) {
  */
 function v2Save( { attributes }: BlockSaveProps< FormControlAttributes > ) {
 	const blockProps = useBlockProps.save();
-	return ControlElement( attributes, true, () => undefined, blockProps, wrappedAutocompleteMarkup );
+	return ControlElement(
+		attributes,
+		true,
+		() => undefined,
+		blockProps,
+		wrappedAutocompleteMarkup
+	);
 }
 
 export default [

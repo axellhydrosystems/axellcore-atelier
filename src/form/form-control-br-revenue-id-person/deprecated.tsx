@@ -7,7 +7,10 @@ import { useBlockProps } from '@wordpress/block-editor';
 import type { BlockSaveProps } from '@wordpress/blocks';
 import metadata from './block.json';
 import { wrappedDocumentMarkup } from '../form-control-br-revenue-id/wrapped-markup';
-import { documentMarkup, type BrDocumentAttributes } from '../form-control-br-revenue-id/legacy-markup';
+import {
+	documentMarkup,
+	type BrDocumentAttributes,
+} from '../form-control-br-revenue-id/legacy-markup';
 
 function v1Save( { attributes }: BlockSaveProps< BrDocumentAttributes > ) {
 	return documentMarkup( attributes, useBlockProps.save(), 'cpf' );

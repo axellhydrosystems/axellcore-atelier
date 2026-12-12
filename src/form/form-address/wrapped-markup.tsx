@@ -148,17 +148,9 @@ export function wrappedCityMarkup( a: AddressArgs ) {
 					disabled
 					required={ a.required || undefined }
 				/>
-				<input
-					type="hidden"
-					name={ a.name }
-					disabled
-				/>
+				<input type="hidden" name={ a.name } disabled />
 				{ freeText }
-				<ul
-					id={ listId }
-					role="listbox"
-					hidden
-				/>
+				<ul id={ listId } role="listbox" hidden />
 			</div>
 		);
 	}

@@ -115,10 +115,7 @@ export default function Edit( {
 							value={ attributes.variant as 'field' | 'consent' }
 							options={ [
 								{
-									label: __(
-										'Default',
-										'axellcore-atelier'
-									),
+									label: __( 'Default', 'axellcore-atelier' ),
 									value: 'field',
 								},
 								{
@@ -172,10 +169,7 @@ export default function Edit( {
 					{ 'hidden' !== attributes.type &&
 						'checkbox' !== attributes.type && (
 							<ToggleControl
-								label={ __(
-									'Required',
-									'axellcore-atelier'
-								) }
+								label={ __( 'Required', 'axellcore-atelier' ) }
 								checked={ !! attributes.required }
 								onChange={ ( v: boolean ) =>
 									setAttributes( { required: v } )
@@ -229,10 +223,7 @@ export default function Edit( {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __(
-						'Input mask (advanced)',
-						'axellcore-atelier'
-					) }
+					title={ __( 'Input mask (advanced)', 'axellcore-atelier' ) }
 					initialOpen={ false }
 				>
 					<SelectControl

@@ -224,10 +224,7 @@ export default function ResellersList( {
 					window.location.href = `${ editUrl }${ item.id }`;
 				} }
 				isItemClickable={ () => true }
-				empty={ __(
-					'No resellers found.',
-					'axellcore-atelier'
-				) }
+				empty={ __( 'No resellers found.', 'axellcore-atelier' ) }
 			/>
 		</>
 	);

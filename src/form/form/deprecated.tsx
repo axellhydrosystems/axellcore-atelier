@@ -7,7 +7,6 @@ interface LegacyAttributes {
 	[ key: string ]: unknown;
 }
 
-
 /**
  * Save output before the Interactivity wiring (v1). Kept so content saved
  * with it stays valid in the editor; re-saving migrates it to the current save.
@@ -38,7 +37,7 @@ export function v2Save( { attributes }: BlockSaveProps< LegacyAttributes > ) {
 				'data-wp-interactive': 'axell/form',
 				'data-wp-context': '{"status":"idle"}',
 				'data-wp-on--submit': 'actions.submit',
-		  }
+			}
 		: {};
 	const { children, ...innerBlocksProps } = useInnerBlocksProps.save( {
 		...wired,
@@ -51,14 +50,21 @@ export function v2Save( { attributes }: BlockSaveProps< LegacyAttributes > ) {
 
 	return (
 		<form { ...innerBlocksProps }>
-			<input type="hidden" name="action" value="axellcore_member_submit" />
+			<input
+				type="hidden"
+				name="action"
+				value="axellcore_member_submit"
+			/>
 			<div hidden>
 				<input
 					type="text"
 					name="website"
 					tabIndex={ -1 }
 					autoComplete="off"
-					aria-label={ __( 'Leave this field empty', 'axellcore-atelier' ) }
+					aria-label={ __(
+						'Leave this field empty',
+						'axellcore-atelier'
+					) }
 				/>
 			</div>
 			{ children }
@@ -86,7 +92,9 @@ export const LEGACY_ATTRIBUTES = {
  * @param root0
  * @param root0.attributes
  */
-export function v3Save( { attributes }: BlockSaveProps< { formId?: string; [ key: string ]: unknown } > ) {
+export function v3Save( {
+	attributes,
+}: BlockSaveProps< { formId?: string; [ key: string ]: unknown } > ) {
 	const blockProps = useBlockProps.save( {
 		noValidate: true,
 		'data-wp-interactive': 'axell/form',
