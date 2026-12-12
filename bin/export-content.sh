@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Exports the live site's landing, template parts, menus and images:
-# - bin/content-i18n/source/*.html: the Portuguese markup of the landing
-#   (atelier-page.html), the header and footer parts and the menus, which
-#   bin/content-to-php.py turns into the translatable content/*.php;
+# - bin/content-i18n/source/*.html (a working folder git ignores): the Portuguese
+#   markup of the landing (atelier-page.html), the header and footer parts and
+#   the menus, which bin/content-to-php.py turns into the translatable
+#   content/*.php (the committed files; `content-to-php.py render` writes the
+#   sources back from them);
 # - content/media/ + media.json: the images the content uses;
-# - bin/content-i18n/source/experiences.json: the experiences (bin/export-experiences.php);
+# - bin/content-i18n/source/experiences.json: the experiences (bin/export-experiences.php), also a working file;
 # - content/navigation.json: the menus its navigation blocks reference;
 # - content/global-styles.json: the block theme's saved global styles.
 # Run from anywhere while the Studio site is running. The database is the

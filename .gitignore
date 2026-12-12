@@ -17,3 +17,6 @@ design/.serve/certs/
 
 # Before/after screenshots of the visual regression runs (design/base/scripts/shot-url-regression.mjs): heavy, regenerated on demand.
 design/regression/
+
+# The Portuguese sources of content/*.php: a working folder written by `bin/content-to-php.py render` (from the generated files and the .po) or by the export scripts.
+bin/content-i18n/source/

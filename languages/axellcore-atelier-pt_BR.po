@@ -9181,11 +9181,6 @@ msgctxt "atelier menu label"
 msgid "How to Join"
 msgstr "Como Entrar"
 
-#: content/navigation/menu.php:23
-msgctxt "atelier menu label"
-msgid "Levels"
-msgstr "Níveis"
-
 #: content/navigation/menu.php:25
 msgctxt "atelier menu label"
 msgid "Benefits"
@@ -9205,11 +9200,6 @@ msgstr "Convite"
 msgctxt "atelier footer menu label"
 msgid "The Plaque"
 msgstr "A Placa"
-
-#: content/navigation/rodape.php:22
-msgctxt "atelier footer menu label"
-msgid "Levels"
-msgstr "Níveis"
 
 #: content/navigation/rodape.php:24
 msgctxt "atelier footer menu label"
@@ -9835,7 +9825,7 @@ msgid "Caminho das Nuvens — Bom Retiro"
 msgstr "Caminho das Nuvens — Bom Retiro"
 
 #: includes/class-experience-bindings.php:43
-#: includes/class-experiences.php:101 build/experiences/editor.js:3
+#: includes/class-experiences.php:133 build/experiences/editor.js:3
 msgid "Experience"
 msgstr "Experiência"
 
@@ -9859,24 +9849,24 @@ msgctxt "experience trip label"
 msgid "Trip in %s"
 msgstr "Viagem em %s"
 
-#: includes/class-experiences.php:100 includes/class-experiences.php:104
+#: includes/class-experiences.php:132 includes/class-experiences.php:136
 #: build/experiences/editor.js:3
 msgid "Experiences"
 msgstr "Experiências"
 
-#: includes/class-experiences.php:102
+#: includes/class-experiences.php:134
 msgid "Add new experience"
 msgstr "Adicionar nova experiência"
 
-#: includes/class-experiences.php:103
+#: includes/class-experiences.php:135
 msgid "Edit experience"
 msgstr "Editar experiência"
 
-#: includes/class-experiences.php:119
+#: includes/class-experiences.php:151
 msgid "Describe the experience."
 msgstr "Descreva a experiência."
 
-#: includes/class-experiences.php:289 build/experiences/editor.js:3
+#: includes/class-experiences.php:321 build/experiences/editor.js:3
 msgid "Draw date"
 msgstr "Data do sorteio"
 
@@ -9902,3 +9892,13 @@ msgstr ""
 "A seção Experiências da página do Atelier foi editada à mão, por isso não "
 "foi trocada pela lista de experiências. Substitua-a por um Query Loop da "
 "variação \"Experiências\" para gerenciá-la em Atelier › Experiências."
+
+#: content/navigation/menu.php:23
+msgctxt "atelier menu label"
+msgid "Experiences"
+msgstr "Experiências"
+
+#: content/navigation/rodape.php:22
+msgctxt "atelier footer menu label"
+msgid "Experiences"
+msgstr "Experiências"
