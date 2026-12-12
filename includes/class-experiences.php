@@ -53,10 +53,42 @@ final class Experiences {
 	private function __construct() {}
 
 	/**
+	 * Put Experiences right after Members in the Atelier menu (the post type's
+	 * item would otherwise come first, as core adds it before the page items).
+	 */
+	public static function order_menu() {
+		global $submenu;
+		if ( empty( $submenu[ Member::ADMIN_PAGE ] ) ) {
+			return;
+		}
+		$items = $submenu[ Member::ADMIN_PAGE ];
+		$slug  = 'edit.php?post_type=' . self::POST_TYPE;
+		$mine  = null;
+		foreach ( $items as $key => $item ) {
+			if ( $slug === $item[2] ) {
+				$mine = $item;
+				unset( $items[ $key ] );
+			}
+		}
+		if ( null === $mine ) {
+			return;
+		}
+		$ordered = array();
+		foreach ( $items as $item ) {
+			$ordered[] = $item;
+			if ( Member::ADMIN_PAGE === $item[2] ) {
+				$ordered[] = $mine;
+			}
+		}
+		$submenu[ Member::ADMIN_PAGE ] = $ordered; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
+	/**
 	 * Register hooks.
 	 */
 	public function register_hooks() {
 		add_action( 'init', array( self::class, 'register' ) );
+		add_action( 'admin_menu', array( self::class, 'order_menu' ), 99 );
 		add_filter( 'query_loop_block_query_vars', array( self::class, 'query_loop_vars' ), 10, 2 );
 		add_filter( 'rest_' . self::POST_TYPE . '_query', array( self::class, 'rest_query' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor' ) );
