@@ -18,6 +18,10 @@ The Atelier Axell landing (`/atelier`) built from native WordPress blocks: every
 
 == Changelog ==
 
+= 0.8.2 =
+* Regulation dialog: the document shows only with its styles, so the printed cover (dark, white text) no longer flashes and jumps on a slow connection.
+* Regulation dialog: WordPress's spinner while loading, and the regulation is fetched before the click (when its link is about a screen away, or under the pointer or focus).
+
 = 0.8.1 =
 * The plugin header declares "Tested up to" (WordPress showed the plugin as not tested with the current version, because the updater reads the header, not the readme).
 

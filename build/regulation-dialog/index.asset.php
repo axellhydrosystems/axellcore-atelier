@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'wp-blocks'
 	),
-	'version' => '8b3de1f0a20245443970'
+	'version' => '0702d3fb9045a99e73e2'
 );

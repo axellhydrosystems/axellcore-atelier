@@ -53,6 +53,9 @@ function isPageLink( link: HTMLAnchorElement ): boolean {
 	);
 }
 
+// How long the article waits for its stylesheets (a hung request).
+const STYLES_TIMEOUT = 10000;
+
 let dialog: HTMLDialogElement | null = null;
 let loaded: Promise< void > | null = null;
 
@@ -164,6 +167,16 @@ const { state } = store( 'axell/regulation', {
 			}
 			load();
 		},
+		// The pointer or the focus on a link to the regulation: fetch it
+		// before the click.
+		preload( event: Event ) {
+			const link = (
+				event.target as Element | null
+			 )?.closest?.< HTMLAnchorElement >( 'a[href]' );
+			if ( dialog && link && isPageLink( link ) ) {
+				load();
+			}
+		},
 		close() {
 			dialog?.close();
 		},
@@ -181,9 +194,78 @@ const { state } = store( 'axell/regulation', {
 			dialog.addEventListener( 'close', clearHash );
 			window.addEventListener( 'hashchange', openFromHash );
 			openFromHash();
+			preloadWhenNear();
 		},
 	},
 } );
+
+/**
+ * Fetch the regulation, with nothing else to do, once a link to it is about a
+ * screen away (the consent checkbox, at the end of the form). Not on a
+ * connection that asks to save data, or a very slow one.
+ */
+function preloadWhenNear() {
+	const { connection } = window.navigator as Navigator & {
+		connection?: { saveData?: boolean; effectiveType?: string };
+	};
+	if (
+		! ( 'IntersectionObserver' in window ) ||
+		connection?.saveData ||
+		connection?.effectiveType?.includes( '2g' )
+	) {
+		return;
+	}
+	const observer = new window.IntersectionObserver(
+		( entries ) => {
+			if ( ! entries.some( ( entry ) => entry.isIntersecting ) ) {
+				return;
+			}
+			observer.disconnect();
+			if ( 'requestIdleCallback' in window ) {
+				window.requestIdleCallback( () => void load(), {
+					timeout: 2000,
+				} );
+			} else {
+				load();
+			}
+		},
+		{ rootMargin: '100% 0px' }
+	);
+	document
+		.querySelectorAll< HTMLAnchorElement >( 'a[href]' )
+		.forEach( ( a ) => {
+			if ( ! a.closest( 'dialog' ) && isPageLink( a ) ) {
+				observer.observe( a );
+			}
+		} );
+}
+
+/**
+ * Put the document's stylesheets in the shadow root, replacing what it had,
+ * and wait for them. A sheet that fails or takes too long does not keep the
+ * article from being shown.
+ *
+ * @param root The dialog body's shadow root.
+ */
+function loadStyles( root: ShadowRoot ): Promise< unknown > {
+	const waits: Promise< void >[] = [];
+	// In this order: linear.css's layer comes after regulation.css's.
+	const links = state.cssUrls.map( ( href ) => {
+		const link = document.createElement( 'link' );
+		link.rel = 'stylesheet';
+		link.href = href;
+		waits.push(
+			new Promise( ( resolve ) => {
+				link.addEventListener( 'load', () => resolve() );
+				link.addEventListener( 'error', () => resolve() );
+				window.setTimeout( resolve, STYLES_TIMEOUT );
+			} )
+		);
+		return link;
+	} );
+	root.replaceChildren( ...links );
+	return Promise.all( waits );
+}
 
 /**
  * Fetch the article once and show it in the dialog's body.
@@ -194,6 +276,14 @@ function load(): Promise< void > {
 	}
 	state.loading = true;
 	state.error = false;
+	const body = dialog?.querySelector< HTMLElement >( '.aa-regulation__body' );
+	// The stylesheets first, along with the article: a <link> in a shadow root
+	// does not hold the paint, and the article without them shows the printed
+	// cover (the blocks' inline styles) before turning into the web's.
+	const root = body
+		? ( body.shadowRoot ?? body.attachShadow( { mode: 'open' } ) )
+		: null;
+	const styles = root ? loadStyles( root ) : Promise.resolve();
 	loaded = fetch( state.restUrl, { credentials: 'same-origin' } )
 		.then( ( response ) => {
 			if ( ! response.ok ) {
@@ -201,29 +291,18 @@ function load(): Promise< void > {
 			}
 			return response.json();
 		} )
-		.then( ( data: { html: string } ) => {
-			const body = dialog?.querySelector< HTMLElement >(
-				'.aa-regulation__body'
-			);
-			if ( ! body ) {
+		.then( async ( data: { html: string } ) => {
+			await styles;
+			if ( ! root ) {
 				return;
 			}
-			const root =
-				body.shadowRoot ?? body.attachShadow( { mode: 'open' } );
-			// In this order: linear.css's layer comes after regulation.css's.
-			const links = state.cssUrls.map( ( href ) => {
-				const link = document.createElement( 'link' );
-				link.rel = 'stylesheet';
-				link.href = href;
-				return link;
-			} );
 			const doc = document.createElement( 'div' );
 			doc.className = 'doc linear linear--embedded hicontrast';
 			const main = document.createElement( 'div' );
 			main.className = 'doc__main';
 			main.innerHTML = data.html;
 			doc.append( main );
-			root.replaceChildren( ...links, doc );
+			root.append( doc );
 			// Index links scroll inside the dialog, not the landing.
 			root.addEventListener( 'click', ( event ) => {
 				const anchor = (

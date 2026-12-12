@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T13:28:02+00:00\n"
+"POT-Creation-Date: 2026-12-12T14:23:53+00:00\n"
 "Project-Id-Version: Atelier Axell 0.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axellcore-atelier\n"
 "X-Domain: axellcore-atelier\n"
@@ -50,14 +50,19 @@ msgstr ""
 msgid "Atelier Axell regulation"
 msgstr ""
 
-#: build/regulation-dialog/render.php:50
+#: build/regulation-dialog/render.php:53
+#: src/regulation-dialog/render.php:53
+msgid "Loading the regulation…"
+msgstr ""
+
+#: build/regulation-dialog/render.php:57
 #: includes/class-regulation.php:1192
-#: src/regulation-dialog/render.php:50
+#: src/regulation-dialog/render.php:57
 msgid "The regulation could not be loaded."
 msgstr ""
 
-#: build/regulation-dialog/render.php:51
-#: src/regulation-dialog/render.php:51
+#: build/regulation-dialog/render.php:58
+#: src/regulation-dialog/render.php:58
 msgid "Open the regulation"
 msgstr ""
 
