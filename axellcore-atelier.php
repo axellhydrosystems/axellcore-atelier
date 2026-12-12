@@ -5,6 +5,7 @@
  * Description:       Landing page and membership applications for Atelier Axell.
  * Version:           0.8.0
  * Requires at least: 6.7
+ * Tested up to:      7.2
  * Requires PHP:      7.4
  * Author:            Axell
  * License:           GPL-2.0-or-later

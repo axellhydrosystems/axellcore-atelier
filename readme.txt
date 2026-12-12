@@ -18,6 +18,9 @@ The Atelier Axell landing (`/atelier`) built from native WordPress blocks: every
 
 == Changelog ==
 
+= 0.8.1 =
+* The plugin header declares "Tested up to" (WordPress showed the plugin as not tested with the current version, because the updater reads the header, not the readme).
+
 = 0.8.0 =
 * Regulation page /atelier/regulamento/ (child of the Atelier page), created and kept up to date on update from content/regulation/regulamento.html: the regulation as a web document (one column, in the landing's container), with a header of the logo, "Open PDF" and "Close" (closes the tab opened from the landing; otherwise goes back to /atelier/).
 * /atelier/regulamento/pdf/ sends the regulation's PDF: its 24 pages, paginated from the HTML and printed by Chrome when the regulation is synced (bin/sync-regulation.sh), pixel for pixel as the approved pages.
