@@ -43,6 +43,7 @@ final class Activator {
 	 * without creating duplicates.
 	 */
 	public static function activate() {
+		Access::sync_role();
 		self::import_media();
 		self::import_email_logo();
 		self::import_navigation();

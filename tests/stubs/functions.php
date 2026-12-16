@@ -144,6 +144,14 @@ if ( ! class_exists( 'WP_User' ) ) {
 		public function set_role( $role ) {
 			$this->roles = array( $role );
 		}
+
+		public function add_role( $role ) {
+			$this->roles = array_values( array_unique( array_merge( $this->roles, array( $role ) ) ) );
+		}
+
+		public function remove_role( $role ) {
+			$this->roles = array_values( array_diff( $this->roles, array( $role ) ) );
+		}
 	}
 }
 

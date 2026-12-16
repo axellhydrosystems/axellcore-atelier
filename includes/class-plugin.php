@@ -70,6 +70,7 @@ final class Plugin {
 		Icons::instance()->register_hooks();
 		Inline_Icon::register_hooks();
 		Design_Tokens::instance()->register_hooks();
+		Access::instance()->register_hooks();
 		Member::instance()->register_hooks();
 		Locations::instance()->register_hooks();
 		Members::instance()->register_hooks();

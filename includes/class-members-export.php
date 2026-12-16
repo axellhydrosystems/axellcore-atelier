@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Members_Export {
 
 	const PAGE          = 'members-export';
-	const CAPABILITY    = 'list_users';
+	const CAPABILITY    = Access::CAPABILITY;
 	const NONCE         = 'axellcore-atelier-members-export';
 	const AJAX_ACTION   = 'axellcore_atelier_members_export';
 	const DOWNLOAD      = 'axellcore_atelier_members_download';
@@ -250,8 +250,9 @@ final class Members_Export {
 			'intval',
 			get_users(
 				array(
-					'role__in' => array_keys( Member::roles() ),
-					'fields'   => 'ID',
+					'role__in'     => array_keys( Member::roles() ),
+					'role__not_in' => Access::hidden_roles(),
+					'fields'       => 'ID',
 				)
 			)
 		);
@@ -361,14 +362,15 @@ final class Members_Export {
 
 		$query = new \WP_User_Query(
 			array(
-				'role__in'    => $roles ? $roles : array_keys( Member::roles() ),
-				'date_query'  => $date_query,
-				'meta_query'  => $meta_query ? array_merge( array( 'relation' => 'AND' ), $meta_query ) : array(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only when the user filters.
-				'number'      => self::PER_PAGE,
-				'paged'       => $page,
-				'orderby'     => 'ID',
-				'order'       => 'ASC',
-				'count_total' => true,
+				'role__in'     => $roles ? $roles : array_keys( Member::roles() ),
+				'role__not_in' => Access::hidden_roles(),
+				'date_query'   => $date_query,
+				'meta_query'   => $meta_query ? array_merge( array( 'relation' => 'AND' ), $meta_query ) : array(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only when the user filters.
+				'number'       => self::PER_PAGE,
+				'paged'        => $page,
+				'orderby'      => 'ID',
+				'order'        => 'ASC',
+				'count_total'  => true,
 			)
 		);
 

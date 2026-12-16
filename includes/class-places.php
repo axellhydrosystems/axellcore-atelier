@@ -319,7 +319,7 @@ final class Places {
 	 * Admin-post: clear the cache, back to the Integrations tab with the count.
 	 */
 	public function handle_clear_cache() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Access::can() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
 		}
 		check_admin_referer( self::CLEAR_ACTION );

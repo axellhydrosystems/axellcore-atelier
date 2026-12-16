@@ -122,7 +122,7 @@ final class Member {
 		$user = $user instanceof \WP_User ? $user : get_userdata( (int) $user );
 		// The role's own capabilities, without filters: this runs while
 		// WordPress works out the current user (determine_current_user).
-		if ( ! $user instanceof \WP_User || ! empty( $user->allcaps['manage_options'] ) ) {
+		if ( ! $user instanceof \WP_User || ! empty( $user->allcaps['manage_options'] ) || ! empty( $user->allcaps[ Access::CAPABILITY ] ) ) {
 			return true;
 		}
 		$roles = (array) $user->roles;
@@ -194,7 +194,9 @@ final class Member {
 		if ( ! $user instanceof \WP_User || ! in_array( self::ROLE_PENDING, (array) $user->roles, true ) ) {
 			return false;
 		}
-		$user->set_role( self::ROLE );
+		// Only the status roles change: another role the user holds stays.
+		$user->remove_role( self::ROLE_PENDING );
+		$user->add_role( self::ROLE );
 
 		/**
 		 * A pending member was approved (the e-mail goes out here).
@@ -402,7 +404,7 @@ final class Member {
 		add_menu_page(
 			__( 'Members', 'axellcore-atelier' ),
 			__( 'Atelier', 'axellcore-atelier' ),
-			'list_users',
+			Access::CAPABILITY,
 			self::ADMIN_PAGE,
 			array( $this, 'render_admin_page' ),
 			'dashicons-groups',
@@ -412,7 +414,7 @@ final class Member {
 			self::ADMIN_PAGE,
 			__( 'Members', 'axellcore-atelier' ),
 			__( 'Members', 'axellcore-atelier' ),
-			'list_users',
+			Access::CAPABILITY,
 			self::ADMIN_PAGE,
 			array( $this, 'render_admin_page' )
 		);

@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T14:31:51+00:00\n"
-"Project-Id-Version: Atelier Axell 0.8.2\n"
+"POT-Creation-Date: 2026-12-16T13:01:33+00:00\n"
+"Project-Id-Version: Atelier Axell 0.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axellcore-atelier\n"
 "X-Domain: axellcore-atelier\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: axellcore-atelier.php:3
-#: includes/class-activator.php:231
+#: includes/class-activator.php:232
 #: includes/class-classic-template.php:64
 #: includes/class-icons.php:73
 msgid "Atelier Axell"
@@ -2742,47 +2742,47 @@ msgctxt "regulation colophon p1"
 msgid "Atelier Axell — {edition} Edition · {year} — {company} · CNPJ {document} — Membership document. Version {version} — {date}"
 msgstr ""
 
-#: includes/class-activator.php:52
-#: includes/class-activator.php:282
+#: includes/class-activator.php:53
+#: includes/class-activator.php:283
 msgid "Atelier — Header"
 msgstr ""
 
-#: includes/class-activator.php:59
-#: includes/class-activator.php:283
+#: includes/class-activator.php:60
+#: includes/class-activator.php:284
 msgid "Atelier — Footer"
 msgstr ""
 
-#: includes/class-activator.php:255
+#: includes/class-activator.php:256
 msgid "Atelier — Regulation header"
 msgstr ""
 
-#: includes/class-activator.php:261
+#: includes/class-activator.php:262
 msgid "Atelier — Regulation footer"
 msgstr ""
 
-#: includes/class-admin-rest.php:260
+#: includes/class-admin-rest.php:261
 msgid "Name cannot be empty."
 msgstr ""
 
-#: includes/class-admin-rest.php:271
+#: includes/class-admin-rest.php:272
 #: includes/class-members.php:262
 #: includes/class-members.php:965
 #: includes/class-resellers-rest.php:374
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/class-admin-rest.php:275
+#: includes/class-admin-rest.php:276
 #: includes/class-members.php:315
 #: includes/class-members.php:972
 msgid "This e-mail is already registered."
 msgstr ""
 
-#: includes/class-admin-rest.php:332
+#: includes/class-admin-rest.php:333
 #: includes/class-resellers-rest.php:321
 msgid "Invalid status."
 msgstr ""
 
-#: includes/class-admin-rest.php:353
+#: includes/class-admin-rest.php:358
 msgid "Member not found."
 msgstr ""
 
@@ -3163,7 +3163,7 @@ msgid "This application is pending approval."
 msgstr ""
 
 #: includes/class-member-profile.php:452
-#: includes/class-member.php:362
+#: includes/class-member.php:364
 #: includes/class-resellers-rest.php:53
 #: build/form/form-atelier/index.js:1
 #: build/form/form/index.js:1
@@ -3254,56 +3254,56 @@ msgid "Members' access to the dashboard is turned off."
 msgstr ""
 
 #. translators: %s: user's display name.
-#: includes/class-member.php:240
+#: includes/class-member.php:242
 #, php-format
 msgid "Approve %s"
 msgstr ""
 
-#: includes/class-member.php:241
-#: includes/class-member.php:274
+#: includes/class-member.php:243
+#: includes/class-member.php:276
 msgid "Approve"
 msgstr ""
 
-#: includes/class-member.php:312
+#: includes/class-member.php:314
 msgid "Sorry, you are not allowed to edit this user."
 msgstr ""
 
-#: includes/class-member.php:337
+#: includes/class-member.php:339
 msgid "Member approved."
 msgstr ""
 
-#: includes/class-member.php:339
+#: includes/class-member.php:341
 #, php-format
 msgid "%d member approved."
 msgid_plural "%d members approved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-member.php:363
-#: includes/class-member.php:376
+#: includes/class-member.php:365
+#: includes/class-member.php:378
 #: includes/class-settings.php:1082
 msgid "Member"
 msgstr ""
 
-#: includes/class-member.php:374
+#: includes/class-member.php:376
 msgid "Pending Member"
 msgstr ""
 
-#: includes/class-member.php:403
-#: includes/class-member.php:413
-#: includes/class-member.php:414
-#: includes/class-member.php:425
+#: includes/class-member.php:405
+#: includes/class-member.php:415
+#: includes/class-member.php:416
+#: includes/class-member.php:427
 #: includes/class-settings.php:297
 #: includes/class-settings.php:868
 msgid "Members"
 msgstr ""
 
-#: includes/class-member.php:404
+#: includes/class-member.php:406
 #: includes/class-settings.php:231
 msgid "Atelier"
 msgstr ""
 
-#: includes/class-member.php:430
+#: includes/class-member.php:432
 #: includes/class-members-export.php:132
 msgid "Export"
 msgstr ""
@@ -3537,16 +3537,16 @@ msgstr ""
 msgid "Generate CSV"
 msgstr ""
 
-#: includes/class-members-export.php:267
-#: includes/class-members-export.php:550
+#: includes/class-members-export.php:268
+#: includes/class-members-export.php:552
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/class-members-export.php:277
+#: includes/class-members-export.php:278
 msgid "The export expired. Start again."
 msgstr ""
 
-#: includes/class-members-export.php:556
+#: includes/class-members-export.php:558
 msgid "The export file is no longer available."
 msgstr ""
 

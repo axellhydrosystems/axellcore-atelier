@@ -229,7 +229,7 @@ final class Experiences_Migration {
 	 * Tell the administrator when the section was left alone.
 	 */
 	public static function notice() {
-		if ( 'manual' !== get_option( self::OPTION ) || ! current_user_can( 'manage_options' ) ) {
+		if ( 'manual' !== get_option( self::OPTION ) || ! Access::can() ) {
 			return;
 		}
 		printf(

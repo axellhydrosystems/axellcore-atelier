@@ -7,8 +7,8 @@
  *  - GET  /axellcore-atelier/v1/admin/members/{id}  — full record.
  *  - POST /axellcore-atelier/v1/admin/members/{id}  — partial update.
  *
- * Listing requires list_users; reading and updating one member, edit_user
- * on it. The list and the single-record read return the full CPF/CNPJ.
+ * Listing requires the Atelier's capability (Access); reading and updating one
+ * member, edit_user on it or, for a manager, a user who is only a member. The list and the single-record read return the full CPF/CNPJ.
  *
  * @package Axellcore_Atelier
  */
@@ -170,7 +170,7 @@ final class Admin_Rest {
 	 * @return bool
 	 */
 	public function can_manage_members() {
-		return current_user_can( 'list_users' );
+		return Access::can();
 	}
 
 	/**
@@ -180,7 +180,7 @@ final class Admin_Rest {
 	 * @return bool
 	 */
 	public function can_edit_member( \WP_REST_Request $request ) {
-		return current_user_can( 'edit_user', (int) $request['id'] );
+		return Access::can_edit_member( (int) $request['id'] );
 	}
 
 	/**
@@ -191,12 +191,13 @@ final class Admin_Rest {
 	 */
 	public function list_members( \WP_REST_Request $request ) {
 		$args = array(
-			'role__in'    => '' !== $request['status'] ? array( (string) $request['status'] ) : array_keys( Member::roles() ),
-			'number'      => (int) $request['per_page'],
-			'paged'       => (int) $request['page'],
-			'meta_query'  => $this->list_meta_filters( $request ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin-only list, small dataset.
-			'order'       => 'asc' === $request['order'] ? 'ASC' : 'DESC',
-			'count_total' => true,
+			'role__in'     => '' !== $request['status'] ? array( (string) $request['status'] ) : array_keys( Member::roles() ),
+			'role__not_in' => Access::hidden_roles(),
+			'number'       => (int) $request['per_page'],
+			'paged'        => (int) $request['page'],
+			'meta_query'   => $this->list_meta_filters( $request ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin-only list, small dataset.
+			'order'        => 'asc' === $request['order'] ? 'ASC' : 'DESC',
+			'count_total'  => true,
 		);
 		if ( '' !== $request['search'] ) {
 			$args['search']         = '*' . $request['search'] . '*';
@@ -334,7 +335,11 @@ final class Admin_Rest {
 			if ( Member::ROLE === $role ) {
 				Member::approve( $user->ID );
 			} elseif ( ! in_array( $role, $user->roles, true ) ) {
-				$user->set_role( $role );
+				// Only the status roles change: another role the user holds stays.
+				foreach ( array_keys( Member::roles() ) as $status_role ) {
+					$user->remove_role( $status_role );
+				}
+				$user->add_role( $role );
 			}
 		}
 

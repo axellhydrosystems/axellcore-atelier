@@ -95,8 +95,14 @@ final class Weglot {
 		$exclude_urls = is_array( $exclude_urls ) ? $exclude_urls : array();
 		$base         = self::atelier_path();
 		if ( '' !== $base ) {
-			// Weglot wraps the pattern in # delimiters.
-			$exclude_urls[] = array( '^' . preg_quote( $base, '#' ) . '(/|$)', null, 'NOT_TRANSLATED', false );
+			// Weglot 6 wants a Regex object (its patterns use ~ as delimiter);
+			// older versions took the bare pattern, wrapped in # delimiters.
+			if ( class_exists( '\\Weglot\\Util\\Regex' ) ) {
+				$regex = new \Weglot\Util\Regex( 'MATCH_REGEX', '^' . preg_quote( $base, '~' ) . '(/|$)' );
+			} else {
+				$regex = '^' . preg_quote( $base, '#' ) . '(/|$)';
+			}
+			$exclude_urls[] = array( $regex, null, 'NOT_TRANSLATED', false );
 		}
 		return $exclude_urls;
 	}

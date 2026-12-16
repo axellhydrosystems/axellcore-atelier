@@ -159,6 +159,10 @@ final class MemberTest extends TestCase {
 		$admin->allcaps = array( 'manage_options' => true );
 		$this->assertTrue( Member::can_access( $admin ), 'Who manages the site always may.' );
 
+		$manager          = self::user( array( Member::ROLE, 'axell_manager' ) );
+		$manager->allcaps = array( 'manage_axellcore_atelier' => true );
+		$this->assertTrue( Member::can_access( $manager ), 'An Axell Manager always may.' );
+
 		Functions\when( 'get_option' )->justReturn( array( 'members_can_log_in' => true ) );
 		$this->assertTrue( Member::can_access( self::user( array( Member::ROLE ) ) ) );
 		$this->assertFalse( Member::can_access( self::user( array( Member::ROLE_PENDING ) ) ), 'Pending never.' );

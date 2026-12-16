@@ -574,7 +574,7 @@ final class Notifications {
 	 * Preview of an e-mail's HTML with a sample member (Settings > E-mails).
 	 */
 	public function preview() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Access::can() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
 		}
 		check_admin_referer( self::PREVIEW_ACTION );

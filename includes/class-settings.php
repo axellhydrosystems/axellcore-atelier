@@ -208,7 +208,7 @@ final class Settings {
 			Member::ADMIN_PAGE,
 			__( 'Atelier settings', 'axellcore-atelier' ),
 			__( 'Settings', 'axellcore-atelier' ),
-			'manage_options',
+			Access::CAPABILITY,
 			self::PAGE,
 			array( $this, 'render_page' )
 		);
@@ -1177,7 +1177,7 @@ final class Settings {
 	 * the Atelier page, then back to the settings with a notice.
 	 */
 	public function handle_create_page() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Access::can() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
 		}
 		check_admin_referer( self::CREATE_ACTION );
@@ -1198,7 +1198,7 @@ final class Settings {
 	 * content, made the regulation page, then back to the settings.
 	 */
 	public function handle_create_regulation_page() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Access::can() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
 		}
 		check_admin_referer( self::CREATE_REGULATION_ACTION );
@@ -1217,7 +1217,7 @@ final class Settings {
 	 * plugin's content, then back to the settings with a notice.
 	 */
 	public function handle_recreate_parts() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Access::can() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'axellcore-atelier' ), 403 );
 		}
 		check_admin_referer( self::RECREATE_PARTS_ACTION );
