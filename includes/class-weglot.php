@@ -96,8 +96,9 @@ final class Weglot {
 		$base         = self::atelier_path();
 		if ( '' !== $base ) {
 			// Weglot 6 wants a Regex object (its patterns use ~ as delimiter);
-			// older versions took the bare pattern, wrapped in # delimiters.
-			if ( class_exists( '\\Weglot\\Util\\Regex' ) ) {
+			// older versions (4.x also has a Regex class, without match())
+			// take the bare pattern, wrapped in # delimiters.
+			if ( method_exists( '\\Weglot\\Util\\Regex', 'match' ) ) {
 				$regex = new \Weglot\Util\Regex( 'MATCH_REGEX', '^' . preg_quote( $base, '~' ) . '(/|$)' );
 			} else {
 				$regex = '^' . preg_quote( $base, '#' ) . '(/|$)';

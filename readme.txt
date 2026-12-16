@@ -4,7 +4,7 @@ Tags: axell, atelier, landing-page, blocks
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.8.3
+Stable tag: 0.8.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,12 @@ Landing page and membership applications for Atelier Axell.
 The Atelier Axell landing (`/atelier`) built from native WordPress blocks: every section is core blocks styled with block attributes, presets, the plugin's block styles and per-block custom CSS, matched pixel for pixel to the approved mockup. The header and footer are template parts. The application form is a family of `axell/form*` blocks (labels, controls, address with state and city, CPF/CNPJ, partner stores) with Interactivity API behaviour; each submission creates a pending member (a user), reviewed in Atelier > Members. Without JetEngine the plugin also registers the `revendas` post type with production's signature and imports the bundled revendas on activation.
 
 == Changelog ==
+
+= 0.8.4 =
+* Fix: the Atelier pages' exclusion no longer breaks the site with Weglot 4 (0.8.3 handed it a Regex object that only Weglot 6 reads, and every page it handles failed with a fatal error). It hands Weglot 6 the object and older versions the pattern.
+
+= 0.8.4 =
+* Fix: the Atelier pages' exclusion no longer breaks the site with Weglot 4 (0.8.3 handed it a Regex object that only Weglot 6 reads, and every page Weglot handles failed with a fatal error). Weglot 6 gets the object and older versions the pattern.
 
 = 0.8.3 =
 * New "Axell Manager" role (as WooCommerce's Shop manager is to the Editor): an Editor's capabilities plus the Atelier's (`manage_axellcore_atelier`) for Members, Export, Settings (every tab, Integrations included) and Experiences. Created on activation and on update; it gets what the Editor gains and never loses a capability. Promote an editor with `wp user set-role <id> axell_manager`.
