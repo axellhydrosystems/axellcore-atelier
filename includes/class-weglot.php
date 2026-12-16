@@ -98,8 +98,10 @@ final class Weglot {
 			// Weglot 6 wants a Regex object (its patterns use ~ as delimiter);
 			// older versions (4.x also has a Regex class, without match())
 			// take the bare pattern, wrapped in # delimiters.
-			if ( method_exists( '\\Weglot\\Util\\Regex', 'match' ) ) {
-				$regex = new \Weglot\Util\Regex( 'MATCH_REGEX', '^' . preg_quote( $base, '~' ) . '(/|$)' );
+			// Weglot is not installed where this is analysed (CI), so PHPStan
+			// does not know its Regex class.
+			if ( method_exists( '\\Weglot\\Util\\Regex', 'match' ) ) { // @phpstan-ignore function.impossibleType
+				$regex = new \Weglot\Util\Regex( 'MATCH_REGEX', '^' . preg_quote( $base, '~' ) . '(/|$)' ); // @phpstan-ignore class.notFound
 			} else {
 				$regex = '^' . preg_quote( $base, '#' ) . '(/|$)';
 			}
